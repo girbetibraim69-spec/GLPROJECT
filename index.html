@@ -438,7 +438,7 @@
                     </button>
                 </div>
 
-                <!-- Navigasi Menu (Dirender Dinamis Sesuai Urutan Admin) -->
+                <!-- Navigasi Menu (Dirender Dinamis Sesuai Urutan Admin & Hak Akses) -->
                 <nav id="sidebar-nav-container" class="p-3 space-y-1.5"></nav>
             </div>
 
@@ -906,7 +906,7 @@
                 <!-- ===================================== -->
                 <section id="tab-settings" class="tab-content space-y-6">
                     <!-- Banner Simpan Semua Pengaturan -->
-                    <div class="bg-indigo-600 text-white p-5 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-4">
+                    <div id="settings-admin-banner" class="bg-indigo-600 text-white p-5 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-4">
                         <div>
                             <h2 class="font-bold text-base">Pusat Kendali Admin & Sinkronisasi Sistem</h2>
                             <p class="text-xs text-indigo-100">Perubahan identitas bisnis, logo, tanda tangan, user, kategori, menu, dan tabel otomatis tersinkron ke semua perangkat.</p>
@@ -925,9 +925,9 @@
                     </div>
 
                     <!-- Baris 1: Profil Bisnis & Tanda Tangan -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <div id="settings-row-1" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                         <!-- 1. Identitas Bisnis, Alamat Kantor, Rekening & Logo -->
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div id="settings-card-profile" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <h3 class="font-bold text-base text-slate-900 dark:text-white">
                                     <i class="fa-solid fa-building text-indigo-600 mr-2"></i>Profil Bisnis, Alamat Kantor & Logo
@@ -1032,7 +1032,7 @@
                         </div>
 
                         <!-- 2. Pengaturan Penandatangan & Tanda Tangan Digital -->
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div id="settings-card-signature" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <h3 class="font-bold text-base text-slate-900 dark:text-white">
                                     <i class="fa-solid fa-signature text-indigo-600 mr-2"></i>Penandatangan & Tanda Tangan
@@ -1128,9 +1128,9 @@
                     </div>
 
                     <!-- Baris 2: Manajemen Akun User & Master Kategori -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-                        <!-- Manajemen Akun User -->
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div id="settings-row-2" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                        <!-- Manajemen Akun User & Hak Akses -->
+                        <div id="settings-card-users" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <h3 class="font-bold text-base text-slate-900 dark:text-white">
                                     <i class="fa-solid fa-users-gear text-indigo-600 mr-2"></i>Manajemen Akun Pengguna & Hak Akses
@@ -1142,14 +1142,58 @@
                             <div class="settings-card-body space-y-4">
                             <form onsubmit="saveUser(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
                                 <input type="hidden" id="user-edit-id">
-                                <input type="text" id="user-name-input" required placeholder="Nama Akun" class="sm:col-span-4 px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
-                                <select id="user-role-input" class="sm:col-span-4 px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                <input type="text" id="user-name-input" required placeholder="Nama Pengguna" class="sm:col-span-4 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                <select id="user-role-input" onchange="toggleStaffPermissionsForm()" class="sm:col-span-4 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
                                     <option value="Admin / Owner">Admin / Owner</option>
-                                    <option value="Finance / Keuangan">Finance / Keuangan</option>
-                                    <option value="Koordinator Event">Koordinator Event</option>
+                                    <option value="Koordinator Event">Koordinator Event (Staf)</option>
+                                    <option value="Finance / Kasir">Finance / Kasir (Staf)</option>
                                     <option value="Staff Operasional">Staff Operasional</option>
                                 </select>
-                                <input type="text" id="user-pass-input" required placeholder="Password" class="sm:col-span-4 px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                <input type="text" id="user-pass-input" required placeholder="Password" class="sm:col-span-4 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                <div id="staff-permissions-box" class="hidden sm:col-span-12 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-2">
+                                    <p class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                                        <i class="fa-solid fa-key mr-1"></i>Hak Akses Menu Staf (Default: Hanya Invoice Belum Lunas & Link Google Drive):
+                                    </p>
+                                    <div class="flex flex-wrap gap-3 text-[11px] text-slate-700 dark:text-slate-300">
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" id="perm-finance" class="rounded accent-indigo-600"> Catatan Keuangan
+                                        </label>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" id="perm-events" class="rounded accent-indigo-600"> Jadwal Booking Event
+                                        </label>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" id="perm-custom" class="rounded accent-indigo-600"> Menu Tabel Kustom
+                                        </label>
+                                    </div>
+                                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                                        <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                                            <i class="fa-solid fa-sliders mr-1"></i>Panel Pengaturan Admin yang Boleh Dilihat & Diubah Staf Ini:
+                                        </p>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+                                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" id="perm-set-profile" class="rounded accent-emerald-600"> Profil Bisnis, Alamat & Logo
+                                            </label>
+                                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" id="perm-set-signature" class="rounded accent-emerald-600"> Penandatangan & Tanda Tangan
+                                            </label>
+                                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" id="perm-set-categories" class="rounded accent-emerald-600"> Kategori Keuangan & Status Event
+                                            </label>
+                                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" id="perm-set-sidebar" class="rounded accent-emerald-600"> Menu & Tabel Samping (Sidebar)
+                                            </label>
+                                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" id="perm-set-colors" class="rounded accent-emerald-600"> Warna, Background & Teks
+                                            </label>
+                                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" id="perm-set-invtable" class="rounded accent-emerald-600"> Tabel & Kolom Invoice
+                                            </label>
+                                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                                <input type="checkbox" id="perm-set-public" class="rounded accent-emerald-600"> Tampilan, Pricelist & Portofolio Publik
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="sm:col-span-12 flex gap-2">
                                     <button type="submit" id="user-submit-btn" class="flex-1 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Tambah User</button>
                                     <button type="button" id="user-cancel-btn" onclick="resetUserForm()" class="hidden px-3 py-2 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
@@ -1160,7 +1204,7 @@
                                     <thead>
                                         <tr class="bg-slate-50 dark:bg-slate-800/60 text-[11px] text-slate-500 uppercase border-b border-slate-200 dark:border-slate-700">
                                             <th class="py-2 px-4">Nama User</th>
-                                            <th class="py-2 px-4">Role / Jabatan</th>
+                                            <th class="py-2 px-4">Role & Hak Akses</th>
                                             <th class="py-2 px-4">Password</th>
                                             <th class="py-2 px-4 text-center">Aksi</th>
                                         </tr>
@@ -1172,7 +1216,7 @@
                         </div>
 
                         <!-- Pengaturan Master Kategori Keuangan & Status Event -->
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div id="settings-card-categories" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <h3 class="font-bold text-base text-slate-900 dark:text-white">
                                     <i class="fa-solid fa-tags text-indigo-600 mr-2"></i>Kategori Keuangan & Status Event
@@ -1213,8 +1257,8 @@
                     </div>
 
                     <!-- Baris 3: Pengaturan Nama, Posisi & Copy Fitur Menu Tabel Samping (Sidebar) -->
-                    <div class="grid grid-cols-1 gap-6 items-start">
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div id="settings-row-3" class="grid grid-cols-1 gap-6 items-start">
+                        <div id="settings-card-sidebar" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <div>
                                     <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-solid fa-bars-staggered text-indigo-600 mr-2"></i>Menu & Tabel Samping (Sidebar)</h3>
@@ -1269,9 +1313,9 @@
                     </div>
 
                     <!-- Baris 3B: Pengaturan Warna & Tampilan Dashboard Utama + Arsip Link / Google Drive Hasil Project -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <div id="settings-row-3b" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                         <!-- Pengaturan Warna Header, Banner Hero, Background Gambar & Teks (Tersinkron ke Semua Akun) -->
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div id="settings-colors-card" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <div>
                                     <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-solid fa-palette text-indigo-600 mr-2"></i>Warna, Background Gambar & Teks (Sinkron Semua Akun)</h3>
@@ -1382,7 +1426,7 @@
                         </div>
 
                         <!-- Arsip Cepat Link / Google Drive Hasil Project Terlaksana -->
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div id="settings-gdrive-card" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <div>
                                     <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-brands fa-google-drive text-emerald-600 mr-2"></i>Arsip Link & Google Drive Hasil Project</h3>
@@ -1418,9 +1462,9 @@
                     </div>
 
                     <!-- Baris 4: Pengaturan Tabel & Kolom Invoice -->
-                    <div class="grid grid-cols-1 gap-6 items-start">
+                    <div id="settings-row-4" class="grid grid-cols-1 gap-6 items-start">
                         <!-- Pengaturan Tabel & Kolom Invoice / Quotation -->
-                        <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div id="settings-card-invtable" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                 <div>
                                     <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-solid fa-table-columns text-indigo-600 mr-2"></i>Pengaturan Tabel & Kolom Invoice</h3>
@@ -1470,7 +1514,7 @@
                     </div>
 
                     <!-- Baris 5: Pengaturan Dashboard Sebelum Login (Portofolio Slide, Media Sosial Kecil & Kontak CP) -->
-                    <div class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                    <div id="settings-row-5" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
                         <div class="settings-card-header border-b border-slate-200 dark:border-slate-800 pb-3 flex items-start justify-between gap-2">
                             <div>
                                 <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-solid fa-panorama text-indigo-600 mr-2"></i>Pengaturan Tampilan, Letak Urutan & Pricelist Dashboard Utama</h3>
@@ -1482,8 +1526,8 @@
                         </div>
                         <div class="settings-card-body space-y-5">
 
-                        <!-- Judul Tombol Asisten Chat Publik -->
-                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <!-- Judul Tombol Asisten Chat Publik (Khusus Admin) -->
+                        <div id="admin-only-ai-title-box" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-indigo-600">Judul Tombol & Header Obrolan Asisten (Default: Tanya Aku)</label>
                                 <p class="text-[11px] text-slate-500">Teks ini tampil pada tombol obrolan di pojok kanan bawah halaman dashboard utama.</p>
@@ -1491,8 +1535,8 @@
                             <input type="text" id="set-pub-ai-title" oninput="liveSyncBrandHeader()" placeholder="Tanya Aku" class="sm:w-64 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
                         </div>
 
-                        <!-- Pengaturan Letak / Urutan Bagian & Menu Navigasi Dashboard Utama -->
-                        <div class="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/60 space-y-3">
+                        <!-- Pengaturan Letak / Urutan Bagian & Menu Navigasi Dashboard Utama (Khusus Admin) -->
+                        <div id="admin-only-pub-layout-box" class="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/60 space-y-3">
                             <div>
                                 <h4 class="text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
                                     <i class="fa-solid fa-up-down-left-right mr-1.5"></i>Atur Letak / Urutan Bagian & Menu Navigasi Dashboard Utama
@@ -1514,8 +1558,8 @@
                             </div>
                         </div>
 
-                        <!-- Pengaturan Edit Teks Tampilan Setiap Bagian di Dashboard Utama -->
-                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+                        <!-- Pengaturan Edit Teks Tampilan Setiap Bagian di Dashboard Utama (Khusus Admin) -->
+                        <div id="admin-only-pub-texts-box" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
                             <div>
                                 <h4 class="text-xs font-bold text-indigo-600 uppercase tracking-wider">
                                     <i class="fa-solid fa-heading mr-1.5"></i>Edit Seluruh Teks Tampilan Dashboard Utama
@@ -2008,7 +2052,7 @@
                 aiPdfText: ""
             },
             users: [
-                { id: "u1", name: "Admin Utama", role: "Admin / Owner", password: "admin" }
+                { id: "u1", name: "Admin Utama", role: "Admin / Owner", password: "admin", permissions: { finance: true, events: true, custom: true, settings: true } }
             ],
             transactions: [],
             invoices: [],
@@ -2026,7 +2070,92 @@
         let activePublicNavKey = "rumah";
         let activeCustomMenuKey = null;
 
-        // Firebase Multi-Document Chunked Sync Variables (Langsung terkoneksi tanpa terblokir domain Auth)
+        // ==========================================
+        // MANAJEMEN HAK AKSES ADMIN & STAF
+        // ==========================================
+        function isUserAdmin(user = currentUser) {
+            if (!user) return false;
+            return (user.role || "").toLowerCase().includes("admin") || (user.role || "").toLowerCase().includes("owner");
+        }
+
+        function userHasPermission(permKey, user = currentUser) {
+            if (!user) return false;
+            if (isUserAdmin(user)) return true;
+            if (permKey === "invoice" || permKey === "gdrive") return true;
+            const perms = user.permissions || {};
+            const setPanels = perms.settingsPanels || {};
+            const hasAnySettingsPanel = !!(
+                perms.settings ||
+                setPanels.profile ||
+                setPanels.signature ||
+                setPanels.categories ||
+                setPanels.sidebar ||
+                setPanels.colors ||
+                setPanels.invtable ||
+                setPanels.public
+            );
+            if (permKey === "settings") return hasAnySettingsPanel;
+            if (permKey.startsWith("settings:")) {
+                const subKey = permKey.split(":")[1];
+                if (subKey === "users") return false;
+                return !!(perms.settings || setPanels[subKey]);
+            }
+            if (permKey === "dashboard") return !!(perms.finance || perms.events || hasAnySettingsPanel);
+            return !!perms[permKey];
+        }
+
+        function getFirstAllowedTab(user = currentUser) {
+            if (isUserAdmin(user) || userHasPermission("dashboard", user)) return "dashboard";
+            return "invoice";
+        }
+
+        function enforceWorkspaceRolePermissions() {
+            const isAdm = isUserAdmin();
+            const canAnySettings = userHasPermission("settings");
+            const canProfile = userHasPermission("settings:profile");
+            const canSignature = userHasPermission("settings:signature");
+            const canUsers = isAdm;
+            const canCategories = userHasPermission("settings:categories");
+            const canSidebar = userHasPermission("settings:sidebar");
+            const canColors = userHasPermission("settings:colors");
+            const canInvTable = userHasPermission("settings:invtable");
+            const canPublic = userHasPermission("settings:public");
+
+            const adminBanner = document.getElementById("settings-admin-banner");
+            const cardProfile = document.getElementById("settings-card-profile");
+            const cardSignature = document.getElementById("settings-card-signature");
+            const row1 = document.getElementById("settings-row-1");
+            const cardUsers = document.getElementById("settings-card-users");
+            const cardCategories = document.getElementById("settings-card-categories");
+            const row2 = document.getElementById("settings-row-2");
+            const row3 = document.getElementById("settings-row-3");
+            const colorsCard = document.getElementById("settings-colors-card");
+            const row4 = document.getElementById("settings-row-4");
+            const row5 = document.getElementById("settings-row-5");
+            const gdriveCard = document.getElementById("settings-gdrive-card");
+
+            const adminOnlyAiBox = document.getElementById("admin-only-ai-title-box");
+            const adminOnlyLayoutBox = document.getElementById("admin-only-pub-layout-box");
+            const adminOnlyTextsBox = document.getElementById("admin-only-pub-texts-box");
+
+            if (adminBanner) adminBanner.classList.toggle("hidden", !canAnySettings);
+            if (cardProfile) cardProfile.classList.toggle("hidden", !canProfile);
+            if (cardSignature) cardSignature.classList.toggle("hidden", !canSignature);
+            if (row1) row1.classList.toggle("hidden", !(canProfile || canSignature));
+            if (cardUsers) cardUsers.classList.toggle("hidden", !canUsers);
+            if (cardCategories) cardCategories.classList.toggle("hidden", !canCategories);
+            if (row2) row2.classList.toggle("hidden", !(canUsers || canCategories));
+            if (row3) row3.classList.toggle("hidden", !canSidebar);
+            if (colorsCard) colorsCard.classList.toggle("hidden", !canColors);
+            if (row4) row4.classList.toggle("hidden", !canInvTable);
+            if (row5) row5.classList.toggle("hidden", !canPublic);
+            if (adminOnlyAiBox) adminOnlyAiBox.classList.toggle("hidden", !isAdm);
+            if (adminOnlyLayoutBox) adminOnlyLayoutBox.classList.toggle("hidden", !isAdm);
+            if (adminOnlyTextsBox) adminOnlyTextsBox.classList.toggle("hidden", !isAdm);
+            if (gdriveCard) gdriveCard.classList.remove("hidden");
+        }
+
+        // Firebase Multi-Document Chunked Sync Variables
         let db = null;
         let auth = null;
         let currentAppId = "glproject-286ae";
@@ -2108,7 +2237,7 @@
                     img.onerror = reject;
                     img.src = ev.target.result;
                 };
-                reader.onerror = reject;
+                img.onerror = reject;
                 reader.readAsDataURL(file);
             });
         }
@@ -2201,7 +2330,8 @@
                 const matchedUser = (appState.users || []).find(u => u.id === saved.userId) || {
                     id: saved.userId,
                     name: saved.name || "Admin Utama",
-                    role: saved.role || "Admin / Owner"
+                    role: saved.role || "Admin / Owner",
+                    permissions: {}
                 };
                 currentUser = matchedUser;
                 document.getElementById("public-landing-view").classList.add("hidden");
@@ -2209,10 +2339,14 @@
                 document.getElementById("topbar-user-name").textContent = matchedUser.name;
                 document.getElementById("topbar-user-role").textContent = matchedUser.role;
                 document.getElementById("topbar-user-avatar").textContent = (matchedUser.name || "A").charAt(0).toUpperCase();
+                enforceWorkspaceRolePermissions();
                 if (saved.customKey) {
                     openCustomMenuTab(saved.customKey);
                 } else {
-                    switchTab(saved.tabKey || "dashboard");
+                    const targetTab = userHasPermission(saved.tabKey, matchedUser) || saved.tabKey === "settings"
+                        ? saved.tabKey
+                        : getFirstAllowedTab(matchedUser);
+                    switchTab(targetTab);
                 }
                 renderNotifications();
                 return true;
@@ -2323,6 +2457,10 @@
 
             if (Array.isArray(incoming.users) && incoming.users.length > 0) {
                 appState.users = incoming.users;
+                if (currentUser) {
+                    const refreshed = appState.users.find(u => u.id === currentUser.id);
+                    if (refreshed) currentUser = refreshed;
+                }
             }
             if (Array.isArray(incoming.transactions)) appState.transactions = incoming.transactions;
             if (Array.isArray(incoming.invoices)) appState.invoices = incoming.invoices;
@@ -2517,7 +2655,6 @@
                 db = getFirestore(app);
                 currentAppId = typeof __app_id !== "undefined" ? __app_id : "glproject-286ae";
 
-                // Coba login anonim secara non-blocking (jika domain GitHub belum terdaftar di Authorized Domains, Firestore tetap jalan karena Rules publik aktif)
                 try {
                     if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
                         await signInWithCustomToken(auth, __initial_auth_token);
@@ -2566,7 +2703,6 @@
                     showToast("Gagal terhubung ke database Cloud. Cek tab Rules di Firestore!", "error");
                 }
 
-                // Dengarkan perubahan real-time dari perangkat lain secara langsung
                 onSnapshot(cloudDocRef, async (snap) => {
                     if (!snap.exists() || !snap.data().payload || hasPendingCloudSave) return;
                     isApplyingRemote = true;
@@ -2629,18 +2765,15 @@
             const themeLbl = document.getElementById("theme-label");
             if (themeLbl) themeLbl.textContent = s.theme === "dark" ? "Mode Gelap" : "Mode Terang";
 
-            // Skala Ukuran Teks
             const scale = Number(s.appFontScale) || 100;
             htmlEl.style.fontSize = `${(16 * scale) / 100}px`;
 
-            // Warna Teks Kustom
             if (s.customTextColor && bodyEl) {
                 bodyEl.style.color = s.customTextColor;
             } else if (bodyEl) {
                 bodyEl.style.color = "";
             }
 
-            // Warna Header & Aksen
             if (pubHeader && s.theme !== "dark" && !s.pubBgImage) {
                 pubHeader.style.backgroundColor = s.pubHeaderColor || "#ffffff";
             } else if (pubHeader) {
@@ -2657,7 +2790,6 @@
                 loginBtn.style.backgroundColor = s.pubAccentColor || "#4f46e5";
             }
 
-            // Background Halaman & Gambar Kustom Fullscreen Responsif
             const hasBgImg = !!(s.pubBgImage && s.pubBgImage !== "__MEDIA_REF__");
             const pubView = document.getElementById("public-landing-view");
             const workView = document.getElementById("workspace-view");
@@ -2754,23 +2886,41 @@
             const menus = appState.settings.sidebarMenus || DEFAULT_STATE.settings.sidebarMenus;
             const activeTab = document.querySelector(".tab-content.active")?.id?.replace("tab-", "") || "dashboard";
 
-            nav.innerHTML = menus.map(m => {
+            const allowedMenus = menus.filter(m => {
+                if (isUserAdmin()) return true;
+                if (m.key === "invoice" || m.key === "settings") return true;
+                if (m.key === "dashboard") return userHasPermission("dashboard");
+                if (m.key === "finance") return userHasPermission("finance");
+                if (m.key === "events") return userHasPermission("events");
+                if (m.template === "gdrive") return true;
+                if (m.template === "clone_invoice") return true;
+                if (m.template === "clone_finance") return userHasPermission("finance");
+                if (m.template === "clone_events") return userHasPermission("events");
+                return userHasPermission("custom");
+            });
+
+            nav.innerHTML = allowedMenus.map(m => {
                 const isCustom = !["dashboard", "finance", "invoice", "events", "settings"].includes(m.key);
                 const isActive = isCustom ? (activeTab === "custom-menu" && activeCustomMenuKey === m.key) : (activeTab === m.key);
                 const activeCls = isActive
                     ? "bg-indigo-600 text-white shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
                 const action = isCustom ? `openCustomMenuTab('${m.key}')` : `switchTab('${m.key}')`;
+                const displayLabel = (m.key === "settings" && !userHasPermission("settings")) ? "Link Google Drive" : m.label;
                 return `
                     <button type="button" onclick="${action}" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${activeCls}">
                         <i class="${m.icon || "fa-solid fa-table"} w-4 text-center shrink-0"></i>
-                        <span class="sidebar-label truncate ${isSidebarCollapsed ? "hidden" : ""}">${m.label}</span>
+                        <span class="sidebar-label truncate ${isSidebarCollapsed ? "hidden" : ""}">${displayLabel}</span>
                     </button>
                 `;
             }).join("");
         }
 
         function switchTab(tabKey) {
+            if (currentUser && tabKey !== "invoice" && tabKey !== "settings" && !userHasPermission(tabKey)) {
+                showToast("Akses dibatasi. Anda hanya diizinkan mengakses Invoice & Link Google Drive.", "error");
+                tabKey = "invoice";
+            }
             activeCustomMenuKey = null;
             if (currentUser) saveLocalLoginSession(currentUser, tabKey, null);
             if (window.innerWidth <= 768) {
@@ -2782,8 +2932,13 @@
 
             const menuObj = (appState.settings.sidebarMenus || []).find(m => m.key === tabKey);
             const titleEl = document.getElementById("page-title");
-            if (titleEl && menuObj) titleEl.textContent = menuObj.label;
+            if (titleEl && menuObj) {
+                titleEl.textContent = (tabKey === "settings" && !userHasPermission("settings"))
+                    ? "Arsip Link & Google Drive Hasil Project"
+                    : menuObj.label;
+            }
 
+            enforceWorkspaceRolePermissions();
             renderSidebarNav();
             if (tabKey === "dashboard") renderDashboardStats();
             if (tabKey === "finance") { populateTxCategories(); renderTransactions(); }
@@ -2795,6 +2950,19 @@
         function openCustomMenuTab(menuKey) {
             const menuObj = (appState.settings.sidebarMenus || []).find(m => m.key === menuKey);
             if (!menuObj) return;
+
+            const isAllowedCustom = isUserAdmin()
+                || menuObj.template === "gdrive"
+                || menuObj.template === "clone_invoice"
+                || (menuObj.template === "clone_finance" && userHasPermission("finance"))
+                || (menuObj.template === "clone_events" && userHasPermission("events"))
+                || userHasPermission("custom");
+
+            if (!isAllowedCustom) {
+                showToast("Akses menu ini dibatasi oleh Admin.", "error");
+                return;
+            }
+
             if (currentUser) saveLocalLoginSession(currentUser, "custom-menu", menuKey);
             if (window.innerWidth <= 768) {
                 document.getElementById("app-sidebar")?.classList.add("mobile-closed");
@@ -2875,14 +3043,16 @@
                 return;
             }
             currentUser = user;
-            saveLocalLoginSession(user, "dashboard", null);
+            const initialTab = getFirstAllowedTab(user);
+            saveLocalLoginSession(user, initialTab, null);
             closeLoginModal();
             document.getElementById("public-landing-view").classList.add("hidden");
             document.getElementById("workspace-view").classList.remove("hidden");
             document.getElementById("topbar-user-name").textContent = user.name;
             document.getElementById("topbar-user-role").textContent = user.role;
             document.getElementById("topbar-user-avatar").textContent = (user.name || "A").charAt(0).toUpperCase();
-            switchTab("dashboard");
+            enforceWorkspaceRolePermissions();
+            switchTab(initialTab);
             renderNotifications();
             showToast(`Selamat datang, ${user.name}!`);
         }
@@ -3389,6 +3559,7 @@
 
         function saveTransaction(e) {
             e.preventDefault();
+            if (!userHasPermission("finance")) return showToast("Anda tidak memiliki akses mengubah Catatan Keuangan.", "error");
             const editId = document.getElementById("tx-edit-id").value;
             const payload = {
                 id: editId || "tx_" + Date.now(),
@@ -3412,6 +3583,7 @@
         }
 
         function editTransaction(id) {
+            if (!userHasPermission("finance")) return showToast("Anda tidak memiliki akses mengedit Catatan Keuangan.", "error");
             const tx = appState.transactions.find(t => t.id === id);
             if (!tx) return;
             document.getElementById("tx-edit-id").value = tx.id;
@@ -3426,6 +3598,7 @@
         }
 
         function deleteTransaction(id) {
+            if (!userHasPermission("finance")) return showToast("Anda tidak memiliki akses menghapus Catatan Keuangan.", "error");
             appState.transactions = appState.transactions.filter(t => t.id !== id);
             renderTransactions();
             renderDashboardStats();
@@ -3587,8 +3760,14 @@
 
         function saveDocument() {
             const editId = document.getElementById("inv-edit-id").value;
+            const existingDoc = editId ? appState.invoices.find(i => i.id === editId) : null;
+            if (existingDoc && !isUserAdmin() && (existingDoc.status === "Lunas" || existingDoc.lockedByAdmin)) {
+                showToast("Invoice yang sudah Lunas/diselesaikan Admin tidak dapat diubah oleh Staf.", "error");
+                return;
+            }
             const total = invoiceFormItems.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0);
             const status = document.getElementById("inv-status").value;
+            const isPaidOrAdminCompleted = status === "Lunas" && isUserAdmin();
             const docObj = {
                 id: editId || "doc_" + Date.now(),
                 docType: currentDocType,
@@ -3598,6 +3777,7 @@
                 eventName: document.getElementById("inv-event-name").value || "-",
                 eventLocation: document.getElementById("inv-event-location").value || "-",
                 status,
+                lockedByAdmin: isPaidOrAdminCompleted ? true : (existingDoc ? !!existingDoc.lockedByAdmin : false),
                 items: JSON.parse(JSON.stringify(invoiceFormItems)),
                 total
             };
@@ -3632,9 +3812,30 @@
             showToast(`${docObj.docType} berhasil disimpan!`);
         }
 
+        function previewDocumentOnly(id) {
+            const docObj = appState.invoices.find(i => i.id === id);
+            if (!docObj) return;
+            resetInvoiceForm();
+            document.getElementById("inv-number").value = docObj.number;
+            document.getElementById("inv-event-date").value = docObj.eventDate;
+            document.getElementById("inv-client").value = docObj.client;
+            document.getElementById("inv-event-name").value = docObj.eventName;
+            document.getElementById("inv-event-location").value = docObj.eventLocation;
+            document.getElementById("inv-status").value = docObj.status;
+            invoiceFormItems = JSON.parse(JSON.stringify(docObj.items || [{ desc: "", qty: 1, price: 0 }]));
+            renderInvoiceItemInputs();
+            updateInvoicePreview();
+            showToast(`Menampilkan pratinjau ${docObj.number} (Mode Baca Saja).`);
+        }
+
         function editDocument(id) {
             const docObj = appState.invoices.find(i => i.id === id);
             if (!docObj) return;
+            if (!isUserAdmin() && (docObj.status === "Lunas" || docObj.lockedByAdmin)) {
+                previewDocumentOnly(id);
+                showToast("Invoice Lunas/selesai Admin terkunci & hanya dapat diubah oleh Admin.", "error");
+                return;
+            }
             document.getElementById("inv-edit-id").value = docObj.id;
             setDocType(docObj.docType);
             document.getElementById("inv-number").value = docObj.number;
@@ -3651,6 +3852,12 @@
         }
 
         function deleteDocument(id) {
+            const docObj = appState.invoices.find(i => i.id === id);
+            if (!docObj) return;
+            if (!isUserAdmin() && (docObj.status === "Lunas" || docObj.lockedByAdmin)) {
+                showToast("Invoice yang sudah Lunas/diselesaikan Admin hanya dapat dihapus oleh Admin.", "error");
+                return;
+            }
             appState.invoices = appState.invoices.filter(i => i.id !== id);
             renderInvoices();
             persistState(true);
@@ -3662,8 +3869,8 @@
             document.getElementById("inv-client").value = "";
             document.getElementById("inv-event-name").value = "";
             document.getElementById("inv-event-location").value = "";
+            document.getElementById("inv-status").value = "Belum Lunas";
             document.getElementById("inv-event-date").value = new Date().toISOString().split("T")[0];
-            document.getElementById("inv-status").value = currentDocType === "INVOICE" ? "Belum Lunas" : "Penawaran";
             invoiceFormItems = [{ desc: "", qty: 1, price: 0 }];
             document.getElementById("inv-editor-title").textContent = "Buat Dokumen Baru";
             document.getElementById("inv-cancel-edit").classList.add("hidden");
@@ -3703,7 +3910,9 @@
                 return true;
             });
 
-            tbody.innerHTML = filtered.length ? filtered.map(i => `
+            tbody.innerHTML = filtered.length ? filtered.map(i => {
+                const isLockedForStaff = !isUserAdmin() && (i.status === "Lunas" || i.lockedByAdmin);
+                return `
                 <tr>
                     <td class="py-3 px-4 font-mono text-xs font-bold"><span class="px-2 py-0.5 rounded text-[10px] mr-1 ${i.docType === "INVOICE" ? "bg-indigo-100 text-indigo-700" : "bg-amber-100 text-amber-700"}">${i.docType}</span>${i.number}</td>
                     <td class="py-3 px-4"><p class="font-bold text-xs">${i.client}</p><p class="text-[11px] text-slate-400">${i.eventName}</p></td>
@@ -3711,10 +3920,14 @@
                     <td class="py-3 px-4 text-right font-bold text-xs">${formatRupiah(i.total)}</td>
                     <td class="py-3 px-4 text-xs"><span class="px-2.5 py-0.5 rounded-full font-semibold ${i.status === "Lunas" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">${i.status}</span></td>
                     <td class="py-3 px-4 text-center space-x-1">
-                        <button onclick="editDocument('${i.id}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Edit / Pratinjau"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="deleteDocument('${i.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                        ${isLockedForStaff
+                            ? `<button onclick="previewDocumentOnly('${i.id}')" class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg inline-flex items-center gap-1" title="Terkunci (Lunas Admin) - Klik untuk Pratinjau"><i class="fa-solid fa-lock text-amber-500"></i> Lihat</button>`
+                            : `<button onclick="editDocument('${i.id}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Edit / Pratinjau"><i class="fa-solid fa-pen"></i></button>
+                               <button onclick="deleteDocument('${i.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>`
+                        }
                     </td>
-                </tr>`).join("") : `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada dokumen tersimpan.</td></tr>`;
+                </tr>`;
+            }).join("") : `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada dokumen tersimpan.</td></tr>`;
         }
 
         // ==========================================
@@ -3729,6 +3942,7 @@
 
         function saveEvent(e) {
             e.preventDefault();
+            if (!userHasPermission("events")) return showToast("Anda tidak memiliki akses mengubah Jadwal Event.", "error");
             const editId = document.getElementById("ev-edit-id").value;
             const evObj = {
                 id: editId || "ev_" + Date.now(),
@@ -3754,6 +3968,7 @@
         }
 
         function editEvent(id) {
+            if (!userHasPermission("events")) return showToast("Anda tidak memiliki akses mengedit Jadwal Event.", "error");
             const ev = appState.events.find(x => x.id === id);
             if (!ev) return;
             document.getElementById("ev-edit-id").value = ev.id;
@@ -3768,6 +3983,7 @@
         }
 
         function deleteEvent(id) {
+            if (!userHasPermission("events")) return showToast("Anda tidak memiliki akses menghapus Jadwal Event.", "error");
             appState.events = appState.events.filter(x => x.id !== id);
             renderEvents();
             renderPublicSchedule();
@@ -3823,6 +4039,10 @@
         }
 
         function renderSettingsPage() {
+            enforceWorkspaceRolePermissions();
+            renderGdriveSettingsTable();
+            if (!userHasPermission("settings")) return;
+
             const s = appState.settings;
             document.getElementById("set-brand-name").value = s.brandName || "";
             document.getElementById("set-brand-tagline").value = s.brandTagline || "";
@@ -3886,7 +4106,6 @@
             renderUsersTable();
             renderMasterCategories();
             renderSidebarMenuSettings();
-            renderGdriveSettingsTable();
             renderInvoiceTableSettings();
             renderPubLayoutSettingsTable();
             renderDocPricelistSettingsPreview();
@@ -3897,42 +4116,54 @@
         }
 
         function liveSyncBrandHeader() {
+            if (!userHasPermission("settings")) return;
             const s = appState.settings;
-            s.brandName = document.getElementById("set-brand-name").value;
-            s.brandTagline = document.getElementById("set-brand-tagline").value;
-            s.officeAddress = document.getElementById("set-office-address").value;
-            s.bankInfo = document.getElementById("set-bank-info").value;
-            s.signerName = document.getElementById("set-signer-name").value;
-            s.signerRole = document.getElementById("set-signer-role").value;
-            s.pubHeroTitle = document.getElementById("set-pub-hero-title").value;
-            s.pubHeroDesc = document.getElementById("set-pub-hero-desc").value;
-            s.pubAiTitle = document.getElementById("set-pub-ai-title").value;
-            s.pubBannerBadgeText = document.getElementById("set-pub-banner-badge").value;
-            s.pubBannerSubText = document.getElementById("set-pub-banner-sub").value;
-            s.pubKickerTentang = document.getElementById("set-pub-kicker-tentang").value;
-            s.pubHeadingTentang = document.getElementById("set-pub-heading-tentang").value;
-            s.pubTitlePartners = document.getElementById("set-pub-title-partners").value;
-            s.pubSubtitlePartners = document.getElementById("set-pub-subtitle-partners").value;
-            s.pubKickerPortofolio = document.getElementById("set-pub-kicker-portofolio").value;
-            s.pubTitlePortfolio = document.getElementById("set-pub-title-portfolio").value;
-            s.pubTitlePricelistDoc = document.getElementById("set-pub-title-pricelist-doc").value;
-            s.pubSubtitlePricelistDoc = document.getElementById("set-pub-subtitle-pricelist-doc").value;
-            s.pubKickerKontak = document.getElementById("set-pub-kicker-kontak").value;
-            s.pubTitleSchedule = document.getElementById("set-pub-title-schedule").value;
-            s.pubSubtitleSchedule = document.getElementById("set-pub-subtitle-schedule").value;
-            s.pubTitleSocials = document.getElementById("set-pub-title-socials").value;
-            s.pubContactHintText = document.getElementById("set-pub-contact-hint").value;
+            if (userHasPermission("settings:profile")) {
+                s.brandName = document.getElementById("set-brand-name").value;
+                s.brandTagline = document.getElementById("set-brand-tagline").value;
+                s.officeAddress = document.getElementById("set-office-address").value;
+                s.bankInfo = document.getElementById("set-bank-info").value;
+                s.pubHeroTitle = document.getElementById("set-pub-hero-title").value;
+                s.pubHeroDesc = document.getElementById("set-pub-hero-desc").value;
+            }
+            if (userHasPermission("settings:signature")) {
+                s.signerName = document.getElementById("set-signer-name").value;
+                s.signerRole = document.getElementById("set-signer-role").value;
+            }
+            if (isUserAdmin()) {
+                s.pubAiTitle = document.getElementById("set-pub-ai-title").value;
+                s.pubBannerBadgeText = document.getElementById("set-pub-banner-badge").value;
+                s.pubBannerSubText = document.getElementById("set-pub-banner-sub").value;
+                s.pubKickerTentang = document.getElementById("set-pub-kicker-tentang").value;
+                s.pubHeadingTentang = document.getElementById("set-pub-heading-tentang").value;
+                s.pubTitlePartners = document.getElementById("set-pub-title-partners").value;
+                s.pubSubtitlePartners = document.getElementById("set-pub-subtitle-partners").value;
+                s.pubKickerPortofolio = document.getElementById("set-pub-kicker-portofolio").value;
+                s.pubTitlePortfolio = document.getElementById("set-pub-title-portfolio").value;
+                s.pubTitlePricelistDoc = document.getElementById("set-pub-title-pricelist-doc").value;
+                s.pubSubtitlePricelistDoc = document.getElementById("set-pub-subtitle-pricelist-doc").value;
+                s.pubKickerKontak = document.getElementById("set-pub-kicker-kontak").value;
+                s.pubTitleSchedule = document.getElementById("set-pub-title-schedule").value;
+                s.pubSubtitleSchedule = document.getElementById("set-pub-subtitle-schedule").value;
+                s.pubTitleSocials = document.getElementById("set-pub-title-socials").value;
+                s.pubContactHintText = document.getElementById("set-pub-contact-hint").value;
+            }
             renderPublicDashboard();
             updateInvoicePreview();
             persistState();
         }
 
         async function saveAllSettings() {
+            if (!userHasPermission("settings")) return showToast("Anda tidak memiliki akses mengubah pengaturan ini.", "error");
             const s = appState.settings;
-            s.officeAddress = document.getElementById("set-office-address").value;
-            s.bankInfo = document.getElementById("set-bank-info").value;
-            s.signerName = document.getElementById("set-signer-name").value;
-            s.signerRole = document.getElementById("set-signer-role").value;
+            if (userHasPermission("settings:profile")) {
+                s.officeAddress = document.getElementById("set-office-address").value;
+                s.bankInfo = document.getElementById("set-bank-info").value;
+            }
+            if (userHasPermission("settings:signature")) {
+                s.signerName = document.getElementById("set-signer-name").value;
+                s.signerRole = document.getElementById("set-signer-role").value;
+            }
             liveSyncBrandHeader();
             applyAppearance();
             updateInvoicePreview();
@@ -3942,6 +4173,7 @@
         }
 
         async function handleLogoUpload(e) {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat mengubah pengaturan ini.", "error");
             const file = e.target.files?.[0];
             if (!file) return;
             appState.settings.logoData = await compressLogoTransparent(file, 340);
@@ -3952,6 +4184,7 @@
         }
 
         function updateLogoTransform() {
+            if (!userHasPermission("settings")) return;
             appState.settings.logoZoom = Number(document.getElementById("set-logo-zoom").value) || 100;
             appState.settings.logoFit = document.getElementById("set-logo-fit").value;
             document.getElementById("logo-zoom-val").textContent = `${appState.settings.logoZoom}%`;
@@ -3960,6 +4193,7 @@
         }
 
         async function removeLogo() {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat mengubah pengaturan ini.", "error");
             appState.settings.logoData = "";
             renderBrandLogos();
             isInitialCloudLoaded = true;
@@ -3967,6 +4201,7 @@
         }
 
         async function handleInvoiceLogoUpload(e) {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat mengubah pengaturan ini.", "error");
             const file = e.target.files?.[0];
             if (!file) return;
             appState.settings.invoiceLogoData = await compressLogoTransparent(file, 400);
@@ -3980,6 +4215,7 @@
         }
 
         async function toggleShowInvoiceLogoOption() {
+            if (!userHasPermission("settings")) return;
             appState.settings.showInvoiceLogo = document.getElementById("set-show-invoice-logo").checked;
             renderBrandLogos();
             isInitialCloudLoaded = true;
@@ -3987,6 +4223,7 @@
         }
 
         function updateInvoiceLogoSize() {
+            if (!userHasPermission("settings")) return;
             const sz = Number(document.getElementById("set-inv-logo-size").value) || 56;
             appState.settings.invoiceLogoSize = sz;
             document.getElementById("inv-logo-size-val").textContent = `${sz}px`;
@@ -3995,6 +4232,7 @@
         }
 
         async function removeInvoiceLogo() {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat mengubah pengaturan ini.", "error");
             appState.settings.invoiceLogoData = "";
             const inp = document.getElementById("set-inv-logo-file");
             if (inp) inp.value = "";
@@ -4005,6 +4243,7 @@
         }
 
         async function toggleShowSignatureOption() {
+            if (!userHasPermission("settings")) return;
             appState.settings.showSignatureOnInvoice = document.getElementById("set-show-signature").checked;
             syncSignaturePreview();
             updateInvoicePreview();
@@ -4074,6 +4313,7 @@
         }
 
         async function applyDrawnSignature() {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat mengubah tanda tangan.", "error");
             const canvas = document.getElementById("sig-draw-canvas");
             if (!canvas) return;
             appState.settings.signatureData = canvas.toDataURL("image/png");
@@ -4085,6 +4325,7 @@
         }
 
         function handleSignatureUpload(e) {
+            if (!userHasPermission("settings")) return;
             const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
@@ -4100,6 +4341,7 @@
         }
 
         async function reprocessSignatureThreshold() {
+            if (!userHasPermission("settings")) return;
             const thresh = Number(document.getElementById("set-sig-threshold").value) || 210;
             document.getElementById("sig-threshold-val").textContent = thresh;
             appState.settings.signatureThreshold = thresh;
@@ -4125,6 +4367,7 @@
         }
 
         async function clearSignatureImage() {
+            if (!userHasPermission("settings")) return;
             rawSignatureImg = null;
             appState.settings.signatureData = "";
             clearSignaturePad();
@@ -4152,14 +4395,48 @@
             }
         }
 
+        function toggleStaffPermissionsForm() {
+            const roleVal = document.getElementById("user-role-input")?.value || "";
+            const isAdm = roleVal.toLowerCase().includes("admin") || roleVal.toLowerCase().includes("owner");
+            const box = document.getElementById("staff-permissions-box");
+            if (box) box.classList.toggle("hidden", isAdm);
+        }
+
         async function saveUser(e) {
             e.preventDefault();
+            if (!isUserAdmin()) return showToast("Hanya Admin yang dapat mengelola akun & hak akses.", "error");
             const editId = document.getElementById("user-edit-id").value;
+            const role = document.getElementById("user-role-input").value;
+            const isAdm = role.toLowerCase().includes("admin") || role.toLowerCase().includes("owner");
+            const settingsPanels = {
+                profile: !!document.getElementById("perm-set-profile")?.checked,
+                signature: !!document.getElementById("perm-set-signature")?.checked,
+                categories: !!document.getElementById("perm-set-categories")?.checked,
+                sidebar: !!document.getElementById("perm-set-sidebar")?.checked,
+                colors: !!document.getElementById("perm-set-colors")?.checked,
+                invtable: !!document.getElementById("perm-set-invtable")?.checked,
+                public: !!document.getElementById("perm-set-public")?.checked
+            };
             const uObj = {
                 id: editId || "u_" + Date.now(),
                 name: document.getElementById("user-name-input").value,
-                role: document.getElementById("user-role-input").value,
-                password: document.getElementById("user-pass-input").value
+                role,
+                password: document.getElementById("user-pass-input").value,
+                permissions: isAdm
+                    ? {
+                        finance: true,
+                        events: true,
+                        custom: true,
+                        settings: true,
+                        settingsPanels: { profile: true, signature: true, categories: true, sidebar: true, colors: true, invtable: true, public: true }
+                    }
+                    : {
+                        finance: !!document.getElementById("perm-finance")?.checked,
+                        events: !!document.getElementById("perm-events")?.checked,
+                        custom: !!document.getElementById("perm-custom")?.checked,
+                        settings: false,
+                        settingsPanels
+                    }
             };
             if (editId) {
                 const idx = appState.users.findIndex(u => u.id === editId);
@@ -4171,21 +4448,36 @@
             renderUsersTable();
             isInitialCloudLoaded = true;
             await persistState(true);
-            showToast("Akun pengguna disimpan.");
+            showToast("Akun & hak akses pengguna disimpan.");
         }
 
         function editUser(id) {
+            if (!isUserAdmin()) return showToast("Hanya Admin yang dapat mengedit user.", "error");
             const u = appState.users.find(x => x.id === id);
             if (!u) return;
             document.getElementById("user-edit-id").value = u.id;
             document.getElementById("user-name-input").value = u.name;
             document.getElementById("user-role-input").value = u.role;
             document.getElementById("user-pass-input").value = u.password;
+            const perms = u.permissions || {};
+            const sp = perms.settingsPanels || {};
+            if (document.getElementById("perm-finance")) document.getElementById("perm-finance").checked = !!perms.finance;
+            if (document.getElementById("perm-events")) document.getElementById("perm-events").checked = !!perms.events;
+            if (document.getElementById("perm-custom")) document.getElementById("perm-custom").checked = !!perms.custom;
+            if (document.getElementById("perm-set-profile")) document.getElementById("perm-set-profile").checked = !!sp.profile;
+            if (document.getElementById("perm-set-signature")) document.getElementById("perm-set-signature").checked = !!sp.signature;
+            if (document.getElementById("perm-set-categories")) document.getElementById("perm-set-categories").checked = !!sp.categories;
+            if (document.getElementById("perm-set-sidebar")) document.getElementById("perm-set-sidebar").checked = !!sp.sidebar;
+            if (document.getElementById("perm-set-colors")) document.getElementById("perm-set-colors").checked = !!sp.colors;
+            if (document.getElementById("perm-set-invtable")) document.getElementById("perm-set-invtable").checked = !!sp.invtable;
+            if (document.getElementById("perm-set-public")) document.getElementById("perm-set-public").checked = !!sp.public;
+            toggleStaffPermissionsForm();
             document.getElementById("user-submit-btn").textContent = "Update User";
             document.getElementById("user-cancel-btn").classList.remove("hidden");
         }
 
         async function deleteUser(id) {
+            if (!isUserAdmin()) return showToast("Hanya Admin yang dapat menghapus user.", "error");
             if (appState.users.length <= 1) return showToast("Minimal harus ada 1 akun Admin.", "error");
             appState.users = appState.users.filter(u => u.id !== id);
             renderUsersTable();
@@ -4197,24 +4489,57 @@
             document.getElementById("user-edit-id").value = "";
             document.getElementById("user-name-input").value = "";
             document.getElementById("user-pass-input").value = "";
+            if (document.getElementById("perm-finance")) document.getElementById("perm-finance").checked = false;
+            if (document.getElementById("perm-events")) document.getElementById("perm-events").checked = false;
+            if (document.getElementById("perm-custom")) document.getElementById("perm-custom").checked = false;
+            ["perm-set-profile", "perm-set-signature", "perm-set-categories", "perm-set-sidebar", "perm-set-colors", "perm-set-invtable", "perm-set-public"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = false;
+            });
+            toggleStaffPermissionsForm();
             document.getElementById("user-submit-btn").textContent = "Tambah User";
             document.getElementById("user-cancel-btn").classList.add("hidden");
         }
 
         function renderUsersTable() {
-            document.getElementById("users-tbody").innerHTML = appState.users.map(u => `
+            document.getElementById("users-tbody").innerHTML = appState.users.map(u => {
+                const isAdm = (u.role || "").toLowerCase().includes("admin") || (u.role || "").toLowerCase().includes("owner");
+                const p = u.permissions || {};
+                const sp = p.settingsPanels || {};
+                const badges = ["Invoice Belum Lunas & GDrive"];
+                if (isAdm) badges.push("Akses Penuh Admin");
+                else {
+                    if (p.finance) badges.push("Keuangan");
+                    if (p.events) badges.push("Jadwal Event");
+                    if (p.custom) badges.push("Tabel Kustom");
+                    const setNames = [];
+                    if (sp.profile) setNames.push("Profil & Logo");
+                    if (sp.signature) setNames.push("TTD");
+                    if (sp.categories) setNames.push("Kategori");
+                    if (sp.sidebar) setNames.push("Sidebar");
+                    if (sp.colors) setNames.push("Warna & BG");
+                    if (sp.invtable) setNames.push("Tabel Invoice");
+                    if (sp.public) setNames.push("Tampilan & Pricelist");
+                    if (setNames.length > 0) badges.push(`Pengaturan (${setNames.join(", ")})`);
+                }
+                return `
                 <tr>
                     <td class="py-2 px-4 font-bold">${u.name}</td>
-                    <td class="py-2 px-4">${u.role}</td>
+                    <td class="py-2 px-4">
+                        <span class="font-semibold block">${u.role}</span>
+                        <span class="text-[10px] text-indigo-600 dark:text-indigo-400">${badges.join(" • ")}</span>
+                    </td>
                     <td class="py-2 px-4 font-mono">${u.password}</td>
                     <td class="py-2 px-4 text-center space-x-1">
                         <button onclick="editUser('${u.id}')" class="text-indigo-600 p-1"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteUser('${u.id}')" class="text-rose-600 p-1"><i class="fa-solid fa-trash"></i></button>
                     </td>
-                </tr>`).join("");
+                </tr>`;
+            }).join("");
         }
 
         async function addMasterCategory(kind) {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat mengubah kategori.", "error");
             const map = {
                 income: { inp: "new-cat-income", arr: appState.settings.incomeCategories },
                 expense: { inp: "new-cat-expense", arr: appState.settings.expenseCategories },
@@ -4231,6 +4556,7 @@
         }
 
         async function removeMasterCategory(kind, idx) {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat menghapus kategori.", "error");
             if (kind === "income") appState.settings.incomeCategories.splice(idx, 1);
             if (kind === "expense") appState.settings.expenseCategories.splice(idx, 1);
             if (kind === "status") appState.settings.eventStatuses.splice(idx, 1);
@@ -4255,6 +4581,7 @@
 
         async function addCustomSidebarMenu(e) {
             e.preventDefault();
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat menambah menu.", "error");
             const label = document.getElementById("new-sidebar-label").value.trim();
             const icon = document.getElementById("new-sidebar-icon").value;
             const template = document.getElementById("new-sidebar-template").value;
@@ -4279,6 +4606,7 @@
         }
 
         async function moveSidebarMenu(idx, dir) {
+            if (!userHasPermission("settings")) return;
             const list = appState.settings.sidebarMenus;
             const target = idx + dir;
             if (target < 0 || target >= list.length) return;
@@ -4290,12 +4618,14 @@
         }
 
         function updateSidebarMenuLabel(idx, val) {
+            if (!userHasPermission("settings")) return;
             appState.settings.sidebarMenus[idx].label = val;
             renderSidebarNav();
             persistState();
         }
 
         async function deleteSidebarMenu(idx) {
+            if (!userHasPermission("settings")) return showToast("Hanya Admin yang dapat menghapus menu.", "error");
             const m = appState.settings.sidebarMenus[idx];
             if (["dashboard", "finance", "invoice", "events", "settings"].includes(m.key)) {
                 return showToast("Menu utama bawaan tidak dapat dihapus.", "error");
@@ -4344,6 +4674,7 @@
         }
 
         async function addCustomMenuRow() {
+            if (!userHasPermission("custom")) return showToast("Anda tidak memiliki akses menambah data tabel ini.", "error");
             const m = appState.settings.sidebarMenus.find(x => x.key === activeCustomMenuKey);
             if (!m) return;
             if (!m.rows) m.rows = [];
@@ -4354,6 +4685,7 @@
         }
 
         async function addCustomMenuColumn() {
+            if (!userHasPermission("custom")) return showToast("Anda tidak memiliki akses menambah kolom tabel ini.", "error");
             const m = appState.settings.sidebarMenus.find(x => x.key === activeCustomMenuKey);
             if (!m) return;
             if (!m.columns) m.columns = [];
@@ -4364,6 +4696,7 @@
         }
 
         function updateCustomMenuCell(rIdx, cIdx, val) {
+            if (!userHasPermission("custom")) return;
             const m = appState.settings.sidebarMenus.find(x => x.key === activeCustomMenuKey);
             if (!m || !m.rows[rIdx]) return;
             m.rows[rIdx][cIdx] = val;
@@ -4371,6 +4704,7 @@
         }
 
         async function deleteCustomMenuRow(rIdx) {
+            if (!userHasPermission("custom")) return showToast("Anda tidak memiliki akses menghapus baris tabel ini.", "error");
             const m = appState.settings.sidebarMenus.find(x => x.key === activeCustomMenuKey);
             if (!m) return;
             m.rows.splice(rIdx, 1);
@@ -4381,6 +4715,7 @@
 
         // Warna, Background Gambar & Ukuran Teks
         function liveUpdatePublicColors() {
+            if (!userHasPermission("settings")) return;
             const s = appState.settings;
             s.pubHeaderColor = document.getElementById("set-color-header").value;
             s.pubBgColor = document.getElementById("set-color-bg").value;
@@ -4398,6 +4733,7 @@
         }
 
         function liveUpdateTextAndBgSettings() {
+            if (!userHasPermission("settings")) return;
             const s = appState.settings;
             s.customTextColor = document.getElementById("set-color-text").value;
             s.appFontScale = Number(document.getElementById("set-font-scale").value) || 100;
@@ -4410,6 +4746,7 @@
         }
 
         async function resetCustomTextColor() {
+            if (!userHasPermission("settings")) return;
             appState.settings.customTextColor = "";
             document.getElementById("lbl-color-text").textContent = "Otomatis Tema";
             applyAppearance();
@@ -4418,6 +4755,7 @@
         }
 
         async function handleBgImageUpload(e) {
+            if (!userHasPermission("settings")) return;
             const file = e.target.files?.[0];
             if (!file) return;
             appState.settings.pubBgImage = await compressImageFile(file, 1180, 0.68);
@@ -4430,6 +4768,7 @@
         }
 
         async function removeCustomBgImage() {
+            if (!userHasPermission("settings")) return;
             appState.settings.pubBgImage = "";
             document.getElementById("btn-remove-bg-image").classList.add("hidden");
             document.getElementById("set-bg-image-status").textContent = "Gambar background dihapus.";
@@ -4439,6 +4778,7 @@
         }
 
         async function resetPublicAppearanceColors() {
+            if (!userHasPermission("settings")) return;
             const s = appState.settings;
             s.pubHeaderColor = "#ffffff";
             s.pubBgColor = "#f8fafc";
@@ -4529,6 +4869,7 @@
         }
 
         async function movePubLayoutSection(idx, dir) {
+            if (!isUserAdmin()) return showToast("Hanya Admin yang dapat mengubah tata letak dashboard utama.", "error");
             const list = appState.settings.pubLayoutSections;
             const target = idx + dir;
             if (target < 0 || target >= list.length) return;
@@ -4548,12 +4889,13 @@
                         <button type="button" onclick="movePubLayoutSection(${idx}, 1)" class="p-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-amber-100"><i class="fa-solid fa-arrow-down"></i></button>
                     </td>
                     <td class="py-2 px-3 font-semibold">${sec.defaultName}</td>
-                    <td class="py-2 px-3"><input type="text" value="${sec.navLabel}" oninput="appState.settings.pubLayoutSections[${idx}].navLabel=this.value; renderPublicTopNav(); persistState();" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"></td>
-                    <td class="py-2 px-3 text-center"><input type="checkbox" ${sec.visible !== false ? "checked" : ""} onchange="appState.settings.pubLayoutSections[${idx}].visible=this.checked; renderPublicDashboard(); persistState(true);"></td>
+                    <td class="py-2 px-3"><input type="text" value="${sec.navLabel}" oninput="if(!isUserAdmin()) return; appState.settings.pubLayoutSections[${idx}].navLabel=this.value; renderPublicTopNav(); persistState();" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-transparent font-semibold"></td>
+                    <td class="py-2 px-3 text-center"><input type="checkbox" ${sec.visible !== false ? "checked" : ""} onchange="if(!isUserAdmin()){this.checked=!this.checked;return;} appState.settings.pubLayoutSections[${idx}].visible=this.checked; renderPublicDashboard(); persistState(true);"></td>
                 </tr>`).join("");
         }
 
         async function handleDocPricelistImageUpload(e) {
+            if (!userHasPermission("settings")) return;
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
             if (!appState.settings.docPricelistImages) appState.settings.docPricelistImages = [];
@@ -4569,6 +4911,7 @@
         }
 
         async function removeDocPricelistImage() {
+            if (!userHasPermission("settings")) return;
             appState.settings.docPricelistImages = [];
             appState.settings.docPricelistImage = "";
             renderDocPricelistSettingsPreview();
@@ -4578,6 +4921,7 @@
         }
 
         async function handleDocPricelistPdfUpload(e) {
+            if (!userHasPermission("settings")) return;
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
             if (!appState.settings.docPricelistPdfs) appState.settings.docPricelistPdfs = [];
@@ -4596,6 +4940,7 @@
         }
 
         async function removeDocPricelistPdf() {
+            if (!userHasPermission("settings")) return;
             appState.settings.docPricelistPdfs = [];
             appState.settings.docPricelistPdfData = "";
             renderDocPricelistSettingsPreview();
@@ -4605,6 +4950,7 @@
         }
 
         function updateDocPricelistLinkAndNote() {
+            if (!userHasPermission("settings")) return;
             appState.settings.docPricelistLink = document.getElementById("set-doc-pl-link").value.trim();
             appState.settings.docPricelistNote = document.getElementById("set-doc-pl-note").value;
             renderPublicPricelistDoc();
@@ -4630,6 +4976,7 @@
 
         async function addAiPricelistItem(e) {
             e.preventDefault();
+            if (!userHasPermission("settings")) return;
             const name = document.getElementById("new-ai-pkg-name").value.trim();
             const price = document.getElementById("new-ai-pkg-price").value.trim();
             const desc = document.getElementById("new-ai-pkg-desc").value.trim();
@@ -4643,6 +4990,7 @@
         }
 
         async function deleteAiPricelistItem(idx) {
+            if (!userHasPermission("settings")) return;
             appState.settings.aiPricelist.splice(idx, 1);
             renderAiPricelistSettings();
             renderPublicPricelistDoc();
@@ -4651,6 +4999,7 @@
         }
 
         async function handleAiPdfUpload(e) {
+            if (!userHasPermission("settings")) return;
             const file = e.target.files?.[0];
             if (!file) return;
             appState.settings.aiPdfName = file.name;
@@ -4662,6 +5011,7 @@
         }
 
         async function removeAiPricelistPdf() {
+            if (!userHasPermission("settings")) return;
             appState.settings.aiPdfName = "";
             appState.settings.aiPdfData = "";
             renderAiPricelistSettings();
@@ -4670,6 +5020,7 @@
         }
 
         async function handleAiPricelistImageUpload(e) {
+            if (!userHasPermission("settings")) return;
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
             if (!appState.settings.aiPricelistImages) appState.settings.aiPricelistImages = [];
@@ -4682,6 +5033,7 @@
         }
 
         async function clearAiPricelistImages() {
+            if (!userHasPermission("settings")) return;
             appState.settings.aiPricelistImages = [];
             renderAiPricelistSettings();
             isInitialCloudLoaded = true;
@@ -4689,6 +5041,7 @@
         }
 
         function updateAiKnowledgeNotes(val) {
+            if (!userHasPermission("settings")) return;
             appState.settings.aiPdfText = val;
             persistState();
         }
@@ -4716,6 +5069,7 @@
 
         async function addPortfolioSlide(e) {
             e.preventDefault();
+            if (!userHasPermission("settings")) return;
             const title = document.getElementById("new-pf-title").value.trim();
             const caption = document.getElementById("new-pf-caption").value.trim();
             const file = document.getElementById("new-pf-image").files?.[0];
@@ -4731,6 +5085,7 @@
         }
 
         async function deletePortfolioSlide(idx) {
+            if (!userHasPermission("settings")) return;
             appState.settings.publicPortfolio.splice(idx, 1);
             renderPortfolioSettingsTable();
             renderPublicPortfolio();
@@ -4751,6 +5106,7 @@
 
         async function addPublicContact(e) {
             e.preventDefault();
+            if (!userHasPermission("settings")) return;
             const name = document.getElementById("new-cp-name").value.trim();
             const value = document.getElementById("new-cp-value").value.trim();
             if (!appState.settings.publicContacts) appState.settings.publicContacts = [];
@@ -4763,6 +5119,7 @@
         }
 
         async function deletePublicContact(idx) {
+            if (!userHasPermission("settings")) return;
             appState.settings.publicContacts.splice(idx, 1);
             renderContactsAndSocialsSettings();
             renderPublicSocialsAndCp();
@@ -4772,6 +5129,7 @@
 
         async function addPublicSocial(e) {
             e.preventDefault();
+            if (!userHasPermission("settings")) return;
             const platform = document.getElementById("new-soc-platform").value;
             const url = document.getElementById("new-soc-url").value.trim();
             if (!appState.settings.publicSocials) appState.settings.publicSocials = [];
@@ -4784,6 +5142,7 @@
         }
 
         async function deletePublicSocial(idx) {
+            if (!userHasPermission("settings")) return;
             appState.settings.publicSocials.splice(idx, 1);
             renderContactsAndSocialsSettings();
             renderPublicSocialsAndCp();
@@ -4811,6 +5170,7 @@
 
         async function addPartnerLogoItem(e) {
             e.preventDefault();
+            if (!userHasPermission("settings")) return;
             const name = document.getElementById("new-partner-name").value.trim();
             const file = document.getElementById("new-partner-logo").files?.[0];
             if (!file) return;
@@ -4826,6 +5186,7 @@
         }
 
         async function deletePartnerLogoItem(idx) {
+            if (!userHasPermission("settings")) return;
             appState.settings.publicPartners.splice(idx, 1);
             renderPartnersSettingsGrid();
             renderPublicPartners();
@@ -4865,6 +5226,7 @@
             renderPublicDashboard();
             renderSidebarNav();
             if (currentUser) {
+                enforceWorkspaceRolePermissions();
                 renderDashboardStats();
                 populateTxCategories();
                 renderTransactions();
@@ -4879,19 +5241,20 @@
         }
 
         Object.assign(window, {
+            isUserAdmin,
             toggleTheme, toggleSidebar, toggleMobileSidebar, switchTab, openCustomMenuTab, forceManualSyncNow,
             openLoginModal, closeLoginModal, togglePasswordVisibility, handleLogin, logoutUser, toggleNotifPopover,
             setActivePublicNav, prevPortfolioSlide, nextPortfolioSlide, openPortfolioLightbox, closePortfolioLightbox, prevPortfolioLightbox, nextPortfolioLightbox,
             prevPricelistSlide, nextPricelistSlide, renderPublicSchedule,
             togglePublicAiChat, sendQuickAiPrompt, handlePublicAiChat,
             populateTxCategories, saveTransaction, editTransaction, deleteTransaction, resetTxForm, renderTransactions,
-            setDocType, autoGenerateDocNumber, addInvoiceItemRow, removeInvoiceItemRow, updateInvoicePreview, saveDocument, editDocument, deleteDocument, resetInvoiceForm, downloadCurrentInvoice, renderInvoices,
+            setDocType, autoGenerateDocNumber, addInvoiceItemRow, removeInvoiceItemRow, updateInvoicePreview, saveDocument, previewDocumentOnly, editDocument, deleteDocument, resetInvoiceForm, downloadCurrentInvoice, renderInvoices,
             saveEvent, editEvent, deleteEvent, resetEventForm,
             toggleSettingsCard, toggleAllSettingsCards, liveSyncBrandHeader, saveAllSettings,
             handleLogoUpload, updateLogoTransform, removeLogo,
             handleInvoiceLogoUpload, toggleShowInvoiceLogoOption, updateInvoiceLogoSize, removeInvoiceLogo,
             toggleShowSignatureOption, switchSignatureMode, clearSignaturePad, applyDrawnSignature, handleSignatureUpload, reprocessSignatureThreshold, clearSignatureImage,
-            saveUser, editUser, deleteUser, resetUserForm, addMasterCategory, removeMasterCategory,
+            toggleStaffPermissionsForm, saveUser, editUser, deleteUser, resetUserForm, addMasterCategory, removeMasterCategory,
             toggleCustomColsInput, addCustomSidebarMenu, moveSidebarMenu, updateSidebarMenuLabel, deleteSidebarMenu,
             addCustomMenuRow, addCustomMenuColumn, updateCustomMenuCell, deleteCustomMenuRow,
             liveUpdatePublicColors, liveUpdateTextAndBgSettings, resetCustomTextColor, handleBgImageUpload, removeCustomBgImage, resetPublicAppearanceColors,
