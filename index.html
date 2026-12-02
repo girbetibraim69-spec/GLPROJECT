@@ -1907,7 +1907,7 @@
     <!-- ========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Konfigurasi State Default
@@ -2026,7 +2026,7 @@
         let activePublicNavKey = "rumah";
         let activeCustomMenuKey = null;
 
-        // Firebase Multi-Document Chunked Sync Variables (Bebas batas 1 MB per dokumen)
+        // Firebase Multi-Document Chunked Sync Variables (Langsung terkoneksi tanpa terblokir domain Auth)
         let db = null;
         let auth = null;
         let currentAppId = "glproject-286ae";
@@ -2036,7 +2036,6 @@
         let isInitialCloudLoaded = false;
         let saveDebounceTimer = null;
         let hasPendingCloudSave = false;
-        let lastMediaVersion = 0;
 
         // ==========================================
         // UTILITIES & ROMAN MONTH FORMATTER
@@ -2288,7 +2287,6 @@
 
             const putChunk = (key, value) => {
                 if (value && value !== "__MEDIA_REF__") {
-                    // Pastikan setiap chunk aman di bawah batas 900KB Firestore
                     if (value.length <= 900000) {
                         chunks[key] = value;
                         return "__MEDIA_REF__";
@@ -2377,7 +2375,6 @@
                 const now = Date.now();
                 const chunkKeys = Object.keys(chunks);
 
-                // Simpan setiap file gambar/PDF ke dokumennya masing-masing agar tidak pernah melebihi batas 1MB
                 await Promise.all(chunkKeys.map(async (key) => {
                     const cRef = doc(db, "artifacts", currentAppId, "public", "data", "workspace", `media_${key}`);
                     await setDoc(cRef, { val: chunks[key], updatedAt: now });
@@ -2407,7 +2404,10 @@
 
         async function forceManualSyncNow() {
             if (!cloudDocRef) {
-                showToast("Sedang menghubungkan ke Firebase Cloud...", "error");
+                await initCloudSync();
+            }
+            if (!cloudDocRef) {
+                showToast("Gagal terhubung ke Firebase Cloud. Periksa koneksi internet Anda.", "error");
                 return;
             }
             isInitialCloudLoaded = true;
@@ -2468,83 +2468,85 @@
                 db = getFirestore(app);
                 currentAppId = typeof __app_id !== "undefined" ? __app_id : "glproject-286ae";
 
-                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+                // Coba login anonim secara non-blocking (jika domain GitHub belum terdaftar di Authorized Domains, Firestore tetap jalan karena Rules publik aktif)
+                try {
+                    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (authErr) {
+                    console.warn("Firebase Auth dilewati, langsung menggunakan koneksi Firestore publik:", authErr);
                 }
 
-                onAuthStateChanged(auth, async (user) => {
-                    if (!user) return;
-                    cloudDocRef = doc(db, "artifacts", currentAppId, "public", "data", "workspace", "mainState");
-                    mediaManifestRef = doc(db, "artifacts", currentAppId, "public", "data", "workspace", "mediaManifest");
+                cloudDocRef = doc(db, "artifacts", currentAppId, "public", "data", "workspace", "mainState");
+                mediaManifestRef = doc(db, "artifacts", currentAppId, "public", "data", "workspace", "mediaManifest");
 
-                    try {
-                        const [initCoreSnap, initManifestSnap] = await Promise.all([
-                            getDoc(cloudDocRef),
-                            getDoc(mediaManifestRef)
-                        ]);
+                try {
+                    const [initCoreSnap, initManifestSnap] = await Promise.all([
+                        getDoc(cloudDocRef),
+                        getDoc(mediaManifestRef)
+                    ]);
 
-                        if (initCoreSnap.exists() && initCoreSnap.data().payload) {
-                            isApplyingRemote = true;
-                            const coreData = initCoreSnap.data();
-                            const remoteData = JSON.parse(coreData.payload);
-                            mergeState(remoteData);
-
-                            const keys = coreData.mediaKeys || (initManifestSnap.exists() ? initManifestSnap.data().keys : []);
-                            if (Array.isArray(keys) && keys.length > 0) {
-                                await fetchAndHydrateAllMediaChunks(keys);
-                            }
-
-                            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-                            renderAll();
-                            isApplyingRemote = false;
-                            isInitialCloudLoaded = true;
-                        } else {
-                            isInitialCloudLoaded = true;
-                            if (localStorage.getItem(LOCAL_STORAGE_KEY)) {
-                                await flushCloudSaveNow();
-                            }
-                        }
-                        updateSyncIndicator("ok", "Tersinkronisasi Cloud");
-                    } catch (firstErr) {
-                        console.warn("Gagal membaca data awal Firestore:", firstErr);
-                        isInitialCloudLoaded = false;
-                        updateSyncIndicator("err", "Cek Rules Firestore");
-                        showToast("Gagal terhubung ke database Cloud. Cek tab Rules di Firestore!", "error");
-                    }
-
-                    // Dengarkan perubahan real-time dari perangkat lain
-                    onSnapshot(cloudDocRef, async (snap) => {
-                        if (!snap.exists() || !snap.data().payload || hasPendingCloudSave) return;
+                    if (initCoreSnap.exists() && initCoreSnap.data().payload) {
                         isApplyingRemote = true;
-                        try {
-                            const coreData = snap.data();
-                            const remoteData = JSON.parse(coreData.payload);
-                            mergeState(remoteData);
+                        const coreData = initCoreSnap.data();
+                        const remoteData = JSON.parse(coreData.payload);
+                        mergeState(remoteData);
 
-                            const keys = coreData.mediaKeys || [];
-                            if (Array.isArray(keys) && keys.length > 0) {
-                                await fetchAndHydrateAllMediaChunks(keys);
-                            }
-
-                            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
-                            renderAll();
-                            isInitialCloudLoaded = true;
-                            updateSyncIndicator("ok", "Tersinkronisasi Cloud");
-                        } catch (err) {
-                            console.warn("Gagal parse snapshot:", err);
+                        const keys = coreData.mediaKeys || (initManifestSnap.exists() ? initManifestSnap.data().keys : []);
+                        if (Array.isArray(keys) && keys.length > 0) {
+                            await fetchAndHydrateAllMediaChunks(keys);
                         }
+
+                        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+                        renderAll();
                         isApplyingRemote = false;
-                    }, (err) => {
-                        console.warn("Firestore snapshot error:", err);
-                        updateSyncIndicator("err", "Cek Rules Firestore");
-                    });
+                        isInitialCloudLoaded = true;
+                    } else {
+                        isInitialCloudLoaded = true;
+                        if (localStorage.getItem(LOCAL_STORAGE_KEY)) {
+                            await flushCloudSaveNow();
+                        }
+                    }
+                    updateSyncIndicator("ok", "Tersinkronisasi Cloud");
+                } catch (firstErr) {
+                    console.warn("Gagal membaca data awal Firestore:", firstErr);
+                    isInitialCloudLoaded = false;
+                    updateSyncIndicator("err", "Cek Rules Firestore");
+                    showToast("Gagal terhubung ke database Cloud. Cek tab Rules di Firestore!", "error");
+                }
+
+                // Dengarkan perubahan real-time dari perangkat lain secara langsung
+                onSnapshot(cloudDocRef, async (snap) => {
+                    if (!snap.exists() || !snap.data().payload || hasPendingCloudSave) return;
+                    isApplyingRemote = true;
+                    try {
+                        const coreData = snap.data();
+                        const remoteData = JSON.parse(coreData.payload);
+                        mergeState(remoteData);
+
+                        const keys = coreData.mediaKeys || [];
+                        if (Array.isArray(keys) && keys.length > 0) {
+                            await fetchAndHydrateAllMediaChunks(keys);
+                        }
+
+                        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+                        renderAll();
+                        isInitialCloudLoaded = true;
+                        updateSyncIndicator("ok", "Tersinkronisasi Cloud");
+                    } catch (err) {
+                        console.warn("Gagal parse snapshot:", err);
+                    }
+                    isApplyingRemote = false;
+                }, (err) => {
+                    console.warn("Firestore snapshot error:", err);
+                    updateSyncIndicator("err", "Cek Rules Firestore");
                 });
             } catch (err) {
-                console.warn("Mode penyimpanan lokal aktif:", err);
+                console.warn("Gagal inisialisasi Firebase:", err);
                 isInitialCloudLoaded = false;
-                updateSyncIndicator("err", "Offline / Cek Auth");
+                updateSyncIndicator("err", "Gagal Koneksi Cloud");
             }
         }
 
