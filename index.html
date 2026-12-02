@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id" class="light">
 <head>
@@ -39,6 +38,96 @@
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
 
+        /* Custom Background Fullscreen Layer */
+        #global-custom-bg-layer {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 0;
+            pointer-events: none;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            transition: opacity 0.25s ease;
+        }
+        #global-custom-bg-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 0;
+            pointer-events: none;
+            transition: background-color 0.25s ease;
+        }
+        body.has-custom-bg {
+            background-color: transparent !important;
+        }
+        body.has-custom-bg #public-landing-view,
+        body.has-custom-bg #workspace-view {
+            background-color: transparent !important;
+            background-image: none !important;
+            position: relative;
+            z-index: 1;
+        }
+        body.has-custom-bg #pub-main-header {
+            background-color: rgba(255, 255, 255, 0.78) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        html.dark body.has-custom-bg #pub-main-header {
+            background-color: rgba(2, 6, 23, 0.78) !important;
+        }
+        body.has-custom-bg #public-landing-view .bg-white,
+        body.has-custom-bg #public-landing-view .bg-slate-50\/80,
+        body.has-custom-bg #workspace-view .bg-white:not(#invoice-printable) {
+            background-color: rgba(255, 255, 255, 0.80) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        html.dark body.has-custom-bg #public-landing-view .dark\:bg-slate-900,
+        html.dark body.has-custom-bg #public-landing-view .dark\:bg-slate-900\/70,
+        html.dark body.has-custom-bg #workspace-view .dark\:bg-slate-900 {
+            background-color: rgba(15, 23, 42, 0.80) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Auto-Responsive Mobile Screen Adaptation */
+        @media (max-width: 768px) {
+            #pub-sections-container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+                padding-top: 1.75rem !important;
+                padding-bottom: 5.5rem !important;
+                gap: 2.75rem !important;
+            }
+            #pub-hero-title {
+                font-size: clamp(1.65rem, 7.2vw, 2.4rem) !important;
+                line-height: 1.18 !important;
+            }
+            #pub-title-portfolio,
+            #pub-title-pricelist-doc,
+            #pub-title-schedule,
+            #pub-heading-tentang {
+                font-size: clamp(1.5rem, 6.5vw, 2.25rem) !important;
+            }
+            #workspace-view main {
+                padding: 1rem !important;
+            }
+            #app-sidebar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                z-index: 45;
+                box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.25);
+            }
+            #app-sidebar.mobile-closed {
+                transform: translateX(-100%);
+            }
+        }
+
         /* Print Styling */
         @media print {
             body * { visibility: hidden; }
@@ -53,13 +142,17 @@
 </head>
 <body id="app-body" class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
+    <!-- Lapisan Background Gambar Global Fullscreen (Auto-Fit Mobile & Desktop) -->
+    <div id="global-custom-bg-layer" class="hidden"></div>
+    <div id="global-custom-bg-overlay" class="hidden"></div>
+
     <!-- Toast Notification -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ========================================== -->
     <!-- 1. HALAMAN DASHBOARD PUBLIK (SEBELUM LOGIN) -->
     <!-- ========================================== -->
-    <div id="public-landing-view" class="min-h-screen flex-1 flex flex-col bg-white dark:bg-slate-950 transition-colors duration-200">
+    <div id="public-landing-view" class="min-h-screen flex-1 flex flex-col bg-white dark:bg-slate-950 transition-colors duration-200 relative z-10">
         <!-- Header Publik Bersih & Minimalis -->
         <header id="pub-main-header" class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-900 sticky top-0 z-30 transition-colors duration-200">
             <div class="max-w-6xl w-full mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
@@ -324,7 +417,7 @@
     <!-- ========================================== -->
     <!-- 2. WORKSPACE UTAMA (SETELAH LOGIN)         -->
     <!-- ========================================== -->
-    <div id="workspace-view" class="hidden min-h-screen flex-1 flex bg-slate-50 dark:bg-slate-950">
+    <div id="workspace-view" class="hidden min-h-screen flex-1 flex bg-slate-50 dark:bg-slate-950 relative z-10">
         
         <!-- Sidebar Kiri (Bisa di-Minimize) -->
         <aside id="app-sidebar" class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between transition-all duration-300 shrink-0 z-20">
@@ -363,7 +456,7 @@
                     <p class="sidebar-label text-slate-400">Status Sinkronisasi</p>
                     <p class="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mt-0.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                        <span id="sync-status-text" class="sidebar-label truncate">Tersinkronisasi</span>
+                        <span id="sync-status-text" class="sidebar-label truncate">Menghubungkan Cloud...</span>
                     </p>
                 </div>
             </div>
@@ -372,9 +465,12 @@
         <!-- Area Kanan Utama -->
         <div class="flex-1 flex flex-col min-w-0">
             <!-- Top Header Bar: Status Admin/User, Notifikasi & Tombol Keluar di Atas -->
-            <header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between gap-4 sticky top-0 z-10">
-                <div class="flex items-center gap-3 min-w-0">
-                    <h1 id="page-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">Ringkasan (Dashboard)</h1>
+            <header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-10">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button type="button" onclick="toggleMobileSidebar()" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0" title="Buka Menu">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                    <h1 id="page-title" class="text-sm sm:text-lg font-bold text-slate-900 dark:text-white truncate">Ringkasan (Dashboard)</h1>
                 </div>
 
                 <!-- Profil Akun Aktif, Notifikasi & Keluar -->
@@ -625,9 +721,7 @@
                                 <!-- Kop Surat -->
                                 <div class="flex items-start justify-between border-b border-slate-200 pb-6 gap-4">
                                     <div class="flex items-center gap-4">
-                                        <div id="prev-logo-frame" class="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center overflow-hidden shrink-0">
-                                            <i class="fa-solid fa-sparkles text-2xl"></i>
-                                        </div>
+                                        <div id="prev-logo-frame" class="hidden bg-transparent flex items-center justify-center shrink-0"></div>
                                         <div>
                                             <h2 id="prev-brand-name" class="text-xl font-extrabold text-slate-900">GLProject</h2>
                                             <p id="prev-brand-tagline" class="text-xs text-slate-500 mt-0.5">PT. Giandra Lintang Project</p>
@@ -872,10 +966,10 @@
                                 </div>
                             </div>
 
-                            <!-- Upload & Resize Logo -->
+                            <!-- Upload & Resize Logo Aplikasi (Header & Sidebar) -->
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <label class="text-xs font-bold">Upload Logo & Sesuaikan Bingkai</label>
+                                    <label class="text-xs font-bold">Upload Logo Aplikasi & Sesuaikan Bingkai</label>
                                     <button type="button" onclick="removeLogo()" class="text-[11px] text-rose-500 hover:underline">Hapus Logo</button>
                                 </div>
                                 <div class="flex items-center gap-4">
@@ -896,6 +990,37 @@
                                                     <option value="cover">Isi Penuh Frame</option>
                                                 </select>
                                             </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Upload Logo Khusus Invoice & Quotation (Terpisah, Tanpa Kotak/Background, Ada Pilihan Tampil) -->
+                            <div class="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/60 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <label class="text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                                        <i class="fa-solid fa-file-invoice mr-1"></i>Logo Khusus Invoice & Quotation (Terpisah)
+                                    </label>
+                                    <div class="flex items-center gap-3">
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                                            <input type="checkbox" id="set-show-invoice-logo" checked onchange="toggleShowInvoiceLogoOption()" class="w-4 h-4 rounded text-indigo-600 accent-indigo-600">
+                                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Tampilkan di Invoice</span>
+                                        </label>
+                                        <button type="button" onclick="removeInvoiceLogo()" class="text-[11px] text-rose-500 hover:underline">Hapus</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div id="set-inv-logo-preview" class="w-16 h-16 bg-transparent flex items-center justify-center shrink-0">
+                                        <span class="text-[10px] text-slate-400 text-center">Belum ada logo invoice</span>
+                                    </div>
+                                    <div class="flex-1 space-y-2">
+                                        <input type="file" id="set-inv-logo-file" accept="image/*" onchange="handleInvoiceLogoUpload(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700">
+                                        <div>
+                                            <div class="flex justify-between text-[10px] text-slate-500 mb-0.5">
+                                                <span>Ukuran Tinggi Logo di Invoice:</span>
+                                                <span id="inv-logo-size-val" class="font-bold text-indigo-600">56px</span>
+                                            </div>
+                                            <input type="range" id="set-inv-logo-size" min="32" max="110" value="56" oninput="updateInvoiceLogoSize()" class="w-full accent-indigo-600">
                                         </div>
                                     </div>
                                 </div>
@@ -1244,10 +1369,10 @@
                                     <input type="file" id="set-bg-image-file" accept="image/*" onchange="handleBgImageUpload(event)" class="sm:col-span-7 block w-full text-xs text-slate-500 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700">
                                     <div class="sm:col-span-5">
                                         <div class="flex justify-between text-[10px] text-slate-500 mb-0.5">
-                                            <span>Transparansi Lapisan:</span>
-                                            <span id="lbl-bg-overlay" class="font-bold">85%</span>
+                                            <span>Kecerahan Lapisan:</span>
+                                            <span id="lbl-bg-overlay" class="font-bold">45%</span>
                                         </div>
-                                        <input type="range" id="set-bg-overlay" min="20" max="98" value="85" oninput="liveUpdateTextAndBgSettings()" class="w-full accent-indigo-600">
+                                        <input type="range" id="set-bg-overlay" min="0" max="90" value="45" oninput="liveUpdateTextAndBgSettings()" class="w-full accent-indigo-600">
                                     </div>
                                 </div>
                                 <p id="set-bg-image-status" class="text-[11px] text-slate-400">Belum ada gambar background kustom. Gambar akan otomatis menyesuaikan ukuran layar & seluruh halaman.</p>
@@ -1782,7 +1907,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Konfigurasi State Default
         const DEFAULT_STATE = {
@@ -1828,7 +1953,7 @@
                 pubHeroEndColor: "#6d28d9",
                 pubBgPattern: "solid",
                 pubBgImage: "",
-                pubBgOverlayOpacity: 85,
+                pubBgOverlayOpacity: 45,
                 customTextColor: "",
                 appFontScale: 100,
                 officeAddress: "",
@@ -1836,6 +1961,9 @@
                 logoData: "",
                 logoZoom: 100,
                 logoFit: "contain",
+                invoiceLogoData: "",
+                invoiceLogoSize: 56,
+                showInvoiceLogo: true,
                 signerName: "Admin Utama",
                 signerRole: "Admin / Owner",
                 signatureData: "",
@@ -1895,15 +2023,15 @@
         let currentPortfolioIndex = 0;
         let currentPricelistSlideIndex = 0;
         let activePublicNavKey = "rumah";
-        let portfolioAutoTimer = null;
         let activeCustomMenuKey = null;
 
-        // Firebase Variables (Multi-dokumen agar sinkron lintas perangkat stabil & bebas limit 1MB)
+        // Firebase Variables (Multi-dokumen agar sinkron lintas perangkat stabil & tidak menimpa data cloud)
         let db = null;
         let auth = null;
         let cloudDocRef = null;
         let mediaDocRef = null;
         let isApplyingRemote = false;
+        let isInitialCloudLoaded = false;
         let saveDebounceTimer = null;
         let hasPendingCloudSave = false;
 
@@ -1957,11 +2085,42 @@
                         canvas.width = w;
                         canvas.height = h;
                         const ctx = canvas.getContext("2d");
+                        ctx.clearRect(0, 0, w, h);
                         ctx.imageSmoothingEnabled = true;
                         ctx.imageSmoothingQuality = "high";
                         ctx.drawImage(img, 0, 0, w, h);
-                        const isPng = file.type === "image/png" && file.size < 180000;
+                        const isPng = file.type === "image/png";
                         resolve(canvas.toDataURL(isPng ? "image/png" : "image/jpeg", quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function compressLogoTransparent(file, maxWidth = 360) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = "high";
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/png"));
                     };
                     img.onerror = reject;
                     img.src = ev.target.result;
@@ -2015,27 +2174,92 @@
 
         function mergeState(incoming) {
             if (!incoming) return;
-            appState.settings = { ...DEFAULT_STATE.settings, ...(incoming.settings || {}) };
-            if (!Array.isArray(appState.settings.docPricelistImages)) {
-                appState.settings.docPricelistImages = appState.settings.docPricelistImage ? [appState.settings.docPricelistImage] : [];
+            const prevSettings = appState.settings || {};
+            const incSettings = incoming.settings || {};
+
+            // Pertahankan media lokal jika incoming berisi marker __MEDIA_REF__ dan media lokal sudah ada
+            const merged = { ...DEFAULT_STATE.settings, ...incSettings };
+            if (merged.logoData === "__MEDIA_REF__" && prevSettings.logoData && prevSettings.logoData !== "__MEDIA_REF__") {
+                merged.logoData = prevSettings.logoData;
             }
-            if (!Array.isArray(appState.settings.docPricelistPdfs)) {
-                appState.settings.docPricelistPdfs = appState.settings.docPricelistPdfData
-                    ? [{ name: appState.settings.docPricelistPdfName || "Pricelist-Dokumentasi.pdf", data: appState.settings.docPricelistPdfData }]
+            if (merged.invoiceLogoData === "__MEDIA_REF__" && prevSettings.invoiceLogoData && prevSettings.invoiceLogoData !== "__MEDIA_REF__") {
+                merged.invoiceLogoData = prevSettings.invoiceLogoData;
+            }
+            if (merged.signatureData === "__MEDIA_REF__" && prevSettings.signatureData && prevSettings.signatureData !== "__MEDIA_REF__") {
+                merged.signatureData = prevSettings.signatureData;
+            }
+            if (merged.pubBgImage === "__MEDIA_REF__" && prevSettings.pubBgImage && prevSettings.pubBgImage !== "__MEDIA_REF__") {
+                merged.pubBgImage = prevSettings.pubBgImage;
+            }
+            if (merged.docPricelistImage === "__MEDIA_REF__" && prevSettings.docPricelistImage && prevSettings.docPricelistImage !== "__MEDIA_REF__") {
+                merged.docPricelistImage = prevSettings.docPricelistImage;
+            }
+            if (Array.isArray(merged.docPricelistImages)) {
+                merged.docPricelistImages = merged.docPricelistImages.map((val, idx) =>
+                    val === "__MEDIA_REF__" && prevSettings.docPricelistImages?.[idx] && prevSettings.docPricelistImages[idx] !== "__MEDIA_REF__"
+                        ? prevSettings.docPricelistImages[idx]
+                        : val
+                );
+            } else {
+                merged.docPricelistImages = merged.docPricelistImage ? [merged.docPricelistImage] : [];
+            }
+
+            if (Array.isArray(merged.docPricelistPdfs)) {
+                merged.docPricelistPdfs = merged.docPricelistPdfs.map((item, idx) =>
+                    item && item.data === "__MEDIA_REF__" && prevSettings.docPricelistPdfs?.[idx]?.data && prevSettings.docPricelistPdfs[idx].data !== "__MEDIA_REF__"
+                        ? { ...item, data: prevSettings.docPricelistPdfs[idx].data }
+                        : item
+                );
+            } else {
+                merged.docPricelistPdfs = merged.docPricelistPdfData
+                    ? [{ name: merged.docPricelistPdfName || "Pricelist-Dokumentasi.pdf", data: merged.docPricelistPdfData }]
                     : [];
             }
-            if (!Array.isArray(appState.settings.pubLayoutSections) || appState.settings.pubLayoutSections.length === 0) {
-                appState.settings.pubLayoutSections = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.pubLayoutSections));
+
+            if (Array.isArray(merged.aiPricelistImages)) {
+                merged.aiPricelistImages = merged.aiPricelistImages.map((val, idx) =>
+                    val === "__MEDIA_REF__" && prevSettings.aiPricelistImages?.[idx] && prevSettings.aiPricelistImages[idx] !== "__MEDIA_REF__"
+                        ? prevSettings.aiPricelistImages[idx]
+                        : val
+                );
+            } else {
+                merged.aiPricelistImages = [];
             }
-            if (!Array.isArray(appState.settings.aiPricelistImages)) {
-                appState.settings.aiPricelistImages = [];
+
+            if (merged.aiPdfData === "__MEDIA_REF__" && prevSettings.aiPdfData && prevSettings.aiPdfData !== "__MEDIA_REF__") {
+                merged.aiPdfData = prevSettings.aiPdfData;
             }
-            if (!Array.isArray(appState.settings.sidebarMenus) || appState.settings.sidebarMenus.length === 0) {
-                appState.settings.sidebarMenus = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.sidebarMenus));
+
+            if (Array.isArray(merged.publicPortfolio)) {
+                merged.publicPortfolio = merged.publicPortfolio.map((p, idx) => ({
+                    ...p,
+                    image: p.image === "__MEDIA_REF__" && prevSettings.publicPortfolio?.[idx]?.image && prevSettings.publicPortfolio[idx].image !== "__MEDIA_REF__"
+                        ? prevSettings.publicPortfolio[idx].image
+                        : p.image
+                }));
             }
-            if (!appState.settings.invoiceTableConfig) {
-                appState.settings.invoiceTableConfig = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.invoiceTableConfig));
+
+            if (Array.isArray(merged.publicPartners)) {
+                merged.publicPartners = merged.publicPartners.map((p, idx) => ({
+                    ...p,
+                    logo: p.logo === "__MEDIA_REF__" && prevSettings.publicPartners?.[idx]?.logo && prevSettings.publicPartners[idx].logo !== "__MEDIA_REF__"
+                        ? prevSettings.publicPartners[idx].logo
+                        : p.logo
+                }));
             }
+
+            if (!Array.isArray(merged.pubLayoutSections) || merged.pubLayoutSections.length === 0) {
+                merged.pubLayoutSections = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.pubLayoutSections));
+            }
+            if (!Array.isArray(merged.sidebarMenus) || merged.sidebarMenus.length === 0) {
+                merged.sidebarMenus = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.sidebarMenus));
+            }
+            if (!merged.invoiceTableConfig) {
+                merged.invoiceTableConfig = JSON.parse(JSON.stringify(DEFAULT_STATE.settings.invoiceTableConfig));
+            }
+
+            appState.settings = merged;
+
             if (Array.isArray(incoming.users) && incoming.users.length > 0) {
                 appState.users = incoming.users;
             }
@@ -2048,36 +2272,36 @@
             const cloned = JSON.parse(JSON.stringify(appState));
             const s = cloned.settings || {};
 
-            // Pisahkan aset media besar ke dokumen terpisah agar coreState selalu ringan & cepat sinkron
             const mediaBundle = {
-                logoData: s.logoData || "",
-                signatureData: s.signatureData || "",
-                pubBgImage: s.pubBgImage || "",
-                docPricelistImage: s.docPricelistImage || "",
-                docPricelistImages: s.docPricelistImages || [],
-                docPricelistPdfData: s.docPricelistPdfData || "",
-                docPricelistPdfs: s.docPricelistPdfs || [],
-                aiPricelistImages: s.aiPricelistImages || [],
-                aiPdfData: s.aiPdfData || "",
-                portfolioImages: (s.publicPortfolio || []).map(p => p.image || ""),
-                partnerLogos: (s.publicPartners || []).map(p => p.logo || "")
+                logoData: (s.logoData && s.logoData !== "__MEDIA_REF__") ? s.logoData : "",
+                invoiceLogoData: (s.invoiceLogoData && s.invoiceLogoData !== "__MEDIA_REF__") ? s.invoiceLogoData : "",
+                signatureData: (s.signatureData && s.signatureData !== "__MEDIA_REF__") ? s.signatureData : "",
+                pubBgImage: (s.pubBgImage && s.pubBgImage !== "__MEDIA_REF__") ? s.pubBgImage : "",
+                docPricelistImage: (s.docPricelistImage && s.docPricelistImage !== "__MEDIA_REF__") ? s.docPricelistImage : "",
+                docPricelistImages: (s.docPricelistImages || []).map(x => (x && x !== "__MEDIA_REF__") ? x : ""),
+                docPricelistPdfData: (s.docPricelistPdfData && s.docPricelistPdfData !== "__MEDIA_REF__") ? s.docPricelistPdfData : "",
+                docPricelistPdfs: (s.docPricelistPdfs || []).map(p => ({ name: p.name, data: (p.data && p.data !== "__MEDIA_REF__") ? p.data : "" })),
+                aiPricelistImages: (s.aiPricelistImages || []).map(x => (x && x !== "__MEDIA_REF__") ? x : ""),
+                aiPdfData: (s.aiPdfData && s.aiPdfData !== "__MEDIA_REF__") ? s.aiPdfData : "",
+                portfolioImages: (s.publicPortfolio || []).map(p => (p.image && p.image !== "__MEDIA_REF__") ? p.image : ""),
+                partnerLogos: (s.publicPartners || []).map(p => (p.logo && p.logo !== "__MEDIA_REF__") ? p.logo : "")
             };
 
-            // Ringankan coreState dengan placeholder marker agar dapat digabung kembali di perangkat lain
             s.logoData = mediaBundle.logoData ? "__MEDIA_REF__" : "";
+            s.invoiceLogoData = mediaBundle.invoiceLogoData ? "__MEDIA_REF__" : "";
             s.signatureData = mediaBundle.signatureData ? "__MEDIA_REF__" : "";
             s.pubBgImage = mediaBundle.pubBgImage ? "__MEDIA_REF__" : "";
             s.docPricelistImage = mediaBundle.docPricelistImage ? "__MEDIA_REF__" : "";
-            s.docPricelistImages = mediaBundle.docPricelistImages.map(() => "__MEDIA_REF__");
+            s.docPricelistImages = mediaBundle.docPricelistImages.map(x => x ? "__MEDIA_REF__" : "");
             s.docPricelistPdfData = mediaBundle.docPricelistPdfData ? "__MEDIA_REF__" : "";
-            s.docPricelistPdfs = mediaBundle.docPricelistPdfs.map(p => ({ name: p.name, data: "__MEDIA_REF__" }));
-            s.aiPricelistImages = mediaBundle.aiPricelistImages.map(() => "__MEDIA_REF__");
+            s.docPricelistPdfs = mediaBundle.docPricelistPdfs.map(p => ({ name: p.name, data: p.data ? "__MEDIA_REF__" : "" }));
+            s.aiPricelistImages = mediaBundle.aiPricelistImages.map(x => x ? "__MEDIA_REF__" : "");
             s.aiPdfData = mediaBundle.aiPdfData ? "__MEDIA_REF__" : "";
             if (Array.isArray(s.publicPortfolio)) {
-                s.publicPortfolio = s.publicPortfolio.map(p => ({ ...p, image: p.image ? "__MEDIA_REF__" : "" }));
+                s.publicPortfolio = s.publicPortfolio.map(p => ({ ...p, image: (p.image && p.image !== "__MEDIA_REF__") ? "__MEDIA_REF__" : "" }));
             }
             if (Array.isArray(s.publicPartners)) {
-                s.publicPartners = s.publicPartners.map(p => ({ ...p, logo: p.logo ? "__MEDIA_REF__" : "" }));
+                s.publicPartners = s.publicPartners.map(p => ({ ...p, logo: (p.logo && p.logo !== "__MEDIA_REF__") ? "__MEDIA_REF__" : "" }));
             }
 
             return {
@@ -2090,13 +2314,20 @@
             if (!mediaBundle) return;
             const s = appState.settings;
             if (mediaBundle.logoData) s.logoData = mediaBundle.logoData;
+            if (mediaBundle.invoiceLogoData) s.invoiceLogoData = mediaBundle.invoiceLogoData;
             if (mediaBundle.signatureData) s.signatureData = mediaBundle.signatureData;
             if (mediaBundle.pubBgImage) s.pubBgImage = mediaBundle.pubBgImage;
             if (mediaBundle.docPricelistImage) s.docPricelistImage = mediaBundle.docPricelistImage;
-            if (Array.isArray(mediaBundle.docPricelistImages)) s.docPricelistImages = mediaBundle.docPricelistImages;
+            if (Array.isArray(mediaBundle.docPricelistImages) && mediaBundle.docPricelistImages.some(Boolean)) {
+                s.docPricelistImages = mediaBundle.docPricelistImages;
+            }
             if (mediaBundle.docPricelistPdfData) s.docPricelistPdfData = mediaBundle.docPricelistPdfData;
-            if (Array.isArray(mediaBundle.docPricelistPdfs)) s.docPricelistPdfs = mediaBundle.docPricelistPdfs;
-            if (Array.isArray(mediaBundle.aiPricelistImages)) s.aiPricelistImages = mediaBundle.aiPricelistImages;
+            if (Array.isArray(mediaBundle.docPricelistPdfs) && mediaBundle.docPricelistPdfs.length > 0) {
+                s.docPricelistPdfs = mediaBundle.docPricelistPdfs;
+            }
+            if (Array.isArray(mediaBundle.aiPricelistImages) && mediaBundle.aiPricelistImages.some(Boolean)) {
+                s.aiPricelistImages = mediaBundle.aiPricelistImages;
+            }
             if (mediaBundle.aiPdfData) s.aiPdfData = mediaBundle.aiPdfData;
 
             if (Array.isArray(s.publicPortfolio) && Array.isArray(mediaBundle.portfolioImages)) {
@@ -2114,7 +2345,7 @@
         }
 
         async function flushCloudSaveNow() {
-            if (!cloudDocRef || isApplyingRemote) return;
+            if (!cloudDocRef || isApplyingRemote || !isInitialCloudLoaded) return;
             const statusEl = document.getElementById("sync-status-text");
             if (statusEl) statusEl.textContent = "Menyinkronkan Cloud...";
             try {
@@ -2151,7 +2382,7 @@
                 console.warn("Gagal menyimpan ke localStorage:", e);
             }
 
-            if (!cloudDocRef || isApplyingRemote) return;
+            if (!cloudDocRef || isApplyingRemote || !isInitialCloudLoaded) return;
             hasPendingCloudSave = true;
             const statusEl = document.getElementById("sync-status-text");
             if (statusEl) statusEl.textContent = "Auto-save...";
@@ -2162,11 +2393,10 @@
             } else {
                 saveDebounceTimer = setTimeout(() => {
                     flushCloudSaveNow();
-                }, 450);
+                }, 400);
             }
         }
 
-        // Pastikan perubahan terakhir langsung terkirim ke Cloud saat pengguna berpindah tab atau menutup browser
         window.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "hidden" && hasPendingCloudSave) {
                 flushCloudSaveNow();
@@ -2207,13 +2437,53 @@
 
                 let cachedMediaBundle = null;
 
-                onAuthStateChanged(auth, (user) => {
+                onAuthStateChanged(auth, async (user) => {
                     if (!user) return;
                     cloudDocRef = doc(db, "artifacts", appId, "public", "data", "workspace", "mainState");
                     mediaDocRef = doc(db, "artifacts", appId, "public", "data", "workspace", "mediaState");
 
+                    // 1. Ambil data awal terlebih dahulu sebelum mengizinkan penulisan ke Cloud (mencegah perangkat baru menimpa Cloud)
+                    try {
+                        const [initCoreSnap, initMediaSnap] = await Promise.all([
+                            getDoc(cloudDocRef),
+                            getDoc(mediaDocRef)
+                        ]);
+
+                        if (initMediaSnap.exists() && initMediaSnap.data().mediaPayload) {
+                            cachedMediaBundle = JSON.parse(initMediaSnap.data().mediaPayload);
+                        }
+
+                        if (initCoreSnap.exists() && initCoreSnap.data().payload) {
+                            isApplyingRemote = true;
+                            const remoteData = JSON.parse(initCoreSnap.data().payload);
+                            mergeState(remoteData);
+                            if (cachedMediaBundle) {
+                                hydrateMediaIntoState(cachedMediaBundle);
+                            }
+                            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+                            renderAll();
+                            isApplyingRemote = false;
+                            isInitialCloudLoaded = true;
+                        } else {
+                            // Hanya unggah default jika dokumen Cloud benar-benar belum ada
+                            isInitialCloudLoaded = true;
+                            const hasLocalCustomData = Boolean(localStorage.getItem(LOCAL_STORAGE_KEY));
+                            if (hasLocalCustomData) {
+                                await flushCloudSaveNow();
+                            }
+                        }
+                        if (statusEl) statusEl.textContent = "Tersinkronisasi Cloud";
+                    } catch (firstErr) {
+                        console.warn("Gagal membaca data awal Firestore:", firstErr);
+                        isInitialCloudLoaded = false;
+                        if (statusEl) statusEl.textContent = "Error Izin Firestore Rules";
+                        showToast("Perangkat gagal membaca Cloud. Cek tab Rules di Firestore Database!", "error");
+                    }
+
+                    // 2. Dengarkan pembaruan real-time untuk mediaState
                     onSnapshot(mediaDocRef, (mSnap) => {
                         if (mSnap.exists() && mSnap.data().mediaPayload) {
+                            if (hasPendingCloudSave) return;
                             try {
                                 cachedMediaBundle = JSON.parse(mSnap.data().mediaPayload);
                                 isApplyingRemote = true;
@@ -2221,6 +2491,7 @@
                                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
                                 renderAll();
                                 isApplyingRemote = false;
+                                isInitialCloudLoaded = true;
                             } catch (err) {
                                 isApplyingRemote = false;
                                 console.warn("Gagal parse media snapshot:", err);
@@ -2228,7 +2499,8 @@
                         }
                     });
 
-                    onSnapshot(cloudDocRef, async (snap) => {
+                    // 3. Dengarkan pembaruan real-time untuk mainState
+                    onSnapshot(cloudDocRef, (snap) => {
                         if (snap.exists() && snap.data().payload) {
                             if (hasPendingCloudSave) return;
                             isApplyingRemote = true;
@@ -2240,14 +2512,13 @@
                                 }
                                 localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
                                 renderAll();
+                                isInitialCloudLoaded = true;
                             } catch (err) {
                                 console.warn("Gagal parse snapshot:", err);
                             }
                             isApplyingRemote = false;
-                        } else {
-                            await persistState(true);
+                            if (statusEl) statusEl.textContent = "Tersinkronisasi Cloud";
                         }
-                        if (statusEl) statusEl.textContent = "Tersinkronisasi Cloud";
                     }, (err) => {
                         console.warn("Firestore snapshot error:", err);
                         if (statusEl) statusEl.textContent = "Error Izin Firestore Rules";
@@ -2255,6 +2526,7 @@
                 });
             } catch (err) {
                 console.warn("Mode penyimpanan lokal aktif:", err);
+                isInitialCloudLoaded = false;
                 if (statusEl) statusEl.textContent = "Offline / Cek Auth Anonymous";
             }
         }
@@ -2275,6 +2547,8 @@
             const pubHeader = document.getElementById("pub-main-header");
             const heroBanner = document.getElementById("pub-hero-banner");
             const loginBtn = document.getElementById("pub-login-btn");
+            const bgLayer = document.getElementById("global-custom-bg-layer");
+            const bgOverlay = document.getElementById("global-custom-bg-overlay");
 
             if (s.theme === "dark") {
                 htmlEl.classList.add("dark");
@@ -2299,7 +2573,7 @@
             }
 
             // Warna Header & Aksen
-            if (pubHeader && s.theme !== "dark") {
+            if (pubHeader && s.theme !== "dark" && !s.pubBgImage) {
                 pubHeader.style.backgroundColor = s.pubHeaderColor || "#ffffff";
             } else if (pubHeader) {
                 pubHeader.style.backgroundColor = "";
@@ -2315,28 +2589,80 @@
                 loginBtn.style.backgroundColor = s.pubAccentColor || "#4f46e5";
             }
 
-            // Background Halaman & Gambar Kustom
+            // Background Halaman & Gambar Kustom Fullscreen Responsif
+            const hasBgImg = !!(s.pubBgImage && s.pubBgImage !== "__MEDIA_REF__");
             const pubView = document.getElementById("public-landing-view");
-            if (pubView) {
-                if (s.pubBgImage) {
-                    const op = (Number(s.pubBgOverlayOpacity) || 85) / 100;
-                    const overlayColor = s.theme === "dark" ? `rgba(2, 6, 23, ${op})` : `rgba(255, 255, 255, ${op})`;
-                    pubView.style.backgroundImage = `linear-gradient(${overlayColor}, ${overlayColor}), url('${s.pubBgImage}')`;
-                    pubView.style.backgroundSize = "cover";
-                    pubView.style.backgroundPosition = "center";
-                    pubView.style.backgroundAttachment = "fixed";
-                } else {
-                    pubView.style.backgroundImage = "";
-                    if (s.theme !== "dark") {
-                        pubView.style.backgroundColor = s.pubBgColor || "#ffffff";
+            const workView = document.getElementById("workspace-view");
+
+            if (hasBgImg && bgLayer && bgOverlay && bodyEl) {
+                bodyEl.classList.add("has-custom-bg");
+                bgLayer.classList.remove("hidden");
+                bgOverlay.classList.remove("hidden");
+                bgLayer.style.backgroundImage = `url("${s.pubBgImage}")`;
+                bgLayer.style.backgroundSize = "cover";
+                bgLayer.style.backgroundPosition = "center center";
+                const op = Math.min(0.85, Math.max(0, (Number(s.pubBgOverlayOpacity) ?? 45) / 100));
+                bgOverlay.style.backgroundColor = s.theme === "dark"
+                    ? `rgba(2, 6, 23, ${op})`
+                    : `rgba(255, 255, 255, ${op})`;
+                if (pubView) {
+                    pubView.style.backgroundColor = "transparent";
+                    pubView.style.backgroundImage = "none";
+                }
+                if (workView) {
+                    workView.style.backgroundColor = "transparent";
+                    workView.style.backgroundImage = "none";
+                }
+            } else if (bgLayer && bgOverlay && bodyEl) {
+                bodyEl.classList.remove("has-custom-bg");
+                bgLayer.classList.add("hidden");
+                bgOverlay.classList.add("hidden");
+                bgLayer.style.backgroundImage = "";
+                if (pubView) {
+                    const bgCol = s.theme !== "dark" ? (s.pubBgColor || "#ffffff") : "";
+                    pubView.style.backgroundColor = bgCol;
+                    if (s.theme !== "dark" && s.pubBgPattern === "dots") {
+                        pubView.style.backgroundImage = "radial-gradient(#cbd5e1 1px, transparent 1px)";
+                        pubView.style.backgroundSize = "20px 20px";
+                    } else if (s.theme !== "dark" && s.pubBgPattern === "grid") {
+                        pubView.style.backgroundImage = "linear-gradient(to right, rgba(148,163,184,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.15) 1px, transparent 1px)";
+                        pubView.style.backgroundSize = "28px 28px";
+                    } else if (s.theme !== "dark" && s.pubBgPattern === "soft_gradient") {
+                        pubView.style.backgroundImage = `linear-gradient(180deg, ${bgCol}, #eef2ff)`;
+                        pubView.style.backgroundSize = "auto";
                     } else {
-                        pubView.style.backgroundColor = "";
+                        pubView.style.backgroundImage = "";
                     }
+                }
+                if (workView) {
+                    workView.style.backgroundColor = "";
+                    workView.style.backgroundImage = "";
                 }
             }
         }
 
+        function syncMobileResponsiveLayout() {
+            const sidebar = document.getElementById("app-sidebar");
+            if (!sidebar) return;
+            if (window.innerWidth <= 768) {
+                sidebar.classList.add("mobile-closed");
+            } else {
+                sidebar.classList.remove("mobile-closed");
+            }
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById("app-sidebar");
+            if (sidebar) sidebar.classList.toggle("mobile-closed");
+        }
+
+        window.addEventListener("resize", syncMobileResponsiveLayout);
+
         function toggleSidebar() {
+            if (window.innerWidth <= 768) {
+                toggleMobileSidebar();
+                return;
+            }
             isSidebarCollapsed = !isSidebarCollapsed;
             const sidebar = document.getElementById("app-sidebar");
             const icon = document.getElementById("sidebar-toggle-icon");
@@ -2378,6 +2704,9 @@
 
         function switchTab(tabKey) {
             activeCustomMenuKey = null;
+            if (window.innerWidth <= 768) {
+                document.getElementById("app-sidebar")?.classList.add("mobile-closed");
+            }
             document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
             const target = document.getElementById(`tab-${tabKey}`);
             if (target) target.classList.add("active");
@@ -2397,6 +2726,9 @@
         function openCustomMenuTab(menuKey) {
             const menuObj = (appState.settings.sidebarMenus || []).find(m => m.key === menuKey);
             if (!menuObj) return;
+            if (window.innerWidth <= 768) {
+                document.getElementById("app-sidebar")?.classList.add("mobile-closed");
+            }
 
             if (menuObj.template === "clone_invoice") {
                 switchTab("invoice");
@@ -2578,10 +2910,8 @@
             document.getElementById("pub-ai-btn-label").textContent = s.pubAiTitle || "Tanya Aku";
             document.getElementById("pub-ai-header-title").textContent = s.pubAiTitle || "Tanya Aku";
 
-            // Logo
             renderBrandLogos();
 
-            // Statistik Event
             const today = new Date().toISOString().split("T")[0];
             const upcomingCount = appState.events.filter(ev => ev.date >= today).length;
             document.getElementById("pub-stat-events").textContent = appState.events.length;
@@ -2598,18 +2928,52 @@
 
         function renderBrandLogos() {
             const s = appState.settings;
-            const frames = ["pub-logo-frame", "sidebar-logo-frame", "prev-logo-frame", "set-logo-preview"];
-            frames.forEach(fid => {
-                const el = document.getElementById(fid);
+            const frames = [
+                { id: "pub-logo-frame", defaultCls: "w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center overflow-hidden shadow-sm shrink-0", cleanCls: "w-10 h-10 rounded-2xl bg-transparent flex items-center justify-center overflow-hidden shrink-0" },
+                { id: "sidebar-logo-frame", defaultCls: "w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 overflow-hidden shadow-sm", cleanCls: "w-10 h-10 rounded-xl bg-transparent flex items-center justify-center shrink-0 overflow-hidden" },
+                { id: "set-logo-preview", defaultCls: "w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center overflow-hidden border border-slate-300 dark:border-slate-600 shrink-0", cleanCls: "w-16 h-16 rounded-2xl bg-transparent flex items-center justify-center overflow-hidden border border-dashed border-slate-300 dark:border-slate-600 shrink-0" }
+            ];
+            const hasLogo = !!(s.logoData && s.logoData !== "__MEDIA_REF__");
+            frames.forEach(item => {
+                const el = document.getElementById(item.id);
                 if (!el) return;
-                if (s.logoData && s.logoData !== "__MEDIA_REF__") {
+                if (hasLogo) {
                     const zoom = (Number(s.logoZoom) || 100) / 100;
                     const fit = s.logoFit === "cover" ? "object-cover" : "object-contain";
-                    el.innerHTML = `<img src="${s.logoData}" alt="Logo" style="transform:scale(${zoom})" class="w-full h-full ${fit}">`;
+                    el.className = item.cleanCls;
+                    el.style.backgroundColor = "transparent";
+                    el.innerHTML = `<img src="${s.logoData}" alt="Logo" style="transform:scale(${zoom}); background:transparent;" class="w-full h-full ${fit}">`;
                 } else {
+                    el.className = item.defaultCls;
+                    el.style.backgroundColor = "";
                     el.innerHTML = `<i class="fa-solid fa-sparkles"></i>`;
                 }
             });
+
+            // Logo Khusus Invoice (Terpisah dari Logo Aplikasi, Murni Tanpa Kotak/Background, Opsional Tampil)
+            const hasInvLogo = !!(s.invoiceLogoData && s.invoiceLogoData !== "__MEDIA_REF__");
+            const showInvLogo = s.showInvoiceLogo !== false && hasInvLogo;
+            const invSize = Number(s.invoiceLogoSize) || 56;
+            const prevInvEl = document.getElementById("prev-logo-frame");
+            if (prevInvEl) {
+                if (showInvLogo) {
+                    prevInvEl.className = "bg-transparent flex items-center justify-center shrink-0";
+                    prevInvEl.style.backgroundColor = "transparent";
+                    prevInvEl.innerHTML = `<img src="${s.invoiceLogoData}" alt="Logo Invoice" style="height:${invSize}px; width:auto; background:transparent; border:none; box-shadow:none;" class="object-contain block">`;
+                } else {
+                    prevInvEl.className = "hidden";
+                    prevInvEl.innerHTML = "";
+                }
+            }
+            const setInvPrevEl = document.getElementById("set-inv-logo-preview");
+            if (setInvPrevEl) {
+                if (hasInvLogo) {
+                    setInvPrevEl.innerHTML = `<img src="${s.invoiceLogoData}" alt="Preview Logo Invoice" style="max-height:60px; width:auto; background:transparent;" class="object-contain">`;
+                } else {
+                    setInvPrevEl.innerHTML = `<span class="text-[10px] text-slate-400 text-center">Belum ada logo invoice</span>`;
+                }
+            }
+
             document.getElementById("sidebar-brand-name").textContent = s.brandName || "GLProject";
             document.getElementById("sidebar-brand-tagline").textContent = s.brandTagline || "";
             document.getElementById("prev-brand-name").textContent = s.brandName || "GLProject";
@@ -3098,7 +3462,6 @@
             document.getElementById("prev-office-address").innerHTML = `<i class="fa-solid fa-location-dot text-indigo-600 mr-1"></i>${s.officeAddress || "-"}`;
             document.getElementById("prev-bank-info").textContent = s.bankInfo || "-";
 
-            // Penandatangan & TTD
             document.getElementById("inv-signer-info-name").textContent = s.signerName || "Admin Utama";
             document.getElementById("inv-signer-info-role").textContent = s.signerRole || "Admin / Owner";
             document.getElementById("prev-signer-name").textContent = s.signerName || "Admin Utama";
@@ -3114,7 +3477,6 @@
                 sigPh.classList.remove("hidden");
             }
 
-            // Konfigurasi kolom & meta tabel
             const cfg = s.invoiceTableConfig || DEFAULT_STATE.settings.invoiceTableConfig;
             const colMap = Object.fromEntries(cfg.cols.map(c => [c.key, c]));
             const metaMap = Object.fromEntries(cfg.meta.map(m => [m.key, m]));
@@ -3175,7 +3537,6 @@
                 appState.invoices.push(docObj);
             }
 
-            // Auto masuk kas jika Invoice Lunas
             if (docObj.docType === "INVOICE" && docObj.status === "Lunas") {
                 const txId = "inv_tx_" + docObj.id;
                 const existIdx = appState.transactions.findIndex(t => t.id === txId);
@@ -3400,14 +3761,15 @@
             document.getElementById("set-logo-zoom").value = s.logoZoom || 100;
             document.getElementById("logo-zoom-val").textContent = `${s.logoZoom || 100}%`;
             document.getElementById("set-logo-fit").value = s.logoFit || "contain";
+            document.getElementById("set-show-invoice-logo").checked = s.showInvoiceLogo !== false;
+            document.getElementById("set-inv-logo-size").value = s.invoiceLogoSize || 56;
+            document.getElementById("inv-logo-size-val").textContent = `${s.invoiceLogoSize || 56}px`;
 
-            // Penandatangan & TTD
             document.getElementById("set-show-signature").checked = s.showSignatureOnInvoice !== false;
             document.getElementById("set-signer-name").value = s.signerName || "";
             document.getElementById("set-signer-role").value = s.signerRole || "";
             syncSignaturePreview();
 
-            // Warna & Teks
             document.getElementById("set-color-header").value = s.pubHeaderColor || "#ffffff";
             document.getElementById("lbl-color-header").textContent = s.pubHeaderColor || "#ffffff";
             document.getElementById("set-color-bg").value = s.pubBgColor || "#f8fafc";
@@ -3421,11 +3783,14 @@
             document.getElementById("set-bg-pattern").value = s.pubBgPattern || "solid";
             document.getElementById("set-font-scale").value = s.appFontScale || 100;
             document.getElementById("lbl-font-scale").textContent = `${s.appFontScale || 100}%`;
-            document.getElementById("set-bg-overlay").value = s.pubBgOverlayOpacity || 85;
-            document.getElementById("lbl-bg-overlay").textContent = `${s.pubBgOverlayOpacity || 85}%`;
-            document.getElementById("btn-remove-bg-image").classList.toggle("hidden", !s.pubBgImage);
+            document.getElementById("set-bg-overlay").value = s.pubBgOverlayOpacity ?? 45;
+            document.getElementById("lbl-bg-overlay").textContent = `${s.pubBgOverlayOpacity ?? 45}%`;
+            const hasBg = !!(s.pubBgImage && s.pubBgImage !== "__MEDIA_REF__");
+            document.getElementById("btn-remove-bg-image").classList.toggle("hidden", !hasBg);
+            document.getElementById("set-bg-image-status").textContent = hasBg
+                ? "Gambar background kustom aktif & otomatis menyesuaikan layar seluruh aplikasi."
+                : "Belum ada gambar background kustom. Gambar akan otomatis menyesuaikan ukuran layar & seluruh halaman.";
 
-            // Teks Dashboard Publik
             document.getElementById("set-pub-ai-title").value = s.pubAiTitle || "Tanya Aku";
             document.getElementById("set-pub-banner-badge").value = s.pubBannerBadgeText || "";
             document.getElementById("set-pub-banner-sub").value = s.pubBannerSubText || "";
@@ -3498,14 +3863,13 @@
             showToast("Seluruh pengaturan tersimpan & tersinkron!");
         }
 
-        // Logo Upload & Transform
         async function handleLogoUpload(e) {
             const file = e.target.files?.[0];
             if (!file) return;
-            appState.settings.logoData = await compressImageFile(file, 360, 0.82);
+            appState.settings.logoData = await compressLogoTransparent(file, 360);
             renderBrandLogos();
             persistState(true);
-            showToast("Logo diperbarui.");
+            showToast("Logo aplikasi diperbarui.");
         }
 
         function updateLogoTransform() {
@@ -3522,7 +3886,41 @@
             persistState(true);
         }
 
-        // Tanda Tangan Digital
+        async function handleInvoiceLogoUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            appState.settings.invoiceLogoData = await compressLogoTransparent(file, 420);
+            appState.settings.showInvoiceLogo = true;
+            const chk = document.getElementById("set-show-invoice-logo");
+            if (chk) chk.checked = true;
+            renderBrandLogos();
+            persistState(true);
+            showToast("Logo khusus Invoice & Quotation diperbarui!");
+        }
+
+        function toggleShowInvoiceLogoOption() {
+            appState.settings.showInvoiceLogo = document.getElementById("set-show-invoice-logo").checked;
+            renderBrandLogos();
+            persistState(true);
+        }
+
+        function updateInvoiceLogoSize() {
+            const sz = Number(document.getElementById("set-inv-logo-size").value) || 56;
+            appState.settings.invoiceLogoSize = sz;
+            document.getElementById("inv-logo-size-val").textContent = `${sz}px`;
+            renderBrandLogos();
+            persistState();
+        }
+
+        function removeInvoiceLogo() {
+            appState.settings.invoiceLogoData = "";
+            const inp = document.getElementById("set-inv-logo-file");
+            if (inp) inp.value = "";
+            renderBrandLogos();
+            persistState(true);
+            showToast("Logo khusus Invoice dihapus.");
+        }
+
         function toggleShowSignatureOption() {
             appState.settings.showSignatureOnInvoice = document.getElementById("set-show-signature").checked;
             syncSignaturePreview();
@@ -3667,7 +4065,6 @@
             }
         }
 
-        // Users & Master Kategori
         function saveUser(e) {
             e.preventDefault();
             const editId = document.getElementById("user-edit-id").value;
@@ -3760,7 +4157,6 @@
                 <span class="inline-flex items-center gap-1.5 text-[11px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-full">${c}<button onclick="removeMasterCategory('status',${i})" class="text-rose-500"><i class="fa-solid fa-xmark"></i></button></span>`).join("");
         }
 
-        // Pengaturan Menu Sidebar & Tabel Kustom
         function toggleCustomColsInput() {
             const tpl = document.getElementById("new-sidebar-template").value;
             document.getElementById("new-sidebar-cols").classList.toggle("hidden", tpl !== "custom_table");
@@ -3908,7 +4304,7 @@
             const s = appState.settings;
             s.customTextColor = document.getElementById("set-color-text").value;
             s.appFontScale = Number(document.getElementById("set-font-scale").value) || 100;
-            s.pubBgOverlayOpacity = Number(document.getElementById("set-bg-overlay").value) || 85;
+            s.pubBgOverlayOpacity = Number(document.getElementById("set-bg-overlay").value) ?? 45;
             document.getElementById("lbl-color-text").textContent = s.customTextColor;
             document.getElementById("lbl-font-scale").textContent = `${s.appFontScale}%`;
             document.getElementById("lbl-bg-overlay").textContent = `${s.pubBgOverlayOpacity}%`;
@@ -3926,9 +4322,9 @@
         async function handleBgImageUpload(e) {
             const file = e.target.files?.[0];
             if (!file) return;
-            appState.settings.pubBgImage = await compressImageFile(file, 1024, 0.68);
+            appState.settings.pubBgImage = await compressImageFile(file, 1280, 0.72);
             document.getElementById("btn-remove-bg-image").classList.remove("hidden");
-            document.getElementById("set-bg-image-status").textContent = "Gambar background kustom aktif & menyesuaikan layar.";
+            document.getElementById("set-bg-image-status").textContent = "Gambar background kustom aktif & otomatis menyesuaikan layar seluruh aplikasi.";
             applyAppearance();
             persistState(true);
             showToast("Gambar background berhasil dipasang!");
@@ -3958,7 +4354,6 @@
             showToast("Warna & tampilan direset ke default.");
         }
 
-        // Google Drive Project Links
         function addProjectDriveLink(e, fromTab = false) {
             e.preventDefault();
             const title = document.getElementById(fromTab ? "tab-gdrive-title" : "new-gdrive-title").value.trim();
@@ -4014,7 +4409,6 @@
                 </div>`).join("") : `<div class="col-span-full py-8 text-center text-xs text-slate-400">Belum ada link Google Drive tersimpan.</div>`;
         }
 
-        // Tabel & Kolom Invoice Settings
         function renderInvoiceTableSettings() {
             const cfg = appState.settings.invoiceTableConfig || DEFAULT_STATE.settings.invoiceTableConfig;
             document.getElementById("set-inv-cols-tbody").innerHTML = cfg.cols.map((c, idx) => `
@@ -4031,7 +4425,6 @@
                 </tr>`).join("");
         }
 
-        // Pengaturan Urutan & Menu Dashboard Publik
         function movePubLayoutSection(idx, dir) {
             const list = appState.settings.pubLayoutSections;
             const target = idx + dir;
@@ -4056,7 +4449,6 @@
                 </tr>`).join("");
         }
 
-        // Pricelist Dokumentasi (Slide Foto & Multi-PDF)
         async function handleDocPricelistImageUpload(e) {
             const files = Array.from(e.target.files || []);
             if (!files.length) return;
@@ -4125,7 +4517,6 @@
                 : "Belum ada file PDF Pricelist Dokumentasi diunggah.";
         }
 
-        // Pengetahuan Tanya Aku (AI Pricelist, PDF & Gambar)
         function addAiPricelistItem(e) {
             e.preventDefault();
             const name = document.getElementById("new-ai-pkg-name").value.trim();
@@ -4206,7 +4597,6 @@
             document.getElementById("set-ai-images-preview").innerHTML = imgs.map(src => `<img src="${src}" class="h-12 w-12 rounded-lg object-cover border">`).join("");
         }
 
-        // Portofolio, Kontak CP, Media Sosial & Mitra
         async function addPortfolioSlide(e) {
             e.preventDefault();
             const title = document.getElementById("new-pf-title").value.trim();
@@ -4363,9 +4753,8 @@
             }
         }
 
-        // Ekspos fungsi ke window agar onclick di HTML selalu terbaca di module script
         Object.assign(window, {
-            toggleTheme, toggleSidebar, switchTab, openCustomMenuTab,
+            toggleTheme, toggleSidebar, toggleMobileSidebar, switchTab, openCustomMenuTab,
             openLoginModal, closeLoginModal, togglePasswordVisibility, handleLogin, logoutUser, toggleNotifPopover,
             setActivePublicNav, prevPortfolioSlide, nextPortfolioSlide, openPortfolioLightbox, closePortfolioLightbox, prevPortfolioLightbox, nextPortfolioLightbox,
             prevPricelistSlide, nextPricelistSlide, renderPublicSchedule,
@@ -4375,6 +4764,7 @@
             saveEvent, editEvent, deleteEvent, resetEventForm,
             toggleSettingsCard, toggleAllSettingsCards, liveSyncBrandHeader, saveAllSettings,
             handleLogoUpload, updateLogoTransform, removeLogo,
+            handleInvoiceLogoUpload, toggleShowInvoiceLogoOption, updateInvoiceLogoSize, removeInvoiceLogo,
             toggleShowSignatureOption, switchSignatureMode, clearSignaturePad, applyDrawnSignature, handleSignatureUpload, reprocessSignatureThreshold, clearSignatureImage,
             saveUser, editUser, deleteUser, resetUserForm, addMasterCategory, removeMasterCategory,
             toggleCustomColsInput, addCustomSidebarMenu, moveSidebarMenu, updateSidebarMenuLabel, deleteSidebarMenu,
@@ -4389,6 +4779,7 @@
 
         function bootstrapApp() {
             loadLocalState();
+            syncMobileResponsiveLayout();
             const today = new Date().toISOString().split("T")[0];
             const txDateEl = document.getElementById("tx-date");
             const invDateEl = document.getElementById("inv-event-date");
@@ -4405,4 +4796,3 @@
     </script>
 </body>
 </html>
-```
