@@ -700,6 +700,10 @@
                                         <option value="expense">Pengeluaran (-)</option>
                                     </select>
                                     <input type="text" id="tx-search" oninput="renderTransactions()" placeholder="Cari transaksi..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                                    <button type="button" onclick="exportTransactionsToCsv()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition" title="Unduh Laporan Keuangan dalam format CSV / Excel">
+                                        <i class="fa-solid fa-file-excel"></i>
+                                        <span>Export CSV</span>
+                                    </button>
                                 </div>
                             </div>
                             <div class="overflow-x-auto">
@@ -1067,6 +1071,13 @@
                             <p class="text-xs text-indigo-100">Perubahan identitas bisnis, logo, tanda tangan, user, kategori, menu, dan tabel otomatis tersinkron ke semua perangkat.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="exportWorkspaceBackup()" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs shadow-sm transition" title="Unduh seluruh data aplikasi sebagai file cadangan JSON">
+                                <i class="fa-solid fa-download mr-1"></i> Backup Data
+                            </button>
+                            <label class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs cursor-pointer transition" title="Pulihkan data dari file cadangan JSON">
+                                <i class="fa-solid fa-upload mr-1"></i> Restore
+                                <input type="file" accept="application/json" onchange="importWorkspaceBackup(event)" class="hidden">
+                            </label>
                             <button type="button" onclick="toggleAllSettingsCards(true)" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition" title="Perkecil semua kartu pengaturan">
                                 <i class="fa-solid fa-compress mr-1"></i> Perkecil Semua
                             </button>
@@ -2712,16 +2723,21 @@
 
                     try {
                         const initialSnap = await getDoc(cloudDocRef);
-                        if (initialSnap.exists() && initialSnap.data().payload) {
-                            const remotePayload = JSON.parse(initialSnap.data().payload);
-                            const remoteTs = initialSnap.data().updatedAt || 0;
+                        if (initialSnap.exists()) {
+                            const d = initialSnap.data();
+                            const remoteTs = d.updatedAt || 0;
                             if (remoteTs >= localLastModified || localLastModified === 0) {
-                                isApplyingRemote = true;
-                                mergeRemoteState(remotePayload);
-                                localLastModified = remoteTs;
-                                localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, _updatedAt: remoteTs }));
-                                renderAll();
-                                isApplyingRemote = false;
+                                const remotePayload = d.chunked
+                                    ? await readChunkedPayloadFromCloud(d)
+                                    : (d.payload ? JSON.parse(d.payload) : null);
+                                if (remotePayload) {
+                                    isApplyingRemote = true;
+                                    mergeRemoteState(remotePayload);
+                                    localLastModified = remoteTs;
+                                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, _updatedAt: remoteTs })); } catch (e) {}
+                                    renderAll();
+                                    isApplyingRemote = false;
+                                }
                             }
                         } else if (localLastModified > 0) {
                             await pushToCloudNow();
@@ -2730,20 +2746,25 @@
                         console.warn("Initial cloud read warning:", readErr);
                     }
 
-                    onSnapshot(cloudDocRef, (snap) => {
-                        if (snap.exists() && snap.data().payload) {
+                    onSnapshot(cloudDocRef, async (snap) => {
+                        if (snap.exists()) {
                             try {
-                                const remoteTs = snap.data().updatedAt || 0;
+                                const d = snap.data();
+                                const remoteTs = d.updatedAt || 0;
                                 if (remoteTs <= localLastModified) {
                                     setSyncStatus("online", "Cloud Tersinkron Real-Time");
                                     return;
                                 }
-                                isApplyingRemote = true;
-                                const remotePayload = JSON.parse(snap.data().payload);
-                                mergeRemoteState(remotePayload);
-                                localLastModified = remoteTs;
-                                localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, _updatedAt: remoteTs }));
-                                renderAll();
+                                const remotePayload = d.chunked
+                                    ? await readChunkedPayloadFromCloud(d)
+                                    : (d.payload ? JSON.parse(d.payload) : null);
+                                if (remotePayload) {
+                                    isApplyingRemote = true;
+                                    mergeRemoteState(remotePayload);
+                                    localLastModified = remoteTs;
+                                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, _updatedAt: remoteTs })); } catch (e) {}
+                                    renderAll();
+                                }
                                 setSyncStatus("online", "Cloud Tersinkron Real-Time");
                             } catch (e) {
                                 console.error("Parse cloud error:", e);
@@ -4241,7 +4262,10 @@
             const brand = appState.settings.brandName || "GLProject";
             const events = appState.events || [];
             const pricelist = appState.settings.aiPricelist || [];
+            const aiImgs = appState.settings.aiPricelistImages || [];
             const pdfName = appState.settings.aiPdfName || "";
+            const pdfData = appState.settings.aiPdfData || "";
+            const docPdfs = getDocPricelistPdfsList();
             const pdfText = (appState.settings.aiPdfText || "").trim();
             const cps = appState.settings.publicContacts || [];
 
@@ -4284,13 +4308,21 @@
                 if (pricelist.length) {
                     html += pricelist.map(p => `• <b>${p.name}</b> — <span class="text-indigo-600 font-bold">${p.price}</span>${p.desc ? `<br><span class="text-[11px] text-slate-500 ml-2">${p.desc}</span>` : ""}`).join("<br>");
                 }
+                if (aiImgs.length) {
+                    html += `<div class="mt-2 grid grid-cols-2 gap-1.5">${aiImgs.slice(0, 4).map(im => `<a href="${im.data}" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700"><img src="${im.data}" alt="${im.name}" class="w-full h-20 object-cover"></a>`).join("")}</div>`;
+                }
                 if (pdfText) {
                     html += `<div class="mt-2 p-2 rounded-lg bg-slate-100 dark:bg-slate-900 text-[11px] whitespace-pre-line">${pdfText}</div>`;
                 }
-                if (pdfName && appState.settings.aiPdfData) {
-                    html += `<div class="mt-2"><a href="${appState.settings.aiPdfData}" download="${pdfName}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-semibold hover:bg-indigo-700"><i class="fa-solid fa-file-pdf"></i>Unduh PDF Pricelist (${pdfName})</a></div>`;
+                const allPdfs = [];
+                if (pdfName && pdfData) allPdfs.push({ name: pdfName, data: pdfData });
+                docPdfs.forEach(p => {
+                    if (!allPdfs.some(x => x.name === p.name)) allPdfs.push(p);
+                });
+                if (allPdfs.length) {
+                    html += `<div class="mt-2 flex flex-wrap gap-1">${allPdfs.map(p => `<a href="${p.data}" download="${p.name}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-semibold hover:bg-indigo-700"><i class="fa-solid fa-file-pdf"></i>PDF: ${p.name}</a>`).join("")}</div>`;
                 }
-                if (!pricelist.length && !pdfText && !pdfName) {
+                if (!pricelist.length && !pdfText && !allPdfs.length && !aiImgs.length) {
                     html += `Rincian paket dapat dikonsultasikan langsung sesuai kebutuhan acara Anda.`;
                 }
                 return html + cpBlock;
@@ -4689,6 +4721,88 @@
             renderAll();
             persistState();
             showToast("Transaksi berhasil dihapus.");
+        }
+
+        function exportTransactionsToCsv() {
+            const filterType = document.getElementById("tx-filter-type")?.value || "all";
+            const q = (document.getElementById("tx-search")?.value || "").toLowerCase();
+            const sorted = [...appState.transactions].sort((a, b) => b.date.localeCompare(a.date));
+            const filtered = sorted.filter(t => {
+                const matchType = filterType === "all" || t.type === filterType;
+                const matchQ = t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+                return matchType && matchQ;
+            });
+
+            if (!filtered.length) {
+                showToast("Tidak ada data transaksi untuk diekspor.", "error");
+                return;
+            }
+
+            const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+            const headers = ["Tanggal", "Jenis", "Kategori", "Keterangan", "Nominal (Rp)"];
+            const rows = filtered.map(tx => [
+                tx.date,
+                tx.type === "income" ? "Pemasukan" : "Pengeluaran",
+                tx.category,
+                tx.desc,
+                tx.type === "income" ? Number(tx.amount || 0) : -Number(tx.amount || 0)
+            ]);
+
+            const csvContent = "\uFEFF" + [headers.map(escapeCsv).join(","), ...rows.map(r => r.map(escapeCsv).join(","))].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const brandSlug = (appState.settings.brandName || "GLPROJECT").replace(/[^a-zA-Z0-9]/g, "_");
+            a.href = url;
+            a.download = `Laporan_Keuangan_${brandSlug}_${getTodayISO()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Laporan Keuangan CSV berhasil diunduh!");
+        }
+
+        function exportWorkspaceBackup() {
+            try {
+                const backupPayload = {
+                    app: "GLPROJECT Studio Event & Visual Workspace",
+                    exportedAt: new Date().toISOString(),
+                    data: appState
+                };
+                const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                const brandSlug = (appState.settings.brandName || "GLPROJECT").replace(/[^a-zA-Z0-9]/g, "_");
+                a.href = url;
+                a.download = `Backup_${brandSlug}_${getTodayISO()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast("File cadangan (Backup JSON) berhasil diunduh!");
+            } catch (e) {
+                showToast("Gagal membuat file backup.", "error");
+            }
+        }
+
+        function importWorkspaceBackup(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    const candidate = parsed.data ? parsed.data : parsed;
+                    if (!candidate || typeof candidate !== "object" || (!candidate.settings && !candidate.invoices && !candidate.transactions)) {
+                        throw new Error("Struktur file backup tidak valid");
+                    }
+                    mergeRemoteState(candidate);
+                    renderAll();
+                    persistState(true);
+                    showToast("Data workspace berhasil dipulihkan dari file backup!");
+                } catch (err) {
+                    showToast("File backup JSON tidak valid atau rusak.", "error");
+                } finally {
+                    e.target.value = "";
+                }
+            };
+            reader.readAsText(file);
         }
 
         function renderTransactions() {
@@ -7931,6 +8045,9 @@
             renderTransactions,
             editTransaction,
             deleteTransaction,
+            exportTransactionsToCsv,
+            exportWorkspaceBackup,
+            importWorkspaceBackup,
             resetInvoiceForm,
             setDocType,
             updateInvoicePreview,
