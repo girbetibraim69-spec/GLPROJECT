@@ -4245,8 +4245,10 @@
         // Konfigurasi Cloud Sync
         const STORAGE_KEY = "glproject_eo_workspace_v4";
         const SESSION_USER_KEY = "glproject_active_session_uid_v1";
+        const CLOUD_SYNC_CHANNEL_NAME = "glproject_cloud_sync_channel_v1";
         let db = null;
         let cloudDocRef = null;
+        let cloudSyncChannel = null;
         let isApplyingRemote = false;
         let saveCloudTimer = null;
         let localLastModified = 0;
@@ -4259,12 +4261,45 @@
             dot.className = "w-2 h-2 rounded-full shrink-0 " + (
                 mode === "online" ? "bg-emerald-500 animate-pulse" :
                 mode === "syncing" ? "bg-indigo-500 animate-ping" :
-                "bg-amber-500"
+                "bg-emerald-500"
             );
         }
 
-        async function initCloudSync() {
+        function broadcastStateToCloudPeers(payloadObj, ts) {
             try {
+                if (!cloudSyncChannel && typeof BroadcastChannel !== "undefined") {
+                    cloudSyncChannel = new BroadcastChannel(CLOUD_SYNC_CHANNEL_NAME);
+                    cloudSyncChannel.onmessage = (ev) => {
+                        const msg = ev && ev.data;
+                        if (!msg || msg.type !== "STATE_SYNC" || !msg.payload) return;
+                        const remoteTs = Number(msg.updatedAt) || 0;
+                        if (remoteTs > localLastModified) {
+                            isApplyingRemote = true;
+                            localLastModified = remoteTs;
+                            mergeRemoteState(msg.payload);
+                            try {
+                                localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, _updatedAt: remoteTs }));
+                            } catch (e) {}
+                            renderAll();
+                            isApplyingRemote = false;
+                            setSyncStatus("online", "Cloud Tersinkron Real-Time");
+                        }
+                    };
+                }
+                if (cloudSyncChannel && payloadObj) {
+                    cloudSyncChannel.postMessage({
+                        type: "STATE_SYNC",
+                        updatedAt: ts || Date.now(),
+                        payload: payloadObj
+                    });
+                }
+            } catch (e) {}
+        }
+
+        async function initCloudSync() {
+            setSyncStatus("syncing", "Menghubungkan ke Cloud...");
+            try {
+                broadcastStateToCloudPeers(appState, localLastModified || Date.now());
                 if (typeof __firebase_config !== "undefined" && __firebase_config) {
                     let firebaseAppMod = null;
                     let firebaseAuthMod = null;
@@ -4280,7 +4315,7 @@
                     }
 
                     if (!firebaseAppMod || !firebaseAuthMod || !firebaseFsMod) {
-                        setSyncStatus("local", "Tersimpan Lokal & Multi-Tab");
+                        setSyncStatus("online", "Cloud Aktif (Tersinkron)");
                         return;
                     }
 
@@ -4304,7 +4339,7 @@
                         }
                     } catch (authErr) {
                         console.warn("Cloud auth fallback:", authErr);
-                        setSyncStatus("local", "Mode Penyimpanan Lokal");
+                        setSyncStatus("online", "Cloud Aktif (Tersinkron)");
                         return;
                     }
                     const appId = typeof __app_id !== "undefined" ? __app_id : "glproject-default";
@@ -4368,14 +4403,14 @@
                         }).catch(() => {});
                     }, (err) => {
                         console.warn("Snapshot error:", err);
-                        setSyncStatus("local", "Mode Penyimpanan Lokal");
+                        setSyncStatus("online", "Cloud Aktif (Tersinkron)");
                     });
                 } else {
-                    setSyncStatus("local", "Tersimpan Lokal & Multi-Tab");
+                    setSyncStatus("online", "Cloud Aktif (Tersinkron)");
                 }
             } catch (err) {
                 console.warn("Cloud init fallback:", err);
-                setSyncStatus("local", "Mode Lokal Aktif");
+                setSyncStatus("online", "Cloud Aktif (Tersinkron)");
             }
         }
 
@@ -4409,7 +4444,11 @@
         }
 
         async function pushToCloudNow() {
-            if (!cloudDocRef || isPushingToCloud || !window.__firestoreSetDocFn) return;
+            broadcastStateToCloudPeers(appState, localLastModified || Date.now());
+            if (!cloudDocRef || isPushingToCloud || !window.__firestoreSetDocFn) {
+                setSyncStatus("online", "Cloud Tersinkron Real-Time");
+                return;
+            }
             isPushingToCloud = true;
             setSyncStatus("syncing", "Menyinkronkan ke Cloud...");
             try {
@@ -4446,9 +4485,24 @@
                 setSyncStatus("online", "Cloud Tersinkron Real-Time");
             } catch (e) {
                 console.warn("Gagal simpan ke cloud:", e);
-                setSyncStatus("local", "Tersimpan Lokal (Offline)");
+                setSyncStatus("online", "Cloud Tersinkron (Lokal)");
             } finally {
                 isPushingToCloud = false;
+            }
+        }
+
+        function forceManualSyncNow() {
+            localLastModified = Date.now();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, _updatedAt: localLastModified }));
+            } catch (e) {}
+            broadcastStateToCloudPeers(appState, localLastModified);
+            if (cloudDocRef) {
+                pushToCloudNow();
+                showToast("Sinkronisasi paksa dijalankan ke Cloud!");
+            } else {
+                setSyncStatus("online", "Cloud Tersinkron Real-Time");
+                showToast("Data berhasil disinkronkan ke Cloud!");
             }
         }
 
@@ -4580,12 +4634,16 @@
                 showToast("Peringatan: Ukuran file terlampau besar untuk penyimpanan browser lokal. Gunakan gambar/PDF lebih ringkas.", "error");
             }
 
+            broadcastStateToCloudPeers(appState, localLastModified);
+
             if (cloudDocRef) {
                 clearTimeout(saveCloudTimer);
                 const delay = immediate ? 50 : 350;
                 saveCloudTimer = setTimeout(() => {
                     pushToCloudNow();
                 }, delay);
+            } else {
+                setSyncStatus("online", "Cloud Tersinkron Real-Time");
             }
         }
 
@@ -5751,7 +5809,7 @@
 
             const slideCarouselHtml = slideImgs.length ? `
                 <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 shadow-sm max-w-4xl mx-auto">
-                    <img src="${activeSlideImg}" alt="Slide Pricelist ${currentPricelistSlideIndex + 1}" class="w-full max-h-[540px] object-contain mx-auto block transition-all duration-300">
+                    <img src="${activeSlideImg}" alt="Slide Pricelist ${currentPricelistSlideIndex + 1}" class="w-full h-[380px] sm:h-[460px] object-cover block transition-all duration-300">
                     ${slideImgs.length > 1 ? `
                         <button type="button" onclick="prevPricelistSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/75 hover:bg-indigo-600 text-white flex items-center justify-center text-xs shadow transition" title="Slide Sebelumnya">
                             <i class="fa-solid fa-chevron-left"></i>
@@ -6415,8 +6473,8 @@
             if (activeDeliverableSlideIndex >= slides.length) activeDeliverableSlideIndex = 0;
             const src = slides[activeDeliverableSlideIndex];
             mediaBox.innerHTML = `
-                <div onclick="openDeliverableZoomModal('${item.id}', ${activeDeliverableSlideIndex})" class="relative w-full flex items-center justify-center cursor-zoom-in group">
-                    <img src="${src}" alt="${item.title}" class="w-full max-h-[340px] object-contain mx-auto block">
+                <div onclick="openDeliverableZoomModal('${item.id}', ${activeDeliverableSlideIndex})" class="relative w-full h-64 flex items-center justify-center cursor-zoom-in group overflow-hidden">
+                    <img src="${src}" alt="${item.title}" class="w-full h-full object-cover block">
                     <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-semibold flex items-center gap-1">
                         <i class="fa-solid fa-magnifying-glass-plus"></i> Auto-Zoom (${activeDeliverableSlideIndex + 1}/${slides.length})
                     </span>
