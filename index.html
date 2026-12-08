@@ -9,37 +9,743 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="GLProject">
     <title>GLPROJECT Studio Event & Visual Workspace</title>
-    <script>
-        (function () {
-            function swallowRejection(ev) {
-                if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
-                if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
-                return true;
-            }
-            window.addEventListener("unhandledrejection", swallowRejection, true);
-            window.onunhandledrejection = swallowRejection;
-        })();
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
+    <style id="core-base-style">
+        *, *::before, *::after { box-sizing: border-box; }
+        html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: 'Inter', sans-serif; }
+        body { font-family: 'Inter', sans-serif; margin: 0; background-color: #f8fafc; color: #1e293b; }
+        html.dark body { background-color: #020617; color: #f1f5f9; }
+        h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote { margin: 0; }
+        ul, ol { list-style: none; padding: 0; }
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; }
+        button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+        img, svg, video, canvas { display: block; max-width: 100%; }
+        table { width: 100%; border-collapse: collapse; }
+        .hidden { display: none; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: fadeIn 0.25s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+    <style id="tw-fallback-engine"></style>
+    <script>
+        (function initBuiltinTailwindSynthesizer() {
+            const COLORS = {
+                slate:   { 50:'#f8fafc', 100:'#f1f5f9', 200:'#e2e8f0', 300:'#cbd5e1', 400:'#94a3b8', 500:'#64748b', 600:'#475569', 700:'#334155', 800:'#1e293b', 900:'#0f172a', 950:'#020617' },
+                indigo:  { 50:'#eef2ff', 100:'#e0e7ff', 200:'#c7d2fe', 300:'#a5b4fc', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca', 800:'#3730a3', 900:'#312e81', 950:'#1e1b4b' },
+                emerald: { 50:'#ecfdf5', 100:'#d1fae5', 200:'#a7f3d0', 300:'#6ee7b7', 400:'#34d399', 500:'#10b981', 600:'#059669', 700:'#047857', 800:'#065f46', 900:'#064e3b', 950:'#022c22' },
+                rose:    { 50:'#fff1f2', 100:'#ffe4e6', 200:'#fecdd3', 300:'#fda4af', 400:'#fb7185', 500:'#f43f5e', 600:'#e11d48', 700:'#be123c', 800:'#9f1239', 900:'#881337', 950:'#4c0519' },
+                amber:   { 50:'#fffbeb', 100:'#fef3c7', 200:'#fde68a', 300:'#fcd34d', 400:'#fbbf24', 500:'#f59e0b', 600:'#d97706', 700:'#b45309', 800:'#92400e', 900:'#78350f', 950:'#451a03' },
+                violet:  { 50:'#f5f3ff', 100:'#ede9fe', 200:'#ddd6fe', 300:'#c4b5fd', 400:'#a78bfa', 500:'#8b5cf6', 600:'#7c3aed', 700:'#6d28d9', 800:'#5b21b6', 900:'#4c1d95', 950:'#2e1065' },
+                fuchsia: { 50:'#fdf4ff', 100:'#fae8ff', 200:'#f5d0fe', 300:'#f0abfc', 400:'#e879f9', 500:'#d946ef', 600:'#c026d3', 700:'#a21caf', 800:'#86198f', 900:'#701a75', 950:'#4a044e' },
+                sky:     { 50:'#f0f9ff', 100:'#e0f2fe', 200:'#bae6fd', 300:'#7dd3fc', 400:'#38bdf8', 500:'#0ea5e9', 600:'#0284c7', 700:'#0369a1', 800:'#075985', 900:'#0c4a6e', 950:'#082f49' },
+                teal:    { 50:'#f0fdfa', 100:'#ccfbf1', 200:'#99f6e4', 300:'#5eead4', 400:'#2dd4bf', 500:'#14b8a6', 600:'#0d9488', 700:'#0f766e', 800:'#115e59', 900:'#134e4a', 950:'#042f2e' },
+                pink:    { 50:'#fdf2f8', 100:'#fce7f3', 200:'#fbcfe8', 300:'#f9a8d4', 400:'#f472b6', 500:'#ec4899', 600:'#db2777', 700:'#be185d', 800:'#9d174d', 900:'#831843', 950:'#500724' },
+                blue:    { 50:'#eff6ff', 100:'#dbeafe', 200:'#bfdbfe', 300:'#93c5fd', 400:'#60a5fa', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8', 800:'#1e40af', 900:'#1e3a8a', 950:'#172554' },
+                yellow:  { 50:'#fefce8', 100:'#fef9c3', 200:'#fef08a', 300:'#fde047', 400:'#facc15', 500:'#eab308', 600:'#ca8a04', 700:'#a16207', 800:'#854d0e', 900:'#713f12', 950:'#422006' },
+                cyan:    { 50:'#ecfeff', 100:'#cffafe', 200:'#a5f3fc', 300:'#67e8f9', 400:'#22d3ee', 500:'#06b6d4', 600:'#0891b2', 700:'#0e7490', 800:'#155e75', 900:'#164e63', 950:'#083344' }
+            };
+            const MAX_WIDTHS = {
+                none:'none', xs:'20rem', sm:'24rem', md:'28rem', lg:'32rem', xl:'36rem',
+                '2xl':'42rem', '3xl':'48rem', '4xl':'56rem', '5xl':'64rem', '6xl':'72rem', '7xl':'80rem', full:'100%'
+            };
+            const TEXT_SIZES = {
+                xs:['0.75rem','1rem'], sm:['0.875rem','1.25rem'], base:['1rem','1.5rem'],
+                lg:['1.125rem','1.75rem'], xl:['1.25rem','1.75rem'], '2xl':['1.5rem','2rem'],
+                '3xl':['1.875rem','2.25rem'], '4xl':['2.25rem','2.5rem'], '5xl':['3rem','1']
+            };
+            const RADII = {
+                none:'0px', sm:'0.125rem', DEFAULT:'0.25rem', md:'0.375rem', lg:'0.5rem',
+                xl:'0.75rem', '2xl':'1rem', '3xl':'1.5rem', full:'9999px'
+            };
+            const SHADOWS = {
+                xs:'0 1px 2px 0 rgba(0,0,0,0.05)',
+                sm:'0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1)',
+                DEFAULT:'0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1)',
+                md:'0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)',
+                lg:'0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)',
+                xl:'0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)',
+                '2xl':'0 25px 50px -12px rgba(0,0,0,0.25)',
+                none:'none'
+            };
+
+            function hexToRgba(hex, alpha) {
+                const h = hex.replace('#', '');
+                const r = parseInt(h.slice(0, 2), 16);
+                const g = parseInt(h.slice(2, 4), 16);
+                const b = parseInt(h.slice(4, 6), 16);
+                return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+            }
+
+            function resolveColor(token) {
+                if (!token) return null;
+                const [base, opStr] = token.split('/');
+                const alpha = opStr ? Math.max(0, Math.min(1, parseInt(opStr, 10) / 100)) : null;
+                let hex = null;
+                if (base === 'white') hex = '#ffffff';
+                else if (base === 'black') hex = '#000000';
+                else if (base === 'transparent') return 'transparent';
+                else if (base === 'current') return 'currentColor';
+                else {
+                    const m = base.match(/^([a-z]+)-(\d+)$/);
+                    if (m && COLORS[m[1]] && COLORS[m[1]][m[2]]) hex = COLORS[m[1]][m[2]];
+                }
+                if (!hex) return null;
+                return alpha !== null ? hexToRgba(hex, alpha) : hex;
+            }
+
+            function resolveSpace(tok) {
+                if (tok === 'px') return '1px';
+                if (tok === 'auto') return 'auto';
+                if (tok === 'full') return '100%';
+                if (tok === 'screen') return '100vw';
+                if (tok === 'fit') return 'fit-content';
+                const arb = tok.match(/^\[(.+)\]$/);
+                if (arb) return arb[1].replace(/_/g, ' ');
+                const frac = tok.match(/^(\d+)\/(\d+)$/);
+                if (frac) return ((parseInt(frac[1], 10) / parseInt(frac[2], 10)) * 100).toFixed(4) + '%';
+                const num = parseFloat(tok);
+                if (!isNaN(num)) return (num * 0.25) + 'rem';
+                return null;
+            }
+
+            function getDeclForUtility(u) {
+                let neg = false;
+                if (u.startsWith('-')) { neg = true; u = u.slice(1); }
+                const sign = neg ? '-' : '';
+
+                // Display
+                const displays = { hidden:'none', block:'block', 'inline-block':'inline-block', inline:'inline', flex:'flex', 'inline-flex':'inline-flex', grid:'grid', 'inline-grid':'inline-grid', table:'table' };
+                if (displays[u]) return `display: ${displays[u]};`;
+
+                // Position & Inset
+                if (['static','fixed','absolute','relative','sticky'].includes(u)) return `position: ${u};`;
+                if (u === 'inset-0') return 'inset: 0px;';
+                let m;
+                if ((m = u.match(/^(top|right|bottom|left)-(.+)$/))) {
+                    const v = resolveSpace(m[2]);
+                    if (v) return `${m[1]}: ${sign}${v};`;
+                }
+                if ((m = u.match(/^z-(.+)$/))) {
+                    const v = m[1].startsWith('[') ? m[1].slice(1, -1) : m[1];
+                    return `z-index: ${v};`;
+                }
+
+                // Flex & Grid
+                if (u === 'flex-row') return 'flex-direction: row;';
+                if (u === 'flex-col') return 'flex-direction: column;';
+                if (u === 'flex-wrap') return 'flex-wrap: wrap;';
+                if (u === 'flex-1') return 'flex: 1 1 0%;';
+                if (u === 'shrink-0') return 'flex-shrink: 0;';
+                if ((m = u.match(/^items-(start|end|center|baseline|stretch)$/))) {
+                    const map = { start:'flex-start', end:'flex-end', center:'center', baseline:'baseline', stretch:'stretch' };
+                    return `align-items: ${map[m[1]]};`;
+                }
+                if ((m = u.match(/^justify-(start|end|center|between|around|evenly)$/))) {
+                    const map = { start:'flex-start', end:'flex-end', center:'center', between:'space-between', around:'space-around', evenly:'space-evenly' };
+                    return `justify-content: ${map[m[1]]};`;
+                }
+                if ((m = u.match(/^grid-cols-(\d+)$/))) return `grid-template-columns: repeat(${m[1]}, minmax(0, 1fr));`;
+                if ((m = u.match(/^col-span-(\d+)$/))) return `grid-column: span ${m[1]} / span ${m[1]};`;
+                if (u === 'col-span-full') return 'grid-column: 1 / -1;';
+                if ((m = u.match(/^gap-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `gap: ${v};`; }
+
+                // Padding & Margin
+                if ((m = u.match(/^p-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `padding: ${v};`; }
+                if ((m = u.match(/^px-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `padding-left: ${v}; padding-right: ${v};`; }
+                if ((m = u.match(/^py-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `padding-top: ${v}; padding-bottom: ${v};`; }
+                if ((m = u.match(/^pt-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `padding-top: ${v};`; }
+                if ((m = u.match(/^pb-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `padding-bottom: ${v};`; }
+                if ((m = u.match(/^pl-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `padding-left: ${v};`; }
+                if ((m = u.match(/^pr-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `padding-right: ${v};`; }
+
+                if ((m = u.match(/^m-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `margin: ${sign}${v};`; }
+                if ((m = u.match(/^mx-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `margin-left: ${sign}${v}; margin-right: ${sign}${v};`; }
+                if ((m = u.match(/^my-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `margin-top: ${sign}${v}; margin-bottom: ${sign}${v};`; }
+                if ((m = u.match(/^mt-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `margin-top: ${sign}${v};`; }
+                if ((m = u.match(/^mb-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `margin-bottom: ${sign}${v};`; }
+                if ((m = u.match(/^ml-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `margin-left: ${sign}${v};`; }
+                if ((m = u.match(/^mr-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `margin-right: ${sign}${v};`; }
+
+                // Sizing
+                if (u === 'min-h-screen') return 'min-height: 100vh;';
+                if (u === 'min-w-0') return 'min-width: 0px;';
+                if (u === 'aspect-[4/3]') return 'aspect-ratio: 4 / 3;';
+                if ((m = u.match(/^w-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `width: ${v};`; }
+                if ((m = u.match(/^min-w-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `min-width: ${v};`; }
+                if ((m = u.match(/^max-w-(.+)$/))) {
+                    if (MAX_WIDTHS[m[1]]) return `max-width: ${MAX_WIDTHS[m[1]]};`;
+                    const v = resolveSpace(m[1]); if (v) return `max-width: ${v};`;
+                }
+                if ((m = u.match(/^h-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `height: ${v};`; }
+                if ((m = u.match(/^min-h-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `min-height: ${v};`; }
+                if ((m = u.match(/^max-h-(.+)$/))) { const v = resolveSpace(m[1]); if (v) return `max-height: ${v};`; }
+
+                // Colors
+                if ((m = u.match(/^bg-(.+)$/))) { const c = resolveColor(m[1]); if (c) return `background-color: ${c};`; }
+                if ((m = u.match(/^text-(.+)$/))) {
+                    if (TEXT_SIZES[m[1]]) return `font-size: ${TEXT_SIZES[m[1]][0]}; line-height: ${TEXT_SIZES[m[1]][1]};`;
+                    if (m[1].startsWith('[')) return `font-size: ${m[1].slice(1, -1)};`;
+                    if (['left','center','right','justify'].includes(m[1])) return `text-align: ${m[1]};`;
+                    const c = resolveColor(m[1]); if (c) return `color: ${c};`;
+                }
+                if ((m = u.match(/^border-(.+)$/))) {
+                    if (['0','2','4','8'].includes(m[1])) return `border-width: ${m[1]}px; border-style: solid;`;
+                    if (m[1] === 'dashed') return 'border-style: dashed;';
+                    if (m[1] === 't') return 'border-top-width: 1px; border-top-style: solid;';
+                    if (m[1] === 'b') return 'border-bottom-width: 1px; border-bottom-style: solid;';
+                    if (m[1] === 'l') return 'border-left-width: 1px; border-left-style: solid;';
+                    if (m[1] === 'r') return 'border-right-width: 1px; border-right-style: solid;';
+                    if (m[1] === 'b-2') return 'border-bottom-width: 2px; border-bottom-style: solid;';
+                    if (m[1] === 't-2') return 'border-top-width: 2px; border-top-style: solid;';
+                    const c = resolveColor(m[1]); if (c) return `border-color: ${c};`;
+                }
+                if (u === 'border') return 'border-width: 1px; border-style: solid;';
+                if (u === 'border-collapse') return 'border-collapse: collapse;';
+
+                // Border Radius
+                if (u === 'rounded') return 'border-radius: 0.25rem;';
+                if ((m = u.match(/^rounded-(.+)$/))) {
+                    if (RADII[m[1]]) return `border-radius: ${RADII[m[1]]};`;
+                    if (m[1].startsWith('[')) return `border-radius: ${m[1].slice(1, -1)};`;
+                    if (m[1] === 'tl-none') return 'border-top-left-radius: 0px;';
+                    if (m[1] === 'tr-none') return 'border-top-right-radius: 0px;';
+                }
+
+                // Typography
+                const weights = { 'font-light':'300', 'font-normal':'400', 'font-medium':'500', 'font-semibold':'600', 'font-bold':'700', 'font-extrabold':'800' };
+                if (weights[u]) return `font-weight: ${weights[u]};`;
+                if (u === 'font-mono') return "font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;";
+                if (u === 'italic') return 'font-style: italic;';
+                if (u === 'uppercase') return 'text-transform: uppercase;';
+                if (u === 'capitalize') return 'text-transform: capitalize;';
+                if (u === 'underline') return 'text-decoration-line: underline;';
+                if (u === 'line-through') return 'text-decoration-line: line-through;';
+                if (u === 'truncate') return 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap;';
+                if (u === 'whitespace-nowrap') return 'white-space: nowrap;';
+                if (u === 'whitespace-pre-line') return 'white-space: pre-line;';
+                if (u === 'leading-tight') return 'line-height: 1.25;';
+                if (u === 'leading-snug') return 'line-height: 1.375;';
+                if (u === 'leading-relaxed') return 'line-height: 1.625;';
+                if (u === 'tracking-tight') return 'letter-spacing: -0.025em;';
+                if (u === 'tracking-wider') return 'letter-spacing: 0.05em;';
+                if (u === 'tracking-widest') return 'letter-spacing: 0.1em;';
+
+                // Effects & Misc
+                if (u === 'shadow') return `box-shadow: ${SHADOWS.DEFAULT};`;
+                if ((m = u.match(/^shadow-(xs|sm|md|lg|xl|2xl|none)$/))) return `box-shadow: ${SHADOWS[m[1]]};`;
+                if (u === 'overflow-hidden') return 'overflow: hidden;';
+                if (u === 'overflow-x-auto') return 'overflow-x: auto;';
+                if (u === 'overflow-y-auto') return 'overflow-y: auto;';
+                if (u === 'object-cover') return 'object-fit: cover;';
+                if (u === 'object-contain') return 'object-fit: contain;';
+                if (u === 'cursor-pointer') return 'cursor: pointer;';
+                if (u === 'cursor-zoom-in') return 'cursor: zoom-in;';
+                if (u === 'cursor-crosshair') return 'cursor: crosshair;';
+                if (u === 'pointer-events-none') return 'pointer-events: none;';
+                if (u === 'pointer-events-auto') return 'pointer-events: auto;';
+                if (u === 'select-none') return 'user-select: none;';
+                if (u === 'resize-y') return 'resize: vertical;';
+                if (u === 'touch-none') return 'touch-action: none;';
+                if (u === 'backdrop-blur-md') return 'backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);';
+                if (u === 'backdrop-blur-sm') return 'backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);';
+                if (u === 'backdrop-blur-xs') return 'backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);';
+                if (u === 'translate-x-1/2') return `transform: translateX(${sign}50%);`;
+                if (u === 'translate-y-1/2') return `transform: translateY(${sign}50%);`;
+                if ((m = u.match(/^opacity-(\d+)$/))) return `opacity: ${parseInt(m[1], 10) / 100};`;
+                return null;
+            }
+
+            function buildRuleForClass(cls) {
+                const parts = cls.split(':');
+                const util = parts.pop();
+                let bp = null;
+                let isDark = false;
+                let pseudo = '';
+                let groupHover = false;
+
+                parts.forEach(p => {
+                    if (['sm','md','lg','xl'].includes(p)) bp = p;
+                    else if (p === 'dark') isDark = true;
+                    else if (p === 'hover') pseudo = ':hover';
+                    else if (p === 'focus') pseudo = ':focus';
+                    else if (p === 'disabled') pseudo = ':disabled';
+                    else if (p === 'group-hover') groupHover = true;
+                });
+
+                const esc = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(cls) : cls.replace(/[^a-zA-Z0-9_-]/g, '\\$&');
+                let sel = `.${esc}${pseudo}`;
+                if (groupHover) sel = `.group:hover ${sel}`;
+                if (isDark) sel = `html.dark ${sel}`;
+
+                let decl = getDeclForUtility(util);
+                let childSuffix = '';
+                if (!decl) {
+                    let m;
+                    if ((m = util.match(/^space-y-(.+)$/))) {
+                        const v = resolveSpace(m[1]);
+                        if (v) { decl = `margin-top: ${v};`; childSuffix = ' > :not([hidden]) ~ :not([hidden])'; }
+                    } else if ((m = util.match(/^space-x-(.+)$/))) {
+                        const v = resolveSpace(m[1]);
+                        if (v) { decl = `margin-left: ${v};`; childSuffix = ' > :not([hidden]) ~ :not([hidden])'; }
+                    } else if (util === 'divide-y') {
+                        decl = 'border-top-width: 1px; border-top-style: solid;';
+                        childSuffix = ' > :not([hidden]) ~ :not([hidden])';
+                    } else if ((m = util.match(/^divide-(.+)$/))) {
+                        const c = resolveColor(m[1]);
+                        if (c) { decl = `border-color: ${c};`; childSuffix = ' > :not([hidden]) ~ :not([hidden])'; }
+                    }
+                }
+                if (!decl) return null;
+
+                const rule = `${sel}${childSuffix} { ${decl} }`;
+                const weight = (bp === 'sm' ? 10 : bp === 'md' ? 20 : bp === 'lg' ? 30 : bp === 'xl' ? 40 : 0) + (isDark ? 2 : 0) + (pseudo ? 1 : 0);
+                const wrapped = bp === 'sm' ? `@media (min-width: 640px) { ${rule} }`
+                    : bp === 'md' ? `@media (min-width: 768px) { ${rule} }`
+                    : bp === 'lg' ? `@media (min-width: 1024px) { ${rule} }`
+                    : bp === 'xl' ? `@media (min-width: 1280px) { ${rule} }`
+                    : rule;
+
+                return { weight, css: wrapped };
+            }
+
+            const seenClasses = new Set();
+            let rebuildScheduled = false;
+
+            function syncFallbackTailwind() {
+                const styleEl = document.getElementById('tw-fallback-engine');
+                if (!styleEl || !document.body) return;
+                const allEls = document.querySelectorAll('[class]');
+                let hasNew = false;
+                allEls.forEach(el => {
+                    if (!el.classList) return;
+                    el.classList.forEach(cls => {
+                        if (!seenClasses.has(cls)) {
+                            seenClasses.add(cls);
+                            hasNew = true;
+                        }
+                    });
+                });
+                if (!hasNew && styleEl.textContent) return;
+
+                const rules = [];
+                seenClasses.forEach(cls => {
+                    const built = buildRuleForClass(cls);
+                    if (built) rules.push(built);
+                });
+                rules.sort((a, b) => a.weight - b.weight);
+                styleEl.textContent = rules.map(r => r.css).join('\n');
+            }
+
+            window.__syncFallbackTailwind = syncFallbackTailwind;
+
+            document.addEventListener('DOMContentLoaded', () => {
+                syncFallbackTailwind();
+                const obs = new MutationObserver(() => {
+                    if (rebuildScheduled) return;
+                    rebuildScheduled = true;
+                    requestAnimationFrame(() => {
+                        rebuildScheduled = false;
+                        syncFallbackTailwind();
+                    });
+                });
+                obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+            });
+        })();
+    </script>
+    <style>
+        /* Tema Khusus Admin: Cyber-Grid Retro Neon (Tanpa Mengubah Struktur Aplikasi) */
+        html.ui-theme-cyber body,
+        html.ui-theme-cyber #public-landing-view,
+        html.ui-theme-cyber #workspace-view {
+            background-color: #060a14 !important;
+            background-image:
+                linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px) !important;
+            background-size: 36px 36px !important;
+            color: #f1f5f9 !important;
+        }
+        html.ui-theme-cyber #pub-main-header,
+        html.ui-theme-cyber #app-sidebar,
+        html.ui-theme-cyber #workspace-view header,
+        html.ui-theme-cyber footer {
+            background-color: rgba(6, 10, 20, 0.94) !important;
+            border-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        html.ui-theme-cyber #pub-hero-title,
+        html.ui-theme-cyber #pub-heading-tentang,
+        html.ui-theme-cyber #pub-title-portfolio,
+        html.ui-theme-cyber #pub-title-deliverables,
+        html.ui-theme-cyber #pub-title-pricelist-doc,
+        html.ui-theme-cyber #pub-title-partners {
+            font-family: 'Silkscreen', 'JetBrains Mono', monospace !important;
+            letter-spacing: -0.02em;
+            color: #f8fafc !important;
+        }
+        html.ui-theme-cyber #pub-brand-name,
+        html.ui-theme-cyber #sidebar-brand-name,
+        html.ui-theme-cyber .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+        html.ui-theme-cyber #public-landing-view .bg-white:not(#invoice-printable),
+        html.ui-theme-cyber #workspace-view .bg-white:not(#invoice-printable),
+        html.ui-theme-cyber #public-landing-view .dark\:bg-slate-900,
+        html.ui-theme-cyber #workspace-view .dark\:bg-slate-900 {
+            background-color: #0b1120 !important;
+            border-color: #1e293b !important;
+            border-radius: 6px !important;
+            box-shadow: 4px 4px 0px #020617 !important;
+            color: #f1f5f9 !important;
+        }
+        html.ui-theme-cyber #public-landing-view .bg-slate-50,
+        html.ui-theme-cyber #workspace-view .bg-slate-50:not(#invoice-printable .bg-slate-50),
+        html.ui-theme-cyber #public-landing-view .bg-slate-100,
+        html.ui-theme-cyber #workspace-view .bg-slate-100 {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        html.ui-theme-cyber #public-landing-view input,
+        html.ui-theme-cyber #public-landing-view select,
+        html.ui-theme-cyber #public-landing-view textarea,
+        html.ui-theme-cyber #workspace-view input,
+        html.ui-theme-cyber #workspace-view select,
+        html.ui-theme-cyber #workspace-view textarea {
+            background-color: #060a14 !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+            border-radius: 4px !important;
+        }
+        html.ui-theme-cyber #pub-hero-banner,
+        html.ui-theme-cyber #pub-login-btn,
+        html.ui-theme-cyber #settings-admin-banner {
+            background: #facc15 !important;
+            color: #060a14 !important;
+            border: 2px solid #fef08a !important;
+            border-radius: 4px !important;
+            box-shadow: 4px 4px 0px #e879f9 !important;
+        }
+        html.ui-theme-cyber #settings-admin-banner p {
+            color: #1e293b !important;
+        }
+        html.ui-theme-cyber .text-indigo-600,
+        html.ui-theme-cyber .dark\:text-indigo-400 {
+            color: #22d3ee !important;
+        }
+        html.ui-theme-cyber .bg-indigo-600 {
+            background-color: #facc15 !important;
+            color: #060a14 !important;
+            border-radius: 4px !important;
+            font-weight: 800 !important;
+        }
+        html.ui-theme-cyber .text-slate-900,
+        html.ui-theme-cyber .text-slate-800,
+        html.ui-theme-cyber .text-slate-700 {
+            color: #f1f5f9 !important;
+        }
+        html.ui-theme-cyber .text-slate-500,
+        html.ui-theme-cyber .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        html.ui-theme-cyber #invoice-printable,
+        html.ui-theme-cyber #invoice-printable * {
+            background-color: revert;
+            color: revert;
+            font-family: 'Inter', sans-serif !important;
+        }
+        html.ui-theme-cyber #invoice-printable {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        /* Tema Khusus Admin 2: Orbit Dark Lime (Modern Bento Gelap + Aksen Hijau Limau) */
+        html.ui-theme-orbit body,
+        html.ui-theme-orbit #public-landing-view,
+        html.ui-theme-orbit #workspace-view {
+            background-color: #0b0c0e !important;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px) !important;
+            background-size: 48px 48px !important;
+            color: #f4f4f5 !important;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        }
+        html.ui-theme-orbit #pub-main-header,
+        html.ui-theme-orbit #app-sidebar,
+        html.ui-theme-orbit #workspace-view header,
+        html.ui-theme-orbit footer {
+            background-color: rgba(14, 16, 19, 0.94) !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            color: #f4f4f5 !important;
+        }
+        html.ui-theme-orbit #public-landing-view .bg-white:not(#invoice-printable),
+        html.ui-theme-orbit #workspace-view .bg-white:not(#invoice-printable),
+        html.ui-theme-orbit #public-landing-view .dark\:bg-slate-900,
+        html.ui-theme-orbit #workspace-view .dark\:bg-slate-900 {
+            background-color: #14161a !important;
+            border-color: rgba(255, 255, 255, 0.09) !important;
+            border-radius: 24px !important;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6) !important;
+            color: #f4f4f5 !important;
+        }
+        html.ui-theme-orbit #public-landing-view .bg-slate-50,
+        html.ui-theme-orbit #workspace-view .bg-slate-50:not(#invoice-printable .bg-slate-50),
+        html.ui-theme-orbit #public-landing-view .bg-slate-100,
+        html.ui-theme-orbit #workspace-view .bg-slate-100 {
+            background-color: #1b1e24 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            color: #e4e4e7 !important;
+        }
+        html.ui-theme-orbit #public-landing-view input,
+        html.ui-theme-orbit #public-landing-view select,
+        html.ui-theme-orbit #public-landing-view textarea,
+        html.ui-theme-orbit #workspace-view input,
+        html.ui-theme-orbit #workspace-view select,
+        html.ui-theme-orbit #workspace-view textarea {
+            background-color: #0e1013 !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            color: #f4f4f5 !important;
+        }
+        html.ui-theme-orbit #pub-hero-banner,
+        html.ui-theme-orbit #pub-login-btn,
+        html.ui-theme-orbit #settings-admin-banner {
+            background: #c4f82a !important;
+            color: #0b0c0e !important;
+            border: 1px solid #d9ff66 !important;
+            border-radius: 9999px !important;
+            font-weight: 800 !important;
+        }
+        html.ui-theme-orbit #settings-admin-banner {
+            border-radius: 20px !important;
+        }
+        html.ui-theme-orbit #settings-admin-banner p {
+            color: #18181b !important;
+        }
+        html.ui-theme-orbit .text-indigo-600,
+        html.ui-theme-orbit .dark\:text-indigo-400 {
+            color: #c4f82a !important;
+        }
+        html.ui-theme-orbit .bg-indigo-600 {
+            background-color: #c4f82a !important;
+            color: #0b0c0e !important;
+            font-weight: 800 !important;
+        }
+        html.ui-theme-orbit .text-slate-900,
+        html.ui-theme-orbit .text-slate-800,
+        html.ui-theme-orbit .text-slate-700 {
+            color: #f4f4f5 !important;
+        }
+        html.ui-theme-orbit .text-slate-500,
+        html.ui-theme-orbit .text-slate-400 {
+            color: #a1a1aa !important;
+        }
+        html.ui-theme-orbit #invoice-printable,
+        html.ui-theme-orbit #invoice-printable * {
+            background-color: revert;
+            color: revert;
+            font-family: 'Inter', sans-serif !important;
+        }
+        html.ui-theme-orbit #invoice-printable {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        /* Tema Khusus Admin 3: Cyber Violet Glow (Header Putih Kontras + Latar Gelap Neon Ungu-Sian) */
+        html.ui-theme-violet body,
+        html.ui-theme-violet #public-landing-view,
+        html.ui-theme-violet #workspace-view {
+            background-color: #07060e !important;
+            background-image:
+                radial-gradient(circle at 50% 16%, rgba(124, 58, 237, 0.22), transparent 55%),
+                radial-gradient(circle at 85% 45%, rgba(14, 165, 233, 0.12), transparent 45%) !important;
+            color: #f1f5f9 !important;
+        }
+        html.ui-theme-violet #pub-main-header {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        html.ui-theme-violet #pub-main-header #pub-brand-name,
+        html.ui-theme-violet #pub-main-header a,
+        html.ui-theme-violet #pub-main-header button:not(#pub-login-btn) {
+            color: #0f172a !important;
+        }
+        html.ui-theme-violet #pub-main-header #pub-login-btn {
+            background: #ffffff !important;
+            color: #3730a3 !important;
+            border: 1.5px solid #6366f1 !important;
+            box-shadow: none !important;
+        }
+        html.ui-theme-violet #app-sidebar,
+        html.ui-theme-violet #workspace-view header,
+        html.ui-theme-violet footer {
+            background-color: #0c0a18 !important;
+            border-color: rgba(139, 92, 246, 0.28) !important;
+            color: #f1f5f9 !important;
+        }
+        html.ui-theme-violet #pub-hero-title,
+        html.ui-theme-violet #pub-heading-tentang,
+        html.ui-theme-violet #pub-title-portfolio,
+        html.ui-theme-violet #pub-title-deliverables,
+        html.ui-theme-violet #pub-title-pricelist-doc,
+        html.ui-theme-violet #pub-title-partners {
+            font-family: 'Chakra Petch', 'JetBrains Mono', sans-serif !important;
+            letter-spacing: -0.01em;
+            color: #ffffff !important;
+        }
+        html.ui-theme-violet #public-landing-view .bg-white:not(#invoice-printable),
+        html.ui-theme-violet #workspace-view .bg-white:not(#invoice-printable),
+        html.ui-theme-violet #public-landing-view .dark\:bg-slate-900,
+        html.ui-theme-violet #workspace-view .dark\:bg-slate-900 {
+            background-color: #0f0d1d !important;
+            border: 1px solid rgba(139, 92, 246, 0.45) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 0 24px rgba(124, 58, 237, 0.16) !important;
+            color: #f1f5f9 !important;
+        }
+        html.ui-theme-violet #public-landing-view .bg-slate-50,
+        html.ui-theme-violet #workspace-view .bg-slate-50:not(#invoice-printable .bg-slate-50),
+        html.ui-theme-violet #public-landing-view .bg-slate-100,
+        html.ui-theme-violet #workspace-view .bg-slate-100 {
+            background-color: #15122b !important;
+            border-color: rgba(139, 92, 246, 0.25) !important;
+            color: #e2e8f0 !important;
+        }
+        html.ui-theme-violet #public-landing-view input,
+        html.ui-theme-violet #public-landing-view select,
+        html.ui-theme-violet #public-landing-view textarea,
+        html.ui-theme-violet #workspace-view input,
+        html.ui-theme-violet #workspace-view select,
+        html.ui-theme-violet #workspace-view textarea {
+            background-color: #090814 !important;
+            border-color: rgba(139, 92, 246, 0.35) !important;
+            color: #f8fafc !important;
+        }
+        html.ui-theme-violet .text-indigo-600,
+        html.ui-theme-violet .dark\:text-indigo-400 {
+            color: #67e8f9 !important;
+        }
+        html.ui-theme-violet #pub-hero-banner,
+        html.ui-theme-violet #settings-admin-banner,
+        html.ui-theme-violet .bg-indigo-600 {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+            color: #ffffff !important;
+            border-color: rgba(167, 139, 250, 0.5) !important;
+        }
+        html.ui-theme-violet .text-slate-900,
+        html.ui-theme-violet .text-slate-800,
+        html.ui-theme-violet .text-slate-700 {
+            color: #f8fafc !important;
+        }
+        html.ui-theme-violet .text-slate-500,
+        html.ui-theme-violet .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        html.ui-theme-violet #invoice-printable,
+        html.ui-theme-violet #invoice-printable * {
+            background-color: revert;
+            color: revert;
+            font-family: 'Inter', sans-serif !important;
+        }
+        html.ui-theme-violet #invoice-printable {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        /* Tema Khusus Admin 4: Emerald Cream Grid (Kertas Krem Grid Hangat + Hijau Tua & Emas) */
+        html.ui-theme-emerald body,
+        html.ui-theme-emerald #public-landing-view,
+        html.ui-theme-emerald #workspace-view {
+            background-color: #faf8f2 !important;
+            background-image:
+                linear-gradient(to right, rgba(10, 54, 47, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(10, 54, 47, 0.06) 1px, transparent 1px) !important;
+            background-size: 32px 32px !important;
+            color: #0a362f !important;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        }
+        html.ui-theme-emerald #pub-main-header,
+        html.ui-theme-emerald #app-sidebar,
+        html.ui-theme-emerald #workspace-view header {
+            background-color: rgba(250, 248, 242, 0.96) !important;
+            border-bottom: 2px solid #0a362f !important;
+            border-color: #0a362f !important;
+            color: #0a362f !important;
+        }
+        html.ui-theme-emerald footer {
+            background-color: #0a362f !important;
+            color: #faf8f2 !important;
+        }
+        html.ui-theme-emerald #pub-hero-title {
+            color: #0a362f !important;
+            text-decoration: underline;
+            text-decoration-color: #d97706;
+            text-decoration-thickness: 4px;
+            text-underline-offset: 6px;
+        }
+        html.ui-theme-emerald #public-landing-view .bg-white:not(#invoice-printable),
+        html.ui-theme-emerald #workspace-view .bg-white:not(#invoice-printable) {
+            background-color: #fffdf8 !important;
+            border: 2px solid #0a362f !important;
+            border-radius: 16px !important;
+            box-shadow: 0 4px 0 #0a362f !important;
+            color: #0a362f !important;
+        }
+        html.ui-theme-emerald #public-landing-view .bg-slate-50,
+        html.ui-theme-emerald #workspace-view .bg-slate-50:not(#invoice-printable .bg-slate-50),
+        html.ui-theme-emerald #public-landing-view .bg-slate-100,
+        html.ui-theme-emerald #workspace-view .bg-slate-100 {
+            background-color: #f3efe2 !important;
+            border-color: rgba(10, 54, 47, 0.25) !important;
+            color: #0a362f !important;
+        }
+        html.ui-theme-emerald #public-landing-view input,
+        html.ui-theme-emerald #public-landing-view select,
+        html.ui-theme-emerald #public-landing-view textarea,
+        html.ui-theme-emerald #workspace-view input,
+        html.ui-theme-emerald #workspace-view select,
+        html.ui-theme-emerald #workspace-view textarea {
+            background-color: #fffdf8 !important;
+            border: 1.5px solid #0a362f !important;
+            color: #0a362f !important;
+        }
+        html.ui-theme-emerald .text-indigo-600 {
+            color: #b45309 !important;
+        }
+        html.ui-theme-emerald #pub-hero-banner,
+        html.ui-theme-emerald #pub-login-btn,
+        html.ui-theme-emerald #settings-admin-banner,
+        html.ui-theme-emerald .bg-indigo-600 {
+            background: #0a362f !important;
+            color: #faf8f2 !important;
+            border: 2px solid #0a362f !important;
+            box-shadow: 0 3px 0 #d97706 !important;
+        }
+        html.ui-theme-emerald #settings-admin-banner p {
+            color: #fde68a !important;
+        }
+        html.ui-theme-emerald .text-slate-900,
+        html.ui-theme-emerald .text-slate-800,
+        html.ui-theme-emerald .text-slate-700 {
+            color: #0a362f !important;
+        }
+        html.ui-theme-emerald .text-slate-500,
+        html.ui-theme-emerald .text-slate-400 {
+            color: #3f625c !important;
+        }
+        html.ui-theme-emerald #invoice-printable,
+        html.ui-theme-emerald #invoice-printable * {
+            background-color: revert;
+            color: revert;
+            font-family: 'Inter', sans-serif !important;
+        }
+        html.ui-theme-emerald #invoice-printable {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
         
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -140,11 +846,94 @@
             }
         }
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
             max-width: 100vw;
+        }
+        #pub-sticky-top-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            width: 100%;
+        }
+        #workspace-view > div > header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Running Text Event & Pengumuman + Bar Info Bandung Real-Time */
+        @keyframes pubTickerMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .pub-ticker-track {
+            display: inline-flex;
+            align-items: center;
+            width: max-content;
+            white-space: nowrap;
+            animation: pubTickerMarquee 34s linear infinite;
+        }
+        .pub-ticker-wrapper:hover .pub-ticker-track {
+            animation-play-state: paused;
+        }
+        html.ui-theme-cyber #pub-live-ticker-bar {
+            background-color: #090f1d !important;
+            border-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        html.ui-theme-cyber #pub-ticker-badge {
+            background-color: #facc15 !important;
+            color: #060a14 !important;
+        }
+        html.ui-theme-orbit #pub-live-ticker-bar {
+            background-color: #111317 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            color: #f4f4f5 !important;
+        }
+        html.ui-theme-orbit #pub-ticker-badge {
+            background-color: #c4f82a !important;
+            color: #0b0c0e !important;
+        }
+        html.ui-theme-violet #pub-live-ticker-bar {
+            background-color: #0b0917 !important;
+            border-color: rgba(139, 92, 246, 0.3) !important;
+            color: #f1f5f9 !important;
+        }
+        html.ui-theme-violet #pub-ticker-badge {
+            background-color: #7c3aed !important;
+            color: #ffffff !important;
+        }
+        html.ui-theme-emerald #pub-live-ticker-bar {
+            background-color: #0a362f !important;
+            border-color: #0a362f !important;
+            color: #faf8f2 !important;
+        }
+        html.ui-theme-emerald #pub-ticker-badge {
+            background-color: #d97706 !important;
+            color: #faf8f2 !important;
+        }
+        html:not(.dark):not(.ui-theme-cyber):not(.ui-theme-orbit):not(.ui-theme-violet):not(.ui-theme-emerald) #pub-live-ticker-bar {
+            background-color: #f8fafc;
+            border-color: #e2e8f0;
+            color: #1e293b;
+        }
+        html:not(.dark):not(.ui-theme-cyber):not(.ui-theme-orbit):not(.ui-theme-violet):not(.ui-theme-emerald) #pub-running-ticker-track {
+            color: #334155;
+        }
+        html:not(.dark):not(.ui-theme-cyber):not(.ui-theme-orbit):not(.ui-theme-violet):not(.ui-theme-emerald) #bandung-realtime-date {
+            color: #475569;
+        }
+        html:not(.dark):not(.ui-theme-cyber):not(.ui-theme-orbit):not(.ui-theme-violet):not(.ui-theme-emerald) #bandung-realtime-clock {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+        html:not(.dark):not(.ui-theme-cyber):not(.ui-theme-orbit):not(.ui-theme-violet):not(.ui-theme-emerald) #bandung-weather-widget {
+            background-color: #e0f2fe;
+            border-color: #bae6fd;
+            color: #0369a1;
+        }
 
         /* Print Styling */
         @media print {
@@ -180,6 +969,7 @@
         }
     </style>
     <style id="dynamic-print-page-style"></style>
+    <style id="active-theme-custom-vars"></style>
 </head>
 <body id="app-body" class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -194,57 +984,92 @@
     <!-- 1. HALAMAN DASHBOARD PUBLIK (SEBELUM LOGIN) -->
     <!-- ========================================== -->
     <div id="public-landing-view" class="min-h-screen flex-1 flex flex-col bg-white dark:bg-slate-950 transition-colors duration-200 relative z-10">
-        <!-- Banner Pratinjau Khusus Admin yang Masih Login -->
-        <div id="admin-preview-return-bar" class="hidden bg-indigo-600 text-white px-4 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 shadow-md z-40">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-eye"></i>
-                <span>Mode Pratinjau Dashboard Utama — Anda masih login sebagai <strong id="admin-preview-user-label">Admin</strong></span>
+        <!-- Wrapper Sticky Top Bar agar selalu menempel di atas saat di-scroll -->
+        <div id="pub-sticky-top-wrapper" class="sticky top-0 z-40 w-full">
+            <!-- Banner Pratinjau Khusus Admin yang Masih Login -->
+            <div id="admin-preview-return-bar" class="hidden bg-indigo-600 text-white px-4 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 shadow-md">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Mode Pratinjau Dashboard Utama — Anda masih login sebagai <strong id="admin-preview-user-label">Admin</strong></span>
+                </div>
+                <button type="button" onclick="returnToAdminWorkspace()" class="px-3.5 py-1.5 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs shadow-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Kembali ke Workspace Admin</span>
+                </button>
             </div>
-            <button type="button" onclick="returnToAdminWorkspace()" class="px-3.5 py-1.5 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs shadow-sm flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-arrow-left"></i>
-                <span>Kembali ke Workspace Admin</span>
-            </button>
-        </div>
 
-        <!-- Header Publik Studio Event & Visual Workspace -->
-        <header id="pub-main-header" class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-900 sticky top-0 z-30 transition-colors duration-200 w-full">
-            <div class="w-full max-w-none px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
-                <a href="#pub-sec-rumah" onclick="setActivePublicNav('rumah')" class="flex items-center gap-3 shrink-0">
-                    <div id="pub-logo-frame" class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center overflow-hidden shadow-sm shrink-0">
-                        <i class="fa-solid fa-camera-retro text-base"></i>
+            <!-- Bar Running Text Event/Pengumuman + Tanggal, Jam Real-Time & Cuaca Kota Bandung -->
+            <div id="pub-live-ticker-bar" class="bg-slate-900 text-slate-100 border-b border-slate-800 px-3 sm:px-8 lg:px-12 py-1.5 text-[11px] flex items-center justify-between gap-3 w-full">
+                <!-- Running Text Event Terdekat & Pengumuman -->
+                <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+                    <span id="pub-ticker-badge" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px] tracking-wider uppercase shrink-0 flex items-center gap-1">
+                        <i id="pub-ticker-badge-icon" class="fa-solid fa-bullhorn text-[9px]"></i>
+                        <span id="pub-ticker-badge-label">INFO &amp; EVENT</span>
+                    </span>
+                    <div class="pub-ticker-wrapper overflow-hidden flex-1 min-w-0 relative">
+                        <div id="pub-running-ticker-track" class="pub-ticker-track text-[11px] font-medium text-slate-200">
+                            <span class="mx-6">Memuat jadwal event terdekat &amp; pengumuman studio...</span>
+                        </div>
                     </div>
-                    <div>
-                        <h1 id="pub-brand-name" class="font-extrabold text-base text-slate-900 dark:text-white tracking-tight leading-tight uppercase">GLPROJECT</h1>
-                        <p id="pub-brand-tagline" class="text-[11px] text-slate-400">Event & Visual Production</p>
+                </div>
+
+                <!-- Widget Tanggal, Jam Real-Time Kota Bandung & Cuaca (Sinkron Google Weather Bandung) -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0 font-mono text-[10px] sm:text-[11px]">
+                    <div class="hidden sm:flex items-center gap-1.5 text-slate-300" title="Tanggal Waktu Kota Bandung">
+                        <i class="fa-regular fa-calendar text-amber-400"></i>
+                        <span id="bandung-realtime-date">-</span>
                     </div>
-                </a>
-
-                <!-- Menu Navigasi Horizontal (Dirender dinamis sesuai urutan letak Admin) -->
-                <nav id="pub-top-nav-container" aria-label="Navigasi Dashboard Publik" class="hidden md:flex items-center gap-7 overflow-x-auto no-scrollbar py-1"></nav>
-
-                <div class="flex items-center gap-2 shrink-0">
-                    <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="hidden px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm items-center gap-1.5 transition" title="Pasang sebagai Aplikasi di Perangkat">
-                        <i class="fa-solid fa-mobile-screen-button"></i>
-                        <span class="hidden md:inline">Install</span>
-                    </button>
-                    <button onclick="toggleTheme()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition" title="Ganti Tema Terang/Gelap">
-                        <i class="fa-solid fa-wand-magic-sparkles text-xs dark:hidden"></i>
-                        <i class="fa-solid fa-sun hidden dark:inline text-amber-400 text-xs"></i>
-                    </button>
-                    <button id="pub-login-btn" onclick="handlePublicWorkspaceBtnClick()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition">
-                        <i id="pub-login-btn-icon" class="fa-solid fa-lock text-xs"></i>
-                        <span id="pub-login-btn-text">Workspace</span>
-                    </button>
-                    <button type="button" onclick="togglePublicMobileMenu()" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center transition" aria-label="Menu Navigasi Mobile">
-                        <i id="pub-mobile-menu-icon" class="fa-solid fa-bars text-xs"></i>
-                    </button>
+                    <div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-white/10 text-white font-bold" title="Jam Real-Time Kota Bandung (WIB)">
+                        <i class="fa-regular fa-clock text-cyan-300"></i>
+                        <span id="bandung-realtime-clock">--:--:-- WIB</span>
+                    </div>
+                    <a id="bandung-weather-widget" href="https://www.google.com/search?q=cuaca+kota+bandung" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-semibold transition" title="Cuaca Real-Time Kota Bandung (Klik untuk buka Cuaca Google Bandung)">
+                        <i id="bandung-weather-icon" class="fa-solid fa-cloud-sun text-amber-300"></i>
+                        <span id="bandung-weather-text">Bandung --°C</span>
+                    </a>
                 </div>
             </div>
-            <!-- Dropdown Navigasi Khusus Mobile (HP) -->
-            <div id="pub-mobile-nav-drawer" class="hidden md:hidden border-t border-slate-100 dark:border-slate-900 bg-white/95 dark:bg-slate-950/95 px-4 py-3 space-y-1.5">
-                <div id="pub-mobile-nav-links" class="flex flex-col gap-1"></div>
-            </div>
-        </header>
+
+            <!-- Header Publik Studio Event & Visual Workspace -->
+            <header id="pub-main-header" class="bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-900 transition-colors duration-200 w-full">
+                <div class="w-full max-w-none px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+                    <a href="#pub-sec-rumah" onclick="setActivePublicNav('rumah')" class="flex items-center gap-3 shrink-0">
+                        <div id="pub-logo-frame" class="w-10 h-10 bg-transparent text-slate-900 dark:text-white flex items-center justify-center overflow-hidden shrink-0">
+                            <i class="fa-solid fa-camera-retro text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 id="pub-brand-name" class="font-extrabold text-base text-slate-900 dark:text-white tracking-tight leading-tight uppercase">GLPROJECT</h1>
+                            <p id="pub-brand-tagline" class="text-[11px] text-slate-400">Event & Visual Production</p>
+                        </div>
+                    </a>
+
+                    <!-- Menu Navigasi Horizontal (Dirender dinamis sesuai urutan letak Admin) -->
+                    <nav id="pub-top-nav-container" aria-label="Navigasi Dashboard Publik" class="hidden md:flex items-center gap-7 overflow-x-auto no-scrollbar py-1"></nav>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="hidden px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm items-center gap-1.5 transition" title="Pasang sebagai Aplikasi di Perangkat">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span class="hidden md:inline">Install</span>
+                        </button>
+                        <button id="pub-theme-toggle-btn" onclick="toggleTheme()" class="hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 items-center justify-center transition" title="Ganti Tema Terang/Gelap (Khusus Admin)">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs dark:hidden"></i>
+                            <i class="fa-solid fa-sun hidden dark:inline text-amber-400 text-xs"></i>
+                        </button>
+                        <button id="pub-login-btn" onclick="handlePublicWorkspaceBtnClick()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition">
+                            <i id="pub-login-btn-icon" class="fa-solid fa-lock text-xs"></i>
+                            <span id="pub-login-btn-text">Workspace</span>
+                        </button>
+                        <button type="button" onclick="togglePublicMobileMenu()" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center transition" aria-label="Menu Navigasi Mobile">
+                            <i id="pub-mobile-menu-icon" class="fa-solid fa-bars text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Dropdown Navigasi Khusus Mobile (HP) -->
+                <div id="pub-mobile-nav-drawer" class="hidden md:hidden border-t border-slate-100 dark:border-slate-900 bg-white/95 dark:bg-slate-950/95 px-4 py-3 space-y-1.5">
+                    <div id="pub-mobile-nav-links" class="flex flex-col gap-1"></div>
+                </div>
+            </header>
+        </div>
 
         <!-- Konten Utama Dashboard Publik (Urutan Bagian Dapat Diatur oleh Admin) -->
         <main id="pub-sections-container" class="flex-1 w-full max-w-none px-4 sm:px-8 lg:px-12 py-10 sm:py-16 flex flex-col gap-24">
@@ -669,8 +1494,8 @@
             <div>
                 <div class="h-16 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-3 overflow-hidden">
-                        <div id="sidebar-logo-frame" class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
-                            <i class="fa-solid fa-sparkles"></i>
+                        <div id="sidebar-logo-frame" class="w-10 h-10 bg-transparent text-slate-900 dark:text-white flex items-center justify-center shrink-0 overflow-hidden">
+                            <i class="fa-solid fa-camera-retro text-lg"></i>
                         </div>
                         <div class="sidebar-label overflow-hidden">
                             <h2 id="sidebar-brand-name" class="font-bold text-sm text-slate-900 dark:text-white truncate">GLProject</h2>
@@ -687,7 +1512,7 @@
             </div>
 
             <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-                <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                <button id="sidebar-theme-toggle-btn" onclick="toggleTheme()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
                     <span class="flex items-center gap-2.5">
                         <i class="fa-solid fa-sun text-amber-500 dark:hidden"></i>
                         <i class="fa-solid fa-moon text-indigo-400 hidden dark:inline"></i>
@@ -710,7 +1535,7 @@
 
         <!-- Area Kanan Utama -->
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-10">
+            <header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <button type="button" onclick="toggleMobileSidebar()" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0" title="Buka Menu">
                         <i class="fa-solid fa-bars text-sm"></i>
@@ -1332,6 +2157,180 @@
 
                     <!-- SUB-TAB 1: PENGATURAN PANEL ADMIN, STAF & SISTEM -->
                     <div id="settings-panel-admin" class="space-y-6">
+                        <!-- Pilihan Gaya Tema Tampilan Aplikasi (Khusus Admin) -->
+                        <div id="settings-card-uitheme" class="settings-card bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                            <div class="settings-card-header flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                                <div>
+                                    <h3 class="font-bold text-base text-slate-900 dark:text-white">
+                                        <i class="fa-solid fa-swatchbook text-indigo-600 mr-2"></i>Gaya Tema, Mode Cerah/Gelap, Ukuran Font & Warna (Khusus Admin)
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Atur mode cerah/gelap (khusus Admin), pilih tema tampilan, serta sesuaikan besar kecil font dan warna untuk masing-masing tema.</p>
+                                </div>
+                                <button type="button" onclick="toggleSettingsCard(this)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 flex items-center justify-center shrink-0 transition" title="Perkecil / Perluas">
+                                    <i class="fa-solid fa-chevron-up text-xs"></i>
+                                </button>
+                            </div>
+                            <div class="settings-card-body space-y-4">
+                                <!-- Mode Pencahayaan Cerah / Gelap (Khusus Admin) -->
+                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-800 dark:text-white"><i class="fa-solid fa-circle-half-stroke text-indigo-600 mr-1.5"></i>Mode Pencahayaan Aplikasi (Hanya Akun Admin)</p>
+                                        <p class="text-[11px] text-slate-500">Pengaturan mode Cerah atau Gelap dikunci khusus melalui akun Admin.</p>
+                                    </div>
+                                    <div class="inline-flex rounded-xl p-1 bg-slate-200/80 dark:bg-slate-900 border border-slate-300/60 dark:border-slate-700 gap-1">
+                                        <button type="button" id="btn-lightmode-light" onclick="setAppLightDarkMode('light')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-sun text-amber-500"></i>
+                                            <span>Mode Cerah</span>
+                                        </button>
+                                        <button type="button" id="btn-lightmode-dark" onclick="setAppLightDarkMode('dark')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-moon text-indigo-400"></i>
+                                            <span>Mode Gelap</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    <!-- Tema Standar -->
+                                    <button type="button" id="btn-uitheme-standard" onclick="selectAppUiTheme('standard')" class="ui-theme-option-btn p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30 text-left flex items-center justify-between gap-3 transition">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-indigo-600 shadow-xs shrink-0">
+                                                <i class="fa-solid fa-layer-group"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">Tema Aplikasi Standar</p>
+                                                <p class="text-[11px] text-slate-500 truncate">Tampilan bersih modern (Clean UI)</p>
+                                            </div>
+                                        </div>
+                                        <span id="badge-uitheme-standard" class="ui-theme-active-badge px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold shrink-0">Aktif</span>
+                                    </button>
+
+                                    <!-- Tema 1: Cyber-Grid Retro -->
+                                    <button type="button" id="btn-uitheme-cyber" onclick="selectAppUiTheme('cyber')" class="ui-theme-option-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-slate-950 text-left flex items-center justify-between gap-3 transition">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="w-10 h-10 rounded bg-amber-400 border border-yellow-200 flex items-center justify-center text-slate-950 shrink-0">
+                                                <i class="fa-solid fa-terminal"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-extrabold text-white truncate">1. Cyber-Grid Retro</p>
+                                                <p class="text-[11px] text-cyan-300 truncate">Grid gelap, font pixel & neon kuning</p>
+                                            </div>
+                                        </div>
+                                        <span id="badge-uitheme-cyber" class="ui-theme-active-badge hidden px-2.5 py-1 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold shrink-0">Aktif</span>
+                                    </button>
+
+                                    <!-- Tema 2: Orbit Dark Lime -->
+                                    <button type="button" id="btn-uitheme-orbit" onclick="selectAppUiTheme('orbit')" class="ui-theme-option-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-zinc-950 text-left flex items-center justify-between gap-3 transition">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-zinc-950 shrink-0" style="background-color:#c4f82a;">
+                                                <i class="fa-solid fa-circle-nodes"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-extrabold text-white truncate">2. Orbit Dark Lime</p>
+                                                <p class="text-[11px] truncate" style="color:#c4f82a;">Dark bento & hijau limau elektrik</p>
+                                            </div>
+                                        </div>
+                                        <span id="badge-uitheme-orbit" class="ui-theme-active-badge hidden px-2.5 py-1 rounded-full text-zinc-950 text-[10px] font-extrabold shrink-0" style="background-color:#c4f82a;">Aktif</span>
+                                    </button>
+
+                                    <!-- Tema 3: Cyber Violet Glow -->
+                                    <button type="button" id="btn-uitheme-violet" onclick="selectAppUiTheme('violet')" class="ui-theme-option-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-indigo-950 text-left flex items-center justify-between gap-3 transition">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="w-10 h-10 rounded-xl bg-violet-600 border border-violet-300 flex items-center justify-center text-cyan-200 shrink-0">
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-extrabold text-white truncate">3. Cyber Violet Glow</p>
+                                                <p class="text-[11px] text-cyan-300 truncate">Header putih kontras & neon ungu</p>
+                                            </div>
+                                        </div>
+                                        <span id="badge-uitheme-violet" class="ui-theme-active-badge hidden px-2.5 py-1 rounded-full bg-violet-500 text-white text-[10px] font-extrabold shrink-0">Aktif</span>
+                                    </button>
+
+                                    <!-- Tema 4: Emerald Cream Grid -->
+                                    <button type="button" id="btn-uitheme-emerald" onclick="selectAppUiTheme('emerald')" class="ui-theme-option-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-left flex items-center justify-between gap-3 transition" style="background-color:#faf8f2;">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-amber-300 shrink-0" style="background-color:#0a362f;">
+                                                <i class="fa-solid fa-grid-2"></i>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-extrabold truncate" style="color:#0a362f;">4. Emerald Cream Grid</p>
+                                                <p class="text-[11px] truncate" style="color:#b45309;">Kertas krem grid, hijau tua & emas</p>
+                                            </div>
+                                        </div>
+                                        <span id="badge-uitheme-emerald" class="ui-theme-active-badge hidden px-2.5 py-1 rounded-full text-white text-[10px] font-extrabold shrink-0" style="background-color:#0a362f;">Aktif</span>
+                                    </button>
+                                </div>
+
+                                <!-- Editor Besar Kecil Font & Warna Khusus Tema yang Sedang Aktif -->
+                                <div class="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/60 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                                                <i class="fa-solid fa-sliders mr-1.5"></i>Edit Ukuran Font & Warna untuk Tema Aktif: <span id="active-theme-editor-name" class="underline font-extrabold">Tema Aplikasi Standar</span>
+                                            </p>
+                                            <p class="text-[11px] text-slate-500">Setiap tema menyimpan pengaturan besar kecil font dan warnanya sendiri secara terpisah.</p>
+                                        </div>
+                                        <button type="button" onclick="resetActiveThemeCustomization()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-rose-50 text-slate-700 dark:text-slate-200 hover:text-rose-600 border border-slate-200 dark:border-slate-700 text-[11px] font-bold transition">
+                                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Tema Ini
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
+                                        <div class="lg:col-span-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                            <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                                <span>Besar Kecil Font Tema:</span>
+                                                <span id="lbl-theme-font-scale" class="text-indigo-600 font-extrabold">100%</span>
+                                            </div>
+                                            <input type="range" id="set-theme-font-scale" min="80" max="130" step="2" value="100" oninput="updateActiveThemeCustomization()" class="w-full accent-indigo-600">
+                                            <div class="flex justify-between text-[9px] text-slate-400 mt-0.5">
+                                                <span>Kecil (80%)</span>
+                                                <span>Normal (100%)</span>
+                                                <span>Besar (130%)</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Warna Latar (BG)</label>
+                                            <div class="flex items-center gap-1.5">
+                                                <input type="color" id="set-theme-bg-color" value="#f8fafc" oninput="updateActiveThemeCustomization()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent shrink-0">
+                                                <span id="lbl-theme-bg-color" class="font-mono text-[10px] truncate">#f8fafc</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Warna Kartu / Box</label>
+                                            <div class="flex items-center gap-1.5">
+                                                <input type="color" id="set-theme-surface-color" value="#ffffff" oninput="updateActiveThemeCustomization()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent shrink-0">
+                                                <span id="lbl-theme-surface-color" class="font-mono text-[10px] truncate">#ffffff</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Warna Bar Atas</label>
+                                            <div class="flex items-center gap-1.5">
+                                                <input type="color" id="set-theme-header-color" value="#ffffff" oninput="updateActiveThemeCustomization()" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent shrink-0">
+                                                <span id="lbl-theme-header-color" class="font-mono text-[10px] truncate">#ffffff</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Warna Aksen & Teks</label>
+                                            <div class="flex items-center gap-2">
+                                                <div class="flex items-center gap-1" title="Warna Aksen / Tombol">
+                                                    <input type="color" id="set-theme-accent-color" value="#4f46e5" oninput="updateActiveThemeCustomization()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent">
+                                                    <span class="text-[9px] text-slate-400">Aksen</span>
+                                                </div>
+                                                <div class="flex items-center gap-1" title="Warna Teks">
+                                                    <input type="color" id="set-theme-text-color" value="#1e293b" oninput="updateActiveThemeCustomization()" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent">
+                                                    <span class="text-[9px] text-slate-400">Teks</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Baris 1: Profil Bisnis & Tanda Tangan -->
                         <div id="settings-row-1" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                             <!-- 1. Identitas Bisnis, Alamat Kantor, Rekening & Logo -->
@@ -1395,8 +2394,8 @@
                                         <button type="button" onclick="removeLogo()" class="text-[11px] text-rose-500 hover:underline">Hapus Logo</button>
                                     </div>
                                     <div class="flex items-center gap-4">
-                                        <div id="set-logo-preview" class="w-16 h-16 rounded-2xl bg-indigo-600 text-white flex items-center justify-center overflow-hidden border border-slate-300 dark:border-slate-600 shrink-0">
-                                            <i class="fa-solid fa-sparkles text-xl"></i>
+                                        <div id="set-logo-preview" class="w-16 h-16 rounded-2xl bg-transparent text-slate-900 dark:text-white flex items-center justify-center overflow-hidden border border-dashed border-slate-300 dark:border-slate-600 shrink-0">
+                                            <i class="fa-solid fa-camera-retro text-2xl"></i>
                                         </div>
                                         <div class="flex-1 space-y-2">
                                             <input type="file" id="set-logo-file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700">
@@ -1844,172 +2843,234 @@
                             <div id="settings-card-invtable" class="settings-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                                 <div class="settings-card-header flex items-start justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
                                     <div>
-                                        <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-solid fa-table-columns text-indigo-600 mr-2"></i>Pengaturan Tabel, Barcode & Font Terbilang Invoice</h3>
-                                        <p class="text-xs text-slate-500 mt-0.5">Ubah nama kolom/label, atur gaya font Terbilang Otomatis, atur ukuran & letak Barcode, atau centang bagian tabel pada dokumen Invoice & Quotation.</p>
+                                        <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-solid fa-table-columns text-indigo-600 mr-2"></i>Pengaturan Tabel, Pajak, Barcode & Font Terbilang Invoice</h3>
+                                        <p class="text-xs text-slate-500 mt-0.5">Ubah nama kolom/label, atur tarif pajak default, gaya font Terbilang Otomatis, serta ukuran & letak Barcode pada dokumen Invoice & Quotation.</p>
                                     </div>
                                     <button type="button" onclick="toggleSettingsCard(this)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 flex items-center justify-center shrink-0 transition" title="Perkecil / Perluas">
                                         <i class="fa-solid fa-chevron-up text-xs"></i>
                                     </button>
                                 </div>
                                 <div class="settings-card-body space-y-4">
-                                <div class="p-3.5 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/60 flex flex-wrap items-center justify-between gap-4">
-                                    <div>
-                                        <p class="text-xs font-bold text-indigo-700 dark:text-indigo-300"><i class="fa-solid fa-font mr-1.5"></i>Pengaturan Font Nilai Terbilang Otomatis (Invoice & Quotation)</p>
-                                        <p class="text-[11px] text-slate-500">Atur ukuran font (px), cetak tebal (Bold), dan cetak miring (Italic) untuk teks Terbilang Rupiah.</p>
-                                    </div>
-                                    <div class="flex flex-wrap items-center gap-3 text-xs">
-                                        <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                                            <span class="text-[11px] font-semibold">Ukuran:</span>
-                                            <input type="range" id="set-terbilang-size" min="10" max="20" step="1" value="12" oninput="updateTerbilangFontSettings()" class="w-24 accent-indigo-600">
-                                            <span id="lbl-terbilang-size" class="font-bold text-indigo-600 w-9">12px</span>
+                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                        <!-- Tabel Kolom Item -->
+                                        <div class="space-y-2">
+                                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                                <p class="text-xs font-bold text-indigo-600">1. Kolom Tabel Rincian Item</p>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button type="button" onclick="addInvoiceCustomColumn('desc')" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-[11px] font-semibold">+ Kolom Teks</button>
+                                                    <button type="button" onclick="addInvoiceCustomColumn('price')" class="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">+ Kolom Harga</button>
+                                                </div>
+                                            </div>
+                                            <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
+                                                <table class="w-full text-left border-collapse text-xs">
+                                                    <thead>
+                                                        <tr class="bg-slate-50 dark:bg-slate-800/60 text-[10px] text-slate-500 uppercase border-b border-slate-200 dark:border-slate-700">
+                                                            <th class="py-2 px-3">Kolom Asli</th>
+                                                            <th class="py-2 px-3">Judul Tampil</th>
+                                                            <th class="py-2 px-3 text-center">Tampil</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="set-inv-cols-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                                                </table>
+                                            </div>
                                         </div>
-                                        <label class="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer font-bold">
-                                            <input type="checkbox" id="set-terbilang-bold" checked onchange="updateTerbilangFontSettings()" class="rounded accent-indigo-600">
-                                            <span>Tebal (Bold)</span>
-                                        </label>
-                                        <label class="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer italic font-semibold">
-                                            <input type="checkbox" id="set-terbilang-italic" checked onchange="updateTerbilangFontSettings()" class="rounded accent-indigo-600">
-                                            <span>Miring (Italic)</span>
-                                        </label>
-                                    </div>
-                                </div>
 
-                                <!-- Pengaturan Default Tarif Pajak PPN & PPh -->
-                                <div class="p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/60 flex flex-wrap items-center justify-between gap-4">
-                                    <div>
-                                        <p class="text-xs font-bold text-amber-700 dark:text-amber-300"><i class="fa-solid fa-percent mr-1.5"></i>Pengaturan Default Pajak PPN & PPh (Invoice & Quotation)</p>
-                                        <p class="text-[11px] text-slate-500">Atur tarif default PPN (%) & PPh (%) serta status aktif bawaan saat membuat dokumen baru.</p>
-                                    </div>
-                                    <div class="flex flex-wrap items-center gap-3 text-xs">
-                                        <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                                            <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
-                                                <input type="checkbox" id="set-default-use-ppn" onchange="updateTaxDefaultSettings()" class="rounded accent-indigo-600">
-                                                <span>Default PPN:</span>
-                                            </label>
-                                            <input type="number" id="set-default-ppn-rate" min="0" max="100" step="0.1" value="11" oninput="updateTaxDefaultSettings()" class="w-16 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-right font-bold">
-                                            <span class="font-bold">%</span>
-                                        </div>
-                                        <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                                            <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
-                                                <input type="checkbox" id="set-default-use-pph" onchange="updateTaxDefaultSettings()" class="rounded accent-rose-600">
-                                                <span>Default PPh:</span>
-                                            </label>
-                                            <input type="number" id="set-default-pph-rate" min="0" max="100" step="0.1" value="2" oninput="updateTaxDefaultSettings()" class="w-16 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-right font-bold">
-                                            <span class="font-bold">%</span>
+                                        <!-- Label Meta Info Klien & Tanggal -->
+                                        <div class="space-y-2">
+                                            <p class="text-xs font-bold text-indigo-600">2. Label Info Acara, Lokasi & Tanggal</p>
+                                            <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
+                                                <table class="w-full text-left border-collapse text-xs">
+                                                    <thead>
+                                                        <tr class="bg-slate-50 dark:bg-slate-800/60 text-[10px] text-slate-500 uppercase border-b border-slate-200 dark:border-slate-700">
+                                                            <th class="py-2 px-3">Bagian</th>
+                                                            <th class="py-2 px-3">Label Tampil</th>
+                                                            <th class="py-2 px-3 text-center">Tampil</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="set-inv-meta-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <!-- Pengaturan Barcode / QR Code Invoice & Quotation -->
-                                <div class="p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/60 space-y-3">
-                                    <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <div>
-                                            <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-qrcode mr-1.5"></i>Pengaturan Barcode / QR Pengesahan Invoice & Quotation</p>
-                                            <p class="text-[11px] text-slate-500">Upload gambar barcode khusus (auto-resize ringan) atau gunakan QR otomatis, serta atur ukuran dan letaknya di dokumen.</p>
-                                        </div>
-                                        <div class="flex items-center gap-3">
-                                            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
-                                                <input type="checkbox" id="set-barcode-default-enabled" checked onchange="updateBarcodeSettings()" class="w-4 h-4 rounded accent-emerald-600">
-                                                <span>Aktifkan Default</span>
-                                            </label>
-                                            <button type="button" id="btn-remove-barcode-img" onclick="removeCustomBarcodeImage()" class="hidden text-[11px] text-rose-500 hover:underline font-semibold">Hapus Gambar</button>
-                                        </div>
-                                    </div>
-                                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                                        <div class="md:col-span-5 flex items-center gap-3 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                                            <div id="set-barcode-preview-box" class="w-14 h-14 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
-                                                <i class="fa-solid fa-qrcode text-2xl text-slate-400"></i>
+                                    <!-- Default Pajak, Terbilang & Barcode -->
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                                        <!-- Tarif Pajak Default -->
+                                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                                            <p class="font-bold text-indigo-600"><i class="fa-solid fa-percent mr-1"></i>Default Pajak PPN & PPh</p>
+                                            <div class="flex items-center justify-between gap-2">
+                                                <label class="inline-flex items-center gap-1.5 font-semibold cursor-pointer">
+                                                    <input type="checkbox" id="set-default-use-ppn" onchange="updateTaxDefaultSettings()" class="rounded accent-indigo-600">
+                                                    <span>Aktifkan PPN</span>
+                                                </label>
+                                                <div class="flex items-center gap-1">
+                                                    <input type="number" id="set-default-ppn-rate" min="0" max="100" step="0.1" value="11" oninput="updateTaxDefaultSettings()" class="w-16 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-right font-bold">
+                                                    <span>%</span>
+                                                </div>
                                             </div>
-                                            <div class="flex-1 min-w-0 space-y-1">
-                                                <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-300">Upload Barcode/QR (Opsional)</label>
-                                                <input type="file" id="set-barcode-file" accept="image/*" onchange="handleBarcodeImageUpload(event)" class="block w-full text-[11px] text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700">
-                                            </div>
-                                        </div>
-                                        <div class="md:col-span-3 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                                            <div class="flex justify-between text-[11px] font-semibold mb-1">
-                                                <span>Ukuran Barcode:</span>
-                                                <span id="lbl-barcode-size" class="text-emerald-600 font-bold">64px</span>
-                                            </div>
-                                            <input type="range" id="set-barcode-size" min="36" max="130" step="2" value="64" oninput="updateBarcodeSettings()" class="w-full accent-emerald-600">
-                                        </div>
-                                        <div class="md:col-span-4 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                                            <label class="block text-[11px] font-semibold mb-1">Letak / Posisi Barcode:</label>
-                                            <select id="set-barcode-position" onchange="updateBarcodeSettings()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
-                                                <option value="beside_signature">Samping Kiri Tanda Tangan</option>
-                                                <option value="under_note">Bawah Catatan Pembayaran (Kiri)</option>
-                                                <option value="header_right">Header Kanan Atas (Samping Nomor)</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                    <div class="space-y-2">
-                                        <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">1. Kolom Tabel Rincian Item</p>
-                                            <div class="flex items-center gap-1.5">
-                                                <button type="button" onclick="addInvoiceCustomColumn('desc')" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-slate-700 dark:text-slate-200 font-semibold">+ Kolom Deskripsi</button>
-                                                <button type="button" onclick="addInvoiceCustomColumn('price')" class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-semibold">+ Kolom Harga</button>
+                                            <div class="flex items-center justify-between gap-2">
+                                                <label class="inline-flex items-center gap-1.5 font-semibold cursor-pointer">
+                                                    <input type="checkbox" id="set-default-use-pph" onchange="updateTaxDefaultSettings()" class="rounded accent-rose-600">
+                                                    <span>Aktifkan PPh</span>
+                                                </label>
+                                                <div class="flex items-center gap-1">
+                                                    <input type="number" id="set-default-pph-rate" min="0" max="100" step="0.1" value="2" oninput="updateTaxDefaultSettings()" class="w-16 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-right font-bold">
+                                                    <span>%</span>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
-                                            <table class="w-full text-left border-collapse text-xs">
-                                                <thead>
-                                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-[11px] text-slate-500 uppercase border-b border-slate-200 dark:border-slate-700">
-                                                        <th class="py-2 px-3">Kolom</th>
-                                                        <th class="py-2 px-3">Nama Tampil</th>
-                                                        <th class="py-2 px-3 text-center">Tampil / Hapus</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="set-inv-cols-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-                                            </table>
+
+                                        <!-- Font Terbilang -->
+                                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                                            <p class="font-bold text-indigo-600"><i class="fa-solid fa-font mr-1"></i>Gaya Teks Terbilang</p>
+                                            <div>
+                                                <div class="flex justify-between text-[11px] mb-1">
+                                                    <span>Ukuran Font:</span>
+                                                    <span id="lbl-terbilang-size" class="font-bold text-indigo-600">12px</span>
+                                                </div>
+                                                <input type="range" id="set-terbilang-size" min="10" max="18" value="12" oninput="updateTerbilangFontSettings()" class="w-full accent-indigo-600">
+                                            </div>
+                                            <div class="flex items-center gap-4 pt-1">
+                                                <label class="inline-flex items-center gap-1.5 font-semibold cursor-pointer">
+                                                    <input type="checkbox" id="set-terbilang-bold" checked onchange="updateTerbilangFontSettings()" class="rounded accent-indigo-600">
+                                                    <span>Tebal (Bold)</span>
+                                                </label>
+                                                <label class="inline-flex items-center gap-1.5 font-semibold cursor-pointer">
+                                                    <input type="checkbox" id="set-terbilang-italic" checked onchange="updateTerbilangFontSettings()" class="rounded accent-indigo-600">
+                                                    <span>Miring (Italic)</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <!-- Barcode Pengesahan -->
+                                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                                            <div class="flex items-center justify-between">
+                                                <p class="font-bold text-emerald-600"><i class="fa-solid fa-qrcode mr-1"></i>Barcode Verifikasi</p>
+                                                <label class="inline-flex items-center gap-1 text-[11px] font-semibold cursor-pointer">
+                                                    <input type="checkbox" id="set-barcode-default-enabled" checked onchange="updateBarcodeSettings()" class="rounded accent-emerald-600">
+                                                    <span>Aktif</span>
+                                                </label>
+                                            </div>
+                                            <div class="flex items-center gap-2.5">
+                                                <div id="set-barcode-preview-box" class="w-11 h-11 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-qrcode text-2xl text-emerald-600"></i>
+                                                </div>
+                                                <div class="flex-1 space-y-1">
+                                                    <select id="set-barcode-position" onchange="updateBarcodeSettings()" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px]">
+                                                        <option value="beside_signature">Samping Tanda Tangan</option>
+                                                        <option value="under_note">Bawah Catatan Rekening</option>
+                                                        <option value="header_right">Header Kanan Atas</option>
+                                                    </select>
+                                                    <div class="flex items-center justify-between text-[10px] text-slate-500">
+                                                        <span>Ukuran: <strong id="lbl-barcode-size">64px</strong></span>
+                                                        <button type="button" id="btn-remove-barcode-img" onclick="removeCustomBarcodeImage()" class="hidden text-rose-500 hover:underline">Reset QR</button>
+                                                    </div>
+                                                    <input type="range" id="set-barcode-size" min="40" max="120" value="64" oninput="updateBarcodeSettings()" class="w-full accent-emerald-600">
+                                                </div>
+                                            </div>
+                                            <input type="file" id="set-barcode-file" accept="image/*" onchange="handleBarcodeImageUpload(event)" class="block w-full text-[10px] text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-[10px] file:font-semibold file:bg-emerald-600 file:text-white">
                                         </div>
                                     </div>
-                                    <div class="space-y-2">
-                                        <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">2. Baris Informasi Acara & Lokasi</p>
-                                        <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
-                                            <table class="w-full text-left border-collapse text-xs">
-                                                <thead>
-                                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-[11px] text-slate-500 uppercase border-b border-slate-200 dark:border-slate-700">
-                                                        <th class="py-2 px-3">Field Info</th>
-                                                        <th class="py-2 px-3">Label Tampil</th>
-                                                        <th class="py-2 px-3 text-center">Tampil</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="set-inv-meta-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- SUB-TAB 2: PENGATURAN DASHBOARD UTAMA (PUBLIK) DIKELOMPOKKAN PER BAGIAN & BISA DI-MINIMIZE -->
-                    <div id="settings-panel-public" class="hidden space-y-5">
-                        <!-- Header Utama Pengaturan Dashboard Publik -->
-                        <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <h3 class="font-bold text-base text-slate-900 dark:text-white"><i class="fa-solid fa-panorama text-indigo-600 mr-2"></i>Pengaturan Dashboard Utama (Dikelompokkan per Bagian)</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Setiap bagian tampilan dashboard utama dikelompokkan rapi dan dapat di-minimize agar ringkas. Kolom deskripsi panjang otomatis menyesuaikan teks yang diketik.</p>
-                            </div>
-                            <button type="button" onclick="previewPublicDashboardAsAdmin()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition shrink-0">
-                                <i class="fa-solid fa-eye"></i>
-                                <span>Pratinjau Dashboard Utama</span>
-                            </button>
-                        </div>
-
-                        <!-- KELOMPOK 1: ASISTEN & URUTAN LETAK BAGIAN DASHBOARD UTAMA -->
-                        <div id="admin-only-pub-layout-box" class="settings-card bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <!-- SUB-TAB 2: PENGATURAN DASHBOARD UTAMA (PUBLIK) -->
+                    <div id="settings-panel-public" class="hidden space-y-6">
+                        <!-- KELOMPOK 1: URUTAN BAGIAN DASHBOARD, RUNNING TEXT & ASISTEN TANYA AKU -->
+                        <div class="settings-card bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                             <div class="settings-card-header flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                                <h4 class="font-bold text-sm text-amber-600 dark:text-amber-400">
-                                    <i class="fa-solid fa-up-down-left-right mr-2"></i>Kelompok 1: Tombol Obrolan Asisten & Urutan Bagian Dashboard Utama
+                                <h4 class="font-bold text-sm text-indigo-600 dark:text-indigo-400">
+                                    <i class="fa-solid fa-sliders mr-2"></i>Kelompok 1: Urutan Bagian Dashboard Utama, Running Text & Asisten "Tanya Aku"
                                 </h4>
-                                <button type="button" onclick="toggleSettingsCard(this)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-100 text-slate-500 hover:text-amber-600 flex items-center justify-center shrink-0 transition" title="Perkecil / Perluas">
+                                <button type="button" onclick="toggleSettingsCard(this)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-slate-500 hover:text-indigo-600 flex items-center justify-center shrink-0 transition" title="Perkecil / Perluas">
                                     <i class="fa-solid fa-chevron-up text-xs"></i>
                                 </button>
                             </div>
                             <div class="settings-card-body space-y-4">
+                                <div class="p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/60 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <label class="block text-xs font-bold text-amber-700 dark:text-amber-300">
+                                            <i class="fa-solid fa-bullhorn mr-1.5"></i>Pengaturan Panel Info &amp; Running Text (Otomatis Gabung Jadwal Event Terdekat)
+                                        </label>
+                                        <span class="text-[10px] text-slate-500">Warna otomatis menyesuaikan tema yang berjalan</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                        <div class="sm:col-span-3">
+                                            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Ikon Panel Badge</label>
+                                            <select id="set-pub-ticker-badge-icon" onchange="liveSyncBrandHeader()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                                <option value="fa-solid fa-bullhorn">Toa / Pengumuman</option>
+                                                <option value="fa-solid fa-bolt">Petir / Flash Info</option>
+                                                <option value="fa-regular fa-calendar-check">Kalender Event</option>
+                                                <option value="fa-solid fa-bell">Lonceng Info</option>
+                                                <option value="fa-solid fa-star">Bintang Promo</option>
+                                                <option value="fa-solid fa-circle-info">Ikon Info</option>
+                                            </select>
+                                        </div>
+                                        <div class="sm:col-span-3">
+                                            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Teks Panel Badge</label>
+                                            <input type="text" id="set-pub-ticker-badge-label" oninput="liveSyncBrandHeader()" placeholder="INFO & EVENT" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">
+                                        </div>
+                                        <div class="sm:col-span-6">
+                                            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Teks Pengumuman Berjalan (Tambahan)</label>
+                                            <input type="text" id="set-pub-running-announcement" oninput="liveSyncBrandHeader()" placeholder="Contoh: Promo Booking Akhir Tahun Diskon 15% • Reservasi sekarang!" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-amber-200/60 dark:border-amber-900/40">
+                                        <div class="sm:col-span-4">
+                                            <div class="flex items-center justify-between text-[10px] font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                                                <span>Kecepatan Running Text:</span>
+                                                <span id="lbl-pub-ticker-speed" class="font-bold text-amber-600 dark:text-amber-400">Normal (5)</span>
+                                            </div>
+                                            <input type="range" id="set-pub-ticker-speed" min="1" max="10" step="1" value="5" oninput="liveSyncBrandHeader()" class="w-full accent-amber-500">
+                                            <div class="flex justify-between text-[9px] text-slate-400">
+                                                <span>Lambat (1)</span>
+                                                <span>Normal (5)</span>
+                                                <span>Cepat (10)</span>
+                                            </div>
+                                        </div>
+                                        <div class="sm:col-span-3">
+                                            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jenis Font Running Text</label>
+                                            <select id="set-pub-ticker-font-family" onchange="liveSyncBrandHeader()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                                <option value="inherit">Otomatis Mengikuti Tema</option>
+                                                <option value="'Inter', sans-serif">Inter (Modern Bersih)</option>
+                                                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                                                <option value="'JetBrains Mono', monospace">JetBrains Mono (Tech)</option>
+                                                <option value="'Chakra Petch', sans-serif">Chakra Petch (Futuristik)</option>
+                                                <option value="'Silkscreen', monospace">Silkscreen (Pixel Retro)</option>
+                                            </select>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Ukuran Teks</label>
+                                            <select id="set-pub-ticker-font-size" onchange="liveSyncBrandHeader()" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold">
+                                                <option value="10">Kecil (10px)</option>
+                                                <option value="11" selected>Normal (11px)</option>
+                                                <option value="12">Sedang (12px)</option>
+                                                <option value="13">Besar (13px)</option>
+                                                <option value="14">Ekstra (14px)</option>
+                                            </select>
+                                        </div>
+                                        <div class="sm:col-span-3">
+                                            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Gaya Font</label>
+                                            <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                                                <label class="inline-flex items-center gap-1 cursor-pointer">
+                                                    <input type="checkbox" id="set-pub-ticker-bold" onchange="liveSyncBrandHeader()" class="rounded accent-amber-500">
+                                                    <span>Tebal</span>
+                                                </label>
+                                                <label class="inline-flex items-center gap-1 cursor-pointer">
+                                                    <input type="checkbox" id="set-pub-ticker-italic" onchange="liveSyncBrandHeader()" class="rounded accent-amber-500">
+                                                    <span>Miring</span>
+                                                </label>
+                                                <label class="inline-flex items-center gap-1 cursor-pointer">
+                                                    <input type="checkbox" id="set-pub-ticker-uppercase" onchange="liveSyncBrandHeader()" class="rounded accent-amber-500">
+                                                    <span>Kapital</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div id="admin-only-ai-title-box" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div>
                                         <label class="block text-xs font-bold text-indigo-600">Judul & Ikon Tombol Obrolan Asisten (Default: Tanya Aku)</label>
@@ -2598,6 +3659,31 @@
                     </div>
                 </section>
 
+                <!-- TAB KUSTOM DINAMIS (UNTUK MENU TABEL SAMPING KUSTOM) -->
+                <section id="tab-custom-menu" class="tab-content space-y-6">
+                    <div id="custom-view-table-mode" class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                            <div class="flex items-center gap-2.5">
+                                <i id="custom-menu-view-icon" class="fa-solid fa-table text-indigo-600 text-lg"></i>
+                                <div>
+                                    <h3 id="custom-menu-view-name" class="font-bold text-base text-slate-900 dark:text-white">Tabel Kustom</h3>
+                                    <p class="text-xs text-slate-500">Klik nama kolom untuk mengubah judul, atau tambah baris dan kolom sesuai kebutuhan.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="addCustomMenuColumn()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 text-slate-700 dark:text-slate-200 text-xs font-bold transition">+ Tambah Kolom</button>
+                                <button type="button" onclick="addCustomMenuRow()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">+ Tambah Baris</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead id="custom-menu-thead"></thead>
+                                <tbody id="custom-menu-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
             </main>
         </div>
     </div>
@@ -2611,6 +3697,62 @@
             settings: {
                 brandName: "GLPROJECT",
                 brandTagline: "Event & Visual Production",
+                officeAddress: "Lembang, Bandung Barat, Jawa Barat, Indonesia",
+                bankInfo: "BCA - 1234567890 (a.n PT. Giandra Lintang Project)",
+                bankAccounts: [
+                    { bank: "BCA", number: "1234567890", holder: "PT. Giandra Lintang Project" }
+                ],
+                theme: "light",
+                uiTheme: "standard",
+                themeCustomizations: {},
+                appFontScale: 100,
+                customTextColor: "",
+                pubBgImage: "",
+                pubBgOverlayOpacity: 45,
+                pubHeaderColor: "#ffffff",
+                pubBgColor: "#ffffff",
+                pubAccentColor: "#4f46e5",
+                pubHeroStartColor: "#4f46e5",
+                pubHeroEndColor: "#4338ca",
+                pubBgPattern: "solid",
+                logoData: "",
+                logoZoom: 100,
+                logoFit: "contain",
+                invoiceLogoData: "",
+                showInvoiceLogo: true,
+                invoiceLogoSize: 56,
+                signerName: "Admin Utama",
+                signerRole: "Admin / Owner",
+                signatureData: "",
+                signatureThreshold: 210,
+                showSignatureOnInvoice: true,
+                defaultUsePpn: false,
+                defaultPpnRate: 11,
+                defaultUsePph: false,
+                defaultPphRate: 2,
+                terbilangFontSize: 12,
+                terbilangFontBold: true,
+                terbilangFontItalic: true,
+                barcodeDefaultEnabled: true,
+                barcodeSize: 64,
+                barcodePosition: "beside_signature",
+                barcodeImage: "",
+                invoicePaperSize: "a4",
+                deliverablesPerPage: 3,
+                pubDeliverablesPerPage: 3,
+                clientDeliverables: [],
+                projectDriveLinks: [],
+                pubRunningAnnouncement: "",
+                pubTickerBadgeLabel: "INFO & EVENT",
+                pubTickerBadgeIcon: "fa-solid fa-bullhorn",
+                pubTickerSpeed: 5,
+                pubTickerFontFamily: "inherit",
+                pubTickerFontSize: 11,
+                pubTickerBold: false,
+                pubTickerItalic: false,
+                pubTickerUppercase: false,
+                pubAiTitle: "Tanya Aku",
+                pubAiIcon: "fa-regular fa-message",
                 pubEditorialKicker: "Official Event & Documentation Partner",
                 pubHeroTitle: "Abadikan Setiap Momen Penting dengan Kualitas Sinematik & Profesional",
                 pubHeroDesc: "Layanan produksi dokumentasi foto, video multicam, live streaming, dan manajemen visual terpadu untuk corporate event, gathering, seminar, hingga wedding.",
@@ -2622,94 +3764,81 @@
                 pubHeroCardTitle: "Tim Berpengalaman & Alat Pro",
                 pubHeroCardSub: "Siap liputan indoor, outdoor & hybrid",
                 pubHeroCardLink: "Galeri →",
-                pubBannerSubText: "Cek ketersediaan tanggal, rincian paket dokumentasi & event secara langsung.",
+                pubBannerSubText: "Cek ketersediaan tanggal, rincian paket dokumentasi, dan konsultasi langsung bersama tim kami.",
                 pubKickerTentang: "LAYANAN UTAMA",
                 pubHeadingTentang: "Solusi Visual & Dokumentasi Terpadu",
-                pubServices: [
-                    { icon: "fa-solid fa-camera", color: "indigo", title: "Fotografi Event", desc: "Liputan dokumentasi gathering, seminar, peresmian, konser, hingga wedding dengan hasil tajam & cepat." },
-                    { icon: "fa-solid fa-video", color: "fuchsia", title: "Video Highlight & Reels", desc: "Produksi aftermovie sinematik, video profil perusahaan, dan konten vertikal siap tayang di media sosial." },
-                    { icon: "fa-solid fa-wand-magic-sparkles", color: "amber", title: "Photo Booth & 360 Spin", desc: "Pengalaman foto cetak instan & video 360 interaktif untuk memeriahkan tamu undangan di setiap acara." },
-                    { icon: "fa-solid fa-tower-broadcast", color: "emerald", title: "Multicam & Live Stream", desc: "Sistem siaran langsung multi-kamera ke YouTube, Zoom, maupun LED Screen venue dengan audio jernih." }
-                ],
+                pubSubtitlePartners: "Dirancang fleksibel untuk mendukung kelancaran dan publikasi setiap skala acara Anda.",
                 pubKickerPortofolio: "PORTOFOLIO PILIHAN",
+                pubTitlePortfolio: "Galeri Karya & Dokumentasi",
+                pubKickerDeliverables: "FILE & DOKUMENTASI KLIEN",
+                pubTitleDeliverables: "Akses Hasil Pekerjaan",
+                pubSubtitleDeliverables: "Pilih proyek acara Anda dan masukkan kode akses resmi dari admin untuk melihat pratinjau serta mengunduh file Google Drive.",
                 pubPricelistKicker: "DAFTAR HARGA",
+                pubTitlePricelistDoc: "Paket & Pricelist Layanan",
+                pubSubtitlePricelistDoc: "Pilih paket yang sesuai dengan kebutuhan acara Anda atau hubungi kami untuk penawaran khusus.",
                 pubPartnersKicker: "DIPERCAYA OLEH",
+                pubTitlePartners: "Mitra, Instansi & Klien Kami",
                 pubKickerKontak: "KALENDER KETERSEDIAAN",
+                pubTitleSchedule: "Jadwal Event Ter-Booking",
+                pubSubtitleSchedule: "Daftar acara terjadwal untuk menghindari bentrok tanggal",
+                pubTitleSocials: "Media Sosial Resmi",
                 pubFooterNavHeading: "NAVIGASI CEPAT",
                 pubFooterBookingHeading: "BOOKING & KONSULTASI",
                 pubFooterWaBtnIcon: "fa-solid fa-phone",
                 pubFooterWaBtnLabel: "Hubungi via WhatsApp",
                 pubFooterBottomTagline: "Integrated Event, Finance & Invoice Management System",
                 pubContactHintText: "Diskusikan konsep acara dan ketersediaan jadwal tim kami secara langsung.",
+                pubServices: [
+                    { icon: "fa-solid fa-camera", color: "indigo", title: "Fotografi Event", desc: "Liputan dokumentasi foto candid, formal, dan momen kunci dengan hasil editing tajam siap publikasi." },
+                    { icon: "fa-solid fa-video", color: "fuchsia", title: "Videografi & Highlight", desc: "Produksi video aftermovie sinematik, liputan acara penuh, serta dokumentasi wawancara narasumber." },
+                    { icon: "fa-solid fa-wand-magic-sparkles", color: "amber", title: "Photo Booth & 360", desc: "Pengalaman interaktif instan bagi tamu undangan lengkap dengan cetak langsung dan template kustom." },
+                    { icon: "fa-solid fa-tower-broadcast", color: "emerald", title: "Live Streaming", desc: "Siaran langsung multi-kamera kualitas Full HD ke YouTube, Zoom, atau layar LED venue acara." }
+                ],
+                portfolioCategories: ["Event Gathering", "Corporate & Seminar", "Wedding & Engagement", "Konser & Festival"],
+                portfolioSlideSpeed: 4,
+                publicPortfolio: [],
+                docPricelistImages: [],
+                docPricelistImage: "",
+                docPricelistPdfs: [],
+                docPricelistPdfName: "",
+                docPricelistPdfData: "",
+                docPricelistLink: "",
+                docPricelistNote: "",
+                aiPricelist: [
+                    { name: "Paket Dokumentasi Basic", originalPrice: "Rp 3.000.000", price: "Rp 2.500.000", desc: "1 Fotografer Pro, 1 Videografer, Liputan 4 Jam, All File Google Drive", isPopular: false, isBestPrice: true, isPromo: true },
+                    { name: "Paket Full Event Production", originalPrice: "Rp 6.500.000", price: "Rp 5.500.000", desc: "2 Fotografer, 2 Videografer, Video Highlight Sinematik, Liputan Full Day", isPopular: true, isBestPrice: false, isPromo: false },
+                    { name: "Paket Corporate & Live Multicam", originalPrice: "", price: "Rp 9.500.000", desc: "3 Kamera Live Switcher, Operator Streaming, Dokumentasi Foto & Aftermovie", isPopular: false, isBestPrice: false, isPromo: false }
+                ],
+                aiPricelistImages: [],
+                aiPdfName: "",
+                aiPdfData: "",
+                aiPdfText: "",
+                publicContacts: [
+                    { name: "Admin Booking", value: "081234567890" }
+                ],
+                publicSocials: [
+                    { platform: "instagram", url: "https://instagram.com" }
+                ],
+                publicPartners: [
+                    { name: "Corporate Partner", logo: "" },
+                    { name: "Event Organizer", logo: "" }
+                ],
                 pubFooterNavLinks: [
                     { label: "Layanan Produksi", href: "#pub-sec-tentang" },
                     { label: "Galeri Portofolio", href: "#pub-sec-portofolio" },
                     { label: "Daftar Paket & Harga", href: "#pub-pricelist-doc-section" }
                 ],
                 pubLayoutSections: [
-                    { key: "rumah", sectionId: "pub-sec-rumah", defaultName: "Hero Utama", navLabel: "Rumah", visible: false },
+                    { key: "rumah", sectionId: "pub-sec-rumah", defaultName: "Beranda (Hero)", navLabel: "Beranda", visible: true },
                     { key: "tentang", sectionId: "pub-sec-tentang", defaultName: "Layanan Utama", navLabel: "Layanan", visible: true },
                     { key: "portofolio", sectionId: "pub-sec-portofolio", defaultName: "Galeri Portofolio", navLabel: "Portofolio", visible: true },
-                    { key: "hasil_kerja", sectionId: "pub-sec-client-deliverables", defaultName: "Hasil Pekerjaan (Kode Akses)", navLabel: "Hasil Kerja", visible: true },
-                    { key: "harga", sectionId: "pub-pricelist-doc-section", defaultName: "Pricelist Layanan", navLabel: "Pricelist", visible: true },
-                    { key: "kontak", sectionId: "pub-sec-jadwal-kontak", defaultName: "Mitra & Jadwal", navLabel: "Mitra & Klien", visible: true }
+                    { key: "hasil_kerja", sectionId: "pub-sec-client-deliverables", defaultName: "Hasil Pekerjaan Klien", navLabel: "Hasil Kerja", visible: true },
+                    { key: "harga", sectionId: "pub-pricelist-doc-section", defaultName: "Paket & Pricelist", navLabel: "Pricelist", visible: true },
+                    { key: "kontak", sectionId: "pub-sec-jadwal-kontak", defaultName: "Mitra & Jadwal Event", navLabel: "Jadwal", visible: true }
                 ],
-                pubKickerDeliverables: "FILE & DOKUMENTASI KLIEN",
-                pubTitleDeliverables: "Akses Hasil Pekerjaan",
-                pubSubtitleDeliverables: "Pilih proyek acara Anda dan masukkan kode akses resmi dari admin untuk melihat pratinjau serta mengunduh file Google Drive.",
-                deliverablesPerPage: 3,
-                clientDeliverables: [],
-                pubAiTitle: "Tanya Aku",
-                pubAiIcon: "fa-regular fa-message",
-                pubTitlePortfolio: "Galeri Karya & Dokumentasi",
-                pubTitleSocials: "Media Sosial Resmi",
-                pubTitleSchedule: "Jadwal Event Ter-Booking",
-                pubSubtitleSchedule: "Daftar acara terjadwal untuk menghindari bentrok tanggal",
-                pubTitlePartners: "Mitra, Instansi & Klien Kami",
-                pubSubtitlePartners: "Dirancang fleksibel untuk mendukung kelancaran dan publikasi setiap skala acara Anda.",
-                pubTitlePricelistDoc: "Paket & Pricelist Layanan",
-                pubSubtitlePricelistDoc: "Pilih paket yang sesuai dengan kebutuhan acara Anda atau hubungi kami untuk penawaran khusus.",
-                docPricelistImage: "",
-                docPricelistImages: [],
-                docPricelistPdfName: "",
-                docPricelistPdfData: "",
-                docPricelistPdfs: [],
-                docPricelistLink: "",
-                docPricelistNote: "",
-                pubHeaderColor: "#ffffff",
-                pubBgColor: "#ffffff",
-                pubAccentColor: "#4f46e5",
-                pubHeroStartColor: "#4f46e5",
-                pubHeroEndColor: "#4338ca",
-                pubBgPattern: "solid",
-                pubBgImage: "",
-                pubBgOverlayOpacity: 45,
-                customTextColor: "",
-                appFontScale: 100,
-                officeAddress: "Lembang, Bandung Barat, Jawa Barat, Indonesia",
-                bankInfo: "",
-                bankAccounts: [
-                    { bank: "BCA", number: "1234567890", holder: "PT. Giandra Lintang Project" }
-                ],
-                logoData: "",
-                logoZoom: 100,
-                logoFit: "contain",
-                invoiceLogoData: "",
-                invoiceLogoSize: 56,
-                showInvoiceLogo: true,
-                signerName: "Admin Utama",
-                signerRole: "Admin / Owner",
-                signatureData: "",
-                showSignatureOnInvoice: true,
-                signatureThreshold: 210,
-                barcodeImage: "",
-                barcodeSize: 64,
-                barcodePosition: "beside_signature",
-                barcodeDefaultEnabled: true,
-                theme: "light",
-                incomeCategories: ["Pelunasan Event", "DP Booking", "Sewa Perlengkapan", "Sponsor", "Lainnya"],
-                expenseCategories: ["Vendor Dekorasi", "Konsumsi & Catering", "Sound & Lighting", "Honor Kru", "Transportasi", "Operasional"],
-                eventStatuses: ["Terkonfirmasi (DP)", "Lunas & Siap", "Menunggu DP", "Selesai"],
+                incomeCategories: ["Pelunasan Event", "DP Booking Event", "Sewa Alat & Studio", "Lainnya"],
+                expenseCategories: ["Fee Kru & Tim", "Sewa Peralatan", "Transportasi & Akomodasi", "Cetak & Produksi", "Operasional Kantor"],
+                eventStatuses: ["Terkonfirmasi (DP)", "Lunas / Siap Jalan", "Survey Lokasi", "Selesai"],
                 sidebarMenus: [
                     { key: "dashboard", label: "Ringkasan (Dashboard)", icon: "fa-solid fa-table-cells-large" },
                     { key: "finance", label: "Catatan Keuangan", icon: "fa-solid fa-wallet" },
@@ -2718,15 +3847,6 @@
                     { key: "deliverables", label: "Hasil Pekerjaan & Drive", icon: "fa-solid fa-folder-closed" },
                     { key: "settings", label: "Pengaturan & Tabel", icon: "fa-solid fa-gear" }
                 ],
-                terbilangFontSize: 12,
-                terbilangFontBold: true,
-                terbilangFontItalic: true,
-                defaultUsePpn: false,
-                defaultPpnRate: 11,
-                defaultUsePph: false,
-                defaultPphRate: 2,
-                invoicePaperSize: "a4",
-                projectDriveLinks: [],
                 invoiceTableConfig: {
                     cols: [
                         { key: "desc", defaultName: "Deskripsi Layanan", label: "Deskripsi Layanan", visible: true, locked: true },
@@ -2735,36 +3855,34 @@
                         { key: "subtotal", defaultName: "Subtotal", label: "Subtotal", visible: true, locked: true }
                     ],
                     meta: [
-                        { key: "event", defaultName: "Nama Acara", label: "Acara", visible: true },
-                        { key: "location", defaultName: "Lokasi Event", label: "Lokasi", visible: true },
-                        { key: "date", defaultName: "Tanggal Event", label: "Tanggal Event:", visible: true }
+                        { key: "event", defaultName: "Acara", label: "Acara", visible: true },
+                        { key: "location", defaultName: "Lokasi", label: "Lokasi", visible: true },
+                        { key: "date", defaultName: "Tanggal Event:", label: "Tanggal Event:", visible: true }
                     ]
-                },
-                portfolioCategories: ["Event Gathering", "Rapat", "Wedding", "Photo Booth"],
-                portfolioSlideSpeed: 4,
-                publicPortfolio: [],
-                publicContacts: [
-                    { name: "Admin WhatsApp", value: "081234567890" }
-                ],
-                publicSocials: [],
-                publicPartners: [
-                    { name: "PT Nusantara Sinergi", logo: "" },
-                    { name: "Bandung Creative Hub", logo: "" },
-                    { name: "Kementerian & Instansi", logo: "" },
-                    { name: "Lembang Hospitality Group", logo: "" }
-                ],
-                aiPricelist: [
-                    { name: "Paket Dokumentasi Foto Event", price: "Rp 2.500.000", desc: "1 Fotografer Pro, Durasi s/d 6 Jam, Unlimited Shoot, All Edited Files via Google Drive" },
-                    { name: "Paket Foto + Video Highlight", price: "Rp 4.500.000", desc: "1 Fotografer + 1 Videografer, Video Highlight 2–3 Menit, Reels Vertikal, File Google Drive" },
-                    { name: "Paket Photo Booth Unlimited", price: "Rp 3.200.000", desc: "Cetak Foto Instan 4R Unlimited (3 Jam), Properti Lucu, Desain Frame Custom, Softcopy" }
-                ],
-                aiPricelistImages: [],
-                aiPdfName: "",
-                aiPdfData: "",
-                aiPdfText: ""
+                }
             },
             users: [
-                { id: "u1", name: "Admin Utama", role: "Admin / Owner", password: "admin", permissions: { finance: true, events: true, custom: true, settings: true } }
+                {
+                    id: "u_admin_1",
+                    name: "Admin Utama",
+                    role: "Admin / Owner",
+                    password: "admin",
+                    permissions: {
+                        finance: true,
+                        events: true,
+                        custom: true,
+                        settings: true,
+                        settingsCards: {
+                            profile: true,
+                            signature: true,
+                            categories: true,
+                            sidebar: true,
+                            colors: true,
+                            invtable: true,
+                            public: true
+                        }
+                    }
+                }
             ],
             transactions: [],
             invoices: [],
@@ -2773,34 +3891,235 @@
 
         let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
         window.appState = appState;
-        window.DEFAULT_STATE = DEFAULT_STATE;
         let currentUser = null;
-        let currentDocType = "INVOICE";
-        let invoiceFormItems = [{ desc: "", qty: 1, price: 0 }];
-        let isCurrentInvoiceSaved = false;
-        let lastSavedInvoiceId = null;
-        let rawSignatureImg = null;
+        let isAdminPreviewingPublic = false;
         let isSidebarCollapsed = false;
+        let activeSettingsSubtab = "admin";
+        let activePublicNavKey = "rumah";
+        let currentDocType = "INVOICE";
+        let invoiceFormItems = [{ desc: "", qty: 1, price: 0, extra: {} }];
         let currentPortfolioIndex = 0;
-        Object.defineProperty(window, "currentPortfolioIndex", {
-            get: () => currentPortfolioIndex,
-            set: (val) => { currentPortfolioIndex = Number(val) || 0; },
-            configurable: true
-        });
         let currentPortfolioCategory = "Semua";
         let portfolioAutoSlideTimer = null;
         let currentPricelistSlideIndex = 0;
         let currentPackageCarouselPage = 0;
-        let activePublicNavKey = "tentang";
+        let rawSignatureImg = null;
         let activeCustomMenuKey = null;
-        let activeSettingsSubtab = "admin";
-        let isAdminPreviewingPublic = false;
         let deferredInstallPrompt = null;
+        let isCurrentInvoiceSaved = false;
+        let lastSavedInvoiceId = null;
 
         function autoResizeTextarea(el) {
             if (!el) return;
             el.style.height = "auto";
-            el.style.height = Math.max(32, el.scrollHeight) + "px";
+            el.style.height = Math.max(36, el.scrollHeight) + "px";
+        }
+
+        // ==========================================
+        // RUNNING TEXT EVENT & PENGUMUMAN + WAKTU & CUACA KOTA BANDUNG REAL-TIME
+        // ==========================================
+        let bandungClockTimer = null;
+        let bandungWeatherSyncTimer = null;
+        const BANDUNG_WEATHER_CACHE_KEY = "glproject_bandung_weather_v1";
+
+        function renderPublicRunningTicker() {
+            const track = document.getElementById("pub-running-ticker-track");
+            const badgeLabelEl = document.getElementById("pub-ticker-badge-label");
+            const badgeIconEl = document.getElementById("pub-ticker-badge-icon");
+            const barEl = document.getElementById("pub-live-ticker-bar");
+            const badgeEl = document.getElementById("pub-ticker-badge");
+            if (!track) return;
+
+            const s = appState.settings;
+            if (badgeLabelEl) badgeLabelEl.textContent = (s.pubTickerBadgeLabel || "INFO & EVENT").trim() || "INFO & EVENT";
+            if (badgeIconEl) badgeIconEl.className = `${s.pubTickerBadgeIcon || "fa-solid fa-bullhorn"} text-[9px]`;
+
+            // Terapkan font & gaya running text dari pengaturan Admin
+            const fontFam = s.pubTickerFontFamily || "inherit";
+            const fontSizePx = Math.max(10, Math.min(16, Number(s.pubTickerFontSize) || 11));
+            track.style.fontFamily = fontFam === "inherit" ? "" : fontFam;
+            track.style.fontSize = `${fontSizePx}px`;
+            track.style.fontWeight = s.pubTickerBold ? "700" : "500";
+            track.style.fontStyle = s.pubTickerItalic ? "italic" : "normal";
+            track.style.textTransform = s.pubTickerUppercase ? "uppercase" : "none";
+
+            // Sinkronkan warna bar & badge dengan tema yang sedang berjalan (termasuk kustomisasi tema)
+            const uiTheme = THEME_DEFAULT_PALETTES[s.uiTheme] ? s.uiTheme : "standard";
+            const customMap = s.themeCustomizations || {};
+            const hasCustomTheme = !!(customMap[uiTheme] && Object.keys(customMap[uiTheme]).length > 0);
+            if (barEl && badgeEl) {
+                if (hasCustomTheme) {
+                    const activeCfg = getThemeEffectiveConfig(uiTheme);
+                    const hdrContrast = getContrastingTextForHex(activeCfg.headerColor);
+                    const accContrast = getContrastingTextForHex(activeCfg.accentColor);
+                    barEl.style.backgroundColor = activeCfg.headerColor;
+                    barEl.style.color = hdrContrast;
+                    barEl.style.borderColor = `${hdrContrast}22`;
+                    badgeEl.style.backgroundColor = activeCfg.accentColor;
+                    badgeEl.style.color = accContrast;
+                    track.style.color = hdrContrast;
+                } else {
+                    barEl.style.removeProperty("background-color");
+                    barEl.style.removeProperty("color");
+                    barEl.style.removeProperty("border-color");
+                    badgeEl.style.removeProperty("background-color");
+                    badgeEl.style.removeProperty("color");
+                    track.style.removeProperty("color");
+                }
+            }
+
+            const today = getTodayISO();
+            const upcomingEvents = [...(appState.events || [])]
+                .filter(ev => ev.date >= today)
+                .sort((a, b) => `${a.date} ${a.time || ""}`.localeCompare(`${b.date} ${b.time || ""}`));
+
+            const customAnnouncement = (s.pubRunningAnnouncement || "").trim();
+            const segments = [];
+
+            if (customAnnouncement) {
+                segments.push(`<span class="inline-flex items-center gap-1.5 font-bold"><i class="fa-solid fa-star text-[10px] text-amber-400"></i> ${customAnnouncement.replace(/</g, "&lt;")}</span>`);
+            }
+
+            if (upcomingEvents.length) {
+                upcomingEvents.slice(0, 8).forEach(ev => {
+                    const dateTxt = formatDateIndo(ev.date);
+                    const timeTxt = ev.time ? `${ev.time} WIB` : "";
+                    const locTxt = ev.location ? ` @ ${ev.location}` : "";
+                    const statusTxt = ev.status ? ` [${ev.status}]` : "";
+                    segments.push(
+                        `<span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><strong>${ev.name}</strong> <span class="opacity-80">(${dateTxt}${timeTxt ? " • " + timeTxt : ""}${locTxt})</span><span class="text-cyan-400 font-semibold">${statusTxt}</span></span>`
+                    );
+                });
+            } else if (!customAnnouncement) {
+                const brand = s.brandName || "GLPROJECT";
+                segments.push(
+                    `<span class="inline-flex items-center gap-1.5">Selamat datang di <strong>${brand}</strong> — Jadwal produksi &amp; dokumentasi event siap menerima booking tanggal terdekat!</span>`
+                );
+            }
+
+            const singleLoopHtml = segments.map(seg => `<span class="mx-6">${seg}</span>`).join(`<span class="opacity-40">•</span>`);
+            track.innerHTML = singleLoopHtml + `<span class="opacity-40 mx-4">•</span>` + singleLoopHtml;
+            const totalChars = track.textContent.length;
+            const speedLevel = Math.max(1, Math.min(10, Number(s.pubTickerSpeed) || 5));
+            const speedFactor = 1.9 - ((speedLevel - 1) * 0.16);
+            const baseDurationSec = Math.max(18, Math.min(70, Math.round(totalChars * 0.15)));
+            const durationSec = Math.max(8, Math.round(baseDurationSec * speedFactor));
+            track.style.animationDuration = `${durationSec}s`;
+        }
+
+        function updateBandungRealtimeClock() {
+            const dateEl = document.getElementById("bandung-realtime-date");
+            const clockEl = document.getElementById("bandung-realtime-clock");
+            if (!dateEl && !clockEl) return;
+
+            try {
+                const now = new Date();
+                if (dateEl) {
+                    const formattedDate = new Intl.DateTimeFormat("id-ID", {
+                        timeZone: "Asia/Jakarta",
+                        weekday: "short",
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric"
+                    }).format(now);
+                    dateEl.textContent = formattedDate;
+                }
+                if (clockEl) {
+                    const parts = new Intl.DateTimeFormat("id-ID", {
+                        timeZone: "Asia/Jakarta",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hour12: false
+                    }).formatToParts(now);
+                    const hh = parts.find(p => p.type === "hour")?.value || "00";
+                    const mm = parts.find(p => p.type === "minute")?.value || "00";
+                    const ss = parts.find(p => p.type === "second")?.value || "00";
+                    clockEl.textContent = `${hh}:${mm}:${ss} WIB`;
+                }
+            } catch (e) {}
+        }
+
+        function mapGoogleWeatherConditionIndo(code, isDay = 1) {
+            const c = Number(code);
+            if (c === 0) return { label: "Cerah", icon: isDay ? "fa-solid fa-sun text-amber-300" : "fa-solid fa-moon text-indigo-200" };
+            if (c === 1 || c === 2) return { label: "Cerah Berawan", icon: isDay ? "fa-solid fa-cloud-sun text-amber-300" : "fa-solid fa-cloud-moon text-sky-200" };
+            if (c === 3) return { label: "Berawan", icon: "fa-solid fa-cloud text-slate-200" };
+            if (c === 45 || c === 48) return { label: "Berkabut", icon: "fa-solid fa-smog text-slate-300" };
+            if ([51, 53, 55, 56, 57].includes(c)) return { label: "Gerimis", icon: "fa-solid fa-cloud-rain text-sky-300" };
+            if ([61, 63, 65, 66, 67, 80, 81, 82].includes(c)) return { label: "Hujan", icon: "fa-solid fa-cloud-showers-heavy text-sky-300" };
+            if ([95, 96, 99].includes(c)) return { label: "Badai Petir", icon: "fa-solid fa-cloud-bolt text-amber-300" };
+            return { label: "Cerah Berawan", icon: "fa-solid fa-cloud-sun text-amber-300" };
+        }
+
+        function applyBandungWeatherDisplay(tempC, weatherCode, isDay = 1) {
+            const textEl = document.getElementById("bandung-weather-text");
+            const iconEl = document.getElementById("bandung-weather-icon");
+            const widgetEl = document.getElementById("bandung-weather-widget");
+            if (!textEl || !iconEl) return;
+
+            const info = mapGoogleWeatherConditionIndo(weatherCode, isDay);
+            const roundedTemp = Math.round(Number(tempC));
+            textEl.textContent = `Bandung ${roundedTemp}°C • ${info.label}`;
+            iconEl.className = info.icon;
+            if (widgetEl) {
+                widgetEl.title = `Cuaca Kota Bandung (Sinkron Google Weather): ${roundedTemp}°C, ${info.label}. Klik untuk buka Cuaca Google.`;
+            }
+        }
+
+        async function syncBandungWeatherLive() {
+            try {
+                const cachedRaw = localStorage.getItem(BANDUNG_WEATHER_CACHE_KEY);
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    if (cached && typeof cached.temp === "number") {
+                        applyBandungWeatherDisplay(cached.temp, cached.code, cached.isDay);
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 7000) : null;
+                const res = await fetch(
+                    "https://api.open-meteo.com/v1/forecast?latitude=-6.9175&longitude=107.6191&current=temperature_2m,weather_code,is_day&timezone=Asia%2FJakarta",
+                    controller ? { signal: controller.signal } : undefined
+                );
+                if (timeoutId) clearTimeout(timeoutId);
+                if (!res || !res.ok) return;
+                const data = await res.json();
+                if (data && data.current && typeof data.current.temperature_2m === "number") {
+                    const temp = data.current.temperature_2m;
+                    const code = data.current.weather_code;
+                    const isDay = data.current.is_day ?? 1;
+                    applyBandungWeatherDisplay(temp, code, isDay);
+                    try {
+                        localStorage.setItem(BANDUNG_WEATHER_CACHE_KEY, JSON.stringify({
+                            temp,
+                            code,
+                            isDay,
+                            updatedAt: Date.now()
+                        }));
+                    } catch (e) {}
+                }
+            } catch (err) {
+                const textEl = document.getElementById("bandung-weather-text");
+                if (textEl && textEl.textContent.includes("--")) {
+                    applyBandungWeatherDisplay(24, 2, 1);
+                }
+            }
+        }
+
+        function startBandungRealtimeClockAndWeather() {
+            updateBandungRealtimeClock();
+            if (bandungClockTimer) clearInterval(bandungClockTimer);
+            bandungClockTimer = setInterval(updateBandungRealtimeClock, 1000);
+
+            syncBandungWeatherLive().catch(() => {});
+            if (bandungWeatherSyncTimer) clearInterval(bandungWeatherSyncTimer);
+            bandungWeatherSyncTimer = setInterval(() => {
+                syncBandungWeatherLive().catch(() => {});
+            }, 10 * 60 * 1000);
         }
 
         function refreshAllAutoExpandTextareas() {
@@ -3364,10 +4683,118 @@
         // ==========================================
         // TEMA, LOGO & TAMPILAN GLOBAL
         // ==========================================
+        const THEME_DEFAULT_PALETTES = {
+            standard: {
+                name: "Tema Aplikasi Standar",
+                fontScale: 100,
+                bgColor: "#f8fafc",
+                surfaceColor: "#ffffff",
+                headerColor: "#ffffff",
+                accentColor: "#4f46e5",
+                textColor: "#1e293b",
+                defaultMode: "light"
+            },
+            cyber: {
+                name: "1. Cyber-Grid Retro",
+                fontScale: 100,
+                bgColor: "#060a14",
+                surfaceColor: "#0b1120",
+                headerColor: "#060a14",
+                accentColor: "#facc15",
+                textColor: "#f1f5f9",
+                defaultMode: "dark"
+            },
+            orbit: {
+                name: "2. Orbit Dark Lime",
+                fontScale: 100,
+                bgColor: "#0b0c0e",
+                surfaceColor: "#14161a",
+                headerColor: "#0e1013",
+                accentColor: "#c4f82a",
+                textColor: "#f4f4f5",
+                defaultMode: "dark"
+            },
+            violet: {
+                name: "3. Cyber Violet Glow",
+                fontScale: 100,
+                bgColor: "#07060e",
+                surfaceColor: "#0f0d1d",
+                headerColor: "#ffffff",
+                accentColor: "#6366f1",
+                textColor: "#f1f5f9",
+                defaultMode: "dark"
+            },
+            emerald: {
+                name: "4. Emerald Cream Grid",
+                fontScale: 100,
+                bgColor: "#faf8f2",
+                surfaceColor: "#fffdf8",
+                headerColor: "#faf8f2",
+                accentColor: "#0a362f",
+                textColor: "#0a362f",
+                defaultMode: "light"
+            }
+        };
+
+        function getThemeEffectiveConfig(themeKey) {
+            const key = THEME_DEFAULT_PALETTES[themeKey] ? themeKey : "standard";
+            const base = THEME_DEFAULT_PALETTES[key];
+            const customMap = appState.settings.themeCustomizations || {};
+            const saved = customMap[key] || {};
+            return {
+                key,
+                name: base.name,
+                fontScale: Number(saved.fontScale) || base.fontScale,
+                bgColor: saved.bgColor || base.bgColor,
+                surfaceColor: saved.surfaceColor || base.surfaceColor,
+                headerColor: saved.headerColor || base.headerColor,
+                accentColor: saved.accentColor || base.accentColor,
+                textColor: saved.textColor || base.textColor,
+                isCustomized: Object.keys(saved).length > 0
+            };
+        }
+
+        function getContrastingTextForHex(hex) {
+            const clean = String(hex || "").replace("#", "");
+            if (clean.length !== 6) return "#ffffff";
+            const r = parseInt(clean.slice(0, 2), 16);
+            const g = parseInt(clean.slice(2, 4), 16);
+            const b = parseInt(clean.slice(4, 6), 16);
+            const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            return luminance > 0.6 ? "#090d16" : "#ffffff";
+        }
+
         function applyAppearance() {
             const html = document.documentElement;
             const s = appState.settings;
-            if (s.theme === "dark") {
+            const validUiThemes = ["standard", "cyber", "orbit", "violet", "emerald"];
+            const uiTheme = validUiThemes.includes(s.uiTheme) ? s.uiTheme : "standard";
+            const isAdminUser = !!(currentUser && currentUser.role === "Admin / Owner");
+
+            // Kontrol mode cerah/gelap hanya tampil & dapat diubah oleh akun Admin
+            const pubThemeBtn = document.getElementById("pub-theme-toggle-btn");
+            if (pubThemeBtn) {
+                pubThemeBtn.classList.toggle("hidden", !isAdminUser);
+                pubThemeBtn.classList.toggle("flex", isAdminUser);
+            }
+            const sbThemeBtn = document.getElementById("sidebar-theme-toggle-btn");
+            if (sbThemeBtn) {
+                sbThemeBtn.classList.toggle("hidden", !isAdminUser);
+            }
+
+            html.classList.remove("ui-theme-cyber", "ui-theme-orbit", "ui-theme-violet", "ui-theme-emerald");
+            if (uiTheme === "cyber") {
+                html.classList.add("ui-theme-cyber");
+            } else if (uiTheme === "orbit") {
+                html.classList.add("ui-theme-orbit");
+            } else if (uiTheme === "violet") {
+                html.classList.add("ui-theme-violet");
+            } else if (uiTheme === "emerald") {
+                html.classList.add("ui-theme-emerald");
+            }
+
+            const isDark = s.theme === "dark";
+            if (isDark) {
                 html.classList.add("dark");
                 html.classList.remove("light");
                 document.getElementById("theme-label").textContent = "Mode Gelap";
@@ -3377,8 +4804,130 @@
                 document.getElementById("theme-label").textContent = "Mode Terang";
             }
 
-            const fontScale = Number(s.appFontScale) || 100;
+            const btnLight = document.getElementById("btn-lightmode-light");
+            const btnDark = document.getElementById("btn-lightmode-dark");
+            if (btnLight && btnDark) {
+                if (isDark) {
+                    btnDark.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm flex items-center gap-1.5 transition";
+                    btnLight.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 flex items-center gap-1.5 transition";
+                } else {
+                    btnLight.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition";
+                    btnDark.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/60 flex items-center gap-1.5 transition";
+                }
+            }
+
+            const themeHighlightBorder = {
+                standard: "border-indigo-600",
+                cyber: "border-amber-400",
+                orbit: "border-lime-400",
+                violet: "border-violet-400",
+                emerald: "border-emerald-800"
+            };
+            validUiThemes.forEach(tKey => {
+                const btnEl = document.getElementById(`btn-uitheme-${tKey}`);
+                const bdgEl = document.getElementById(`badge-uitheme-${tKey}`);
+                if (!btnEl) return;
+                btnEl.classList.remove("border-indigo-600", "border-amber-400", "border-lime-400", "border-violet-400", "border-emerald-800", "border-slate-200", "dark:border-slate-700");
+                if (tKey === uiTheme) {
+                    btnEl.classList.add(themeHighlightBorder[tKey]);
+                    if (bdgEl) bdgEl.classList.remove("hidden");
+                } else {
+                    btnEl.classList.add("border-slate-200", "dark:border-slate-700");
+                    if (bdgEl) bdgEl.classList.add("hidden");
+                }
+            });
+
+            // Sinkronkan kontrol editor font & warna untuk tema aktif
+            const activeThemeCfg = getThemeEffectiveConfig(uiTheme);
+            const edName = document.getElementById("active-theme-editor-name");
+            if (edName) edName.textContent = activeThemeCfg.name;
+            const tScaleInp = document.getElementById("set-theme-font-scale");
+            const tScaleLbl = document.getElementById("lbl-theme-font-scale");
+            if (tScaleInp) tScaleInp.value = activeThemeCfg.fontScale;
+            if (tScaleLbl) tScaleLbl.textContent = `${activeThemeCfg.fontScale}%`;
+
+            const tBgInp = document.getElementById("set-theme-bg-color");
+            const tBgLbl = document.getElementById("lbl-theme-bg-color");
+            if (tBgInp) tBgInp.value = activeThemeCfg.bgColor;
+            if (tBgLbl) tBgLbl.textContent = activeThemeCfg.bgColor;
+
+            const tSurfInp = document.getElementById("set-theme-surface-color");
+            const tSurfLbl = document.getElementById("lbl-theme-surface-color");
+            if (tSurfInp) tSurfInp.value = activeThemeCfg.surfaceColor;
+            if (tSurfLbl) tSurfLbl.textContent = activeThemeCfg.surfaceColor;
+
+            const tHdrInp = document.getElementById("set-theme-header-color");
+            const tHdrLbl = document.getElementById("lbl-theme-header-color");
+            if (tHdrInp) tHdrInp.value = activeThemeCfg.headerColor;
+            if (tHdrLbl) tHdrLbl.textContent = activeThemeCfg.headerColor;
+
+            const tAccInp = document.getElementById("set-theme-accent-color");
+            if (tAccInp) tAccInp.value = activeThemeCfg.accentColor;
+
+            const tTxtInp = document.getElementById("set-theme-text-color");
+            if (tTxtInp) tTxtInp.value = activeThemeCfg.textColor;
+
+            // Terapkan skala font & variabel CSS tema aktif
+            const fontScale = activeThemeCfg.fontScale || Number(s.appFontScale) || 100;
             html.style.fontSize = fontScale + "%";
+
+            const customThemeStyleEl = document.getElementById("active-theme-custom-vars");
+            if (customThemeStyleEl) {
+                const customMap = s.themeCustomizations || {};
+                const hasCustomForThisTheme = !!(customMap[uiTheme] && Object.keys(customMap[uiTheme]).length > 0);
+                if (hasCustomForThisTheme) {
+                    const accentContrast = getContrastingTextForHex(activeThemeCfg.accentColor);
+                    const headerContrast = getContrastingTextForHex(activeThemeCfg.headerColor);
+                    customThemeStyleEl.textContent = `
+                        body, #public-landing-view, #workspace-view {
+                            background-color: ${activeThemeCfg.bgColor} !important;
+                            color: ${activeThemeCfg.textColor} !important;
+                        }
+                        #pub-main-header, #app-sidebar, #workspace-view > div > header {
+                            background-color: ${activeThemeCfg.headerColor} !important;
+                            color: ${headerContrast} !important;
+                        }
+                        #pub-main-header #pub-brand-name,
+                        #pub-main-header a,
+                        #pub-main-header button:not(#pub-login-btn) {
+                            color: ${headerContrast} !important;
+                        }
+                        #public-landing-view .bg-white:not(#invoice-printable),
+                        #workspace-view .bg-white:not(#invoice-printable),
+                        #public-landing-view .dark\\:bg-slate-900,
+                        #workspace-view .dark\\:bg-slate-900 {
+                            background-color: ${activeThemeCfg.surfaceColor} !important;
+                            color: ${activeThemeCfg.textColor} !important;
+                        }
+                        #pub-hero-banner, #pub-login-btn, #settings-admin-banner, .bg-indigo-600 {
+                            background: ${activeThemeCfg.accentColor} !important;
+                            background-color: ${activeThemeCfg.accentColor} !important;
+                            color: ${accentContrast} !important;
+                            border-color: ${activeThemeCfg.accentColor} !important;
+                        }
+                        #settings-admin-banner p {
+                            color: ${accentContrast} !important;
+                            opacity: 0.9;
+                        }
+                        .text-indigo-600, .dark\\:text-indigo-400 {
+                            color: ${activeThemeCfg.accentColor} !important;
+                        }
+                        .text-slate-900, .text-slate-800, .text-slate-700 {
+                            color: ${activeThemeCfg.textColor} !important;
+                        }
+                        #invoice-printable, #invoice-printable * {
+                            background-color: revert;
+                            color: revert;
+                        }
+                        #invoice-printable {
+                            background-color: #ffffff !important;
+                            color: #0f172a !important;
+                        }
+                    `;
+                } else {
+                    customThemeStyleEl.textContent = "";
+                }
+            }
 
             const bodyEl = document.getElementById("app-body");
             const bgLayer = document.getElementById("global-custom-bg-layer");
@@ -3428,7 +4977,7 @@
             const pattern = s.pubBgPattern || "solid";
 
             if (pubHeader) {
-                if (s.theme !== "dark" && !s.pubBgImage) {
+                if (s.theme !== "dark" && !s.pubBgImage && uiTheme === "standard") {
                     pubHeader.style.backgroundColor = headerColor;
                 } else {
                     pubHeader.style.removeProperty("background-color");
@@ -3436,7 +4985,7 @@
             }
 
             if (pubView) {
-                if (s.theme !== "dark" && !s.pubBgImage) {
+                if (s.theme !== "dark" && !s.pubBgImage && uiTheme === "standard") {
                     pubView.style.backgroundColor = bgColor;
                     if (pattern === "dots") {
                         pubView.style.backgroundImage = `radial-gradient(${accentColor}26 1.25px, transparent 1.25px)`;
@@ -3457,17 +5006,21 @@
                 }
             }
 
-            if (pubHero) {
+            if (pubHero && uiTheme === "standard") {
                 pubHero.style.background = `linear-gradient(135deg, ${heroStart}, ${heroEnd})`;
+            } else if (pubHero) {
+                pubHero.style.removeProperty("background");
             }
-            if (pubLoginBtn) {
+            if (pubLoginBtn && uiTheme === "standard") {
                 pubLoginBtn.style.backgroundColor = accentColor;
+            } else if (pubLoginBtn) {
+                pubLoginBtn.style.removeProperty("background-color");
             }
 
             const topAvatar = document.getElementById("topbar-user-avatar");
             const topRole = document.getElementById("topbar-user-role");
-            if (topAvatar) topAvatar.style.backgroundColor = accentColor;
-            if (topRole) topRole.style.color = accentColor;
+            if (topAvatar) topAvatar.style.backgroundColor = activeThemeCfg.accentColor;
+            if (topRole) topRole.style.color = activeThemeCfg.accentColor;
 
             document.getElementById("pub-brand-name").textContent = s.brandName;
             document.getElementById("pub-brand-tagline").textContent = s.brandTagline;
@@ -3590,6 +5143,7 @@
 
             renderInvoiceLogoPreview();
             syncSignaturePreview();
+            renderPublicRunningTicker();
         }
 
         function renderInvoiceLogoPreview() {
@@ -3620,9 +5174,89 @@
         }
 
         function toggleTheme() {
-            appState.settings.theme = appState.settings.theme === "dark" ? "light" : "dark";
+            if (!currentUser || currentUser.role !== "Admin / Owner") {
+                showToast("Pengaturan mode cerah/gelap hanya dapat diatur melalui akun Admin.", "error");
+                return;
+            }
+            const nextMode = appState.settings.theme === "dark" ? "light" : "dark";
+            setAppLightDarkMode(nextMode);
+        }
+
+        function setAppLightDarkMode(mode) {
+            if (!currentUser || currentUser.role !== "Admin / Owner") {
+                showToast("Pengaturan mode cerah/gelap hanya dapat diatur melalui akun Admin.", "error");
+                return;
+            }
+            appState.settings.theme = mode === "dark" ? "dark" : "light";
+            applyAppearance();
+            persistState(true);
+            showToast(appState.settings.theme === "dark" ? "Mode Gelap diaktifkan oleh Admin." : "Mode Cerah diaktifkan oleh Admin.");
+        }
+
+        function selectAppUiTheme(mode) {
+            if (currentUser && currentUser.role !== "Admin / Owner") {
+                showToast("Hanya Admin yang dapat mengubah gaya tema aplikasi.", "error");
+                return;
+            }
+            const allowed = ["standard", "cyber", "orbit", "violet", "emerald"];
+            const chosen = allowed.includes(mode) ? mode : "standard";
+            appState.settings.uiTheme = chosen;
+            const baseDef = THEME_DEFAULT_PALETTES[chosen];
+            if (baseDef && baseDef.defaultMode) {
+                appState.settings.theme = baseDef.defaultMode;
+            }
+            const labels = {
+                standard: "Tema Aplikasi Standar diaktifkan!",
+                cyber: "Tema 1: Cyber-Grid Retro diaktifkan!",
+                orbit: "Tema 2: Orbit Dark Lime diaktifkan!",
+                violet: "Tema 3: Cyber Violet Glow diaktifkan!",
+                emerald: "Tema 4: Emerald Cream Grid diaktifkan!"
+            };
+            applyAppearance();
+            persistState(true);
+            showToast(labels[chosen]);
+        }
+
+        function updateActiveThemeCustomization() {
+            if (currentUser && currentUser.role !== "Admin / Owner") {
+                showToast("Hanya Admin yang dapat mengedit ukuran font & warna tema.", "error");
+                return;
+            }
+            const uiTheme = THEME_DEFAULT_PALETTES[appState.settings.uiTheme] ? appState.settings.uiTheme : "standard";
+            if (!appState.settings.themeCustomizations || typeof appState.settings.themeCustomizations !== "object") {
+                appState.settings.themeCustomizations = {};
+            }
+            const fontScale = parseInt(document.getElementById("set-theme-font-scale")?.value, 10) || 100;
+            const bgColor = document.getElementById("set-theme-bg-color")?.value || THEME_DEFAULT_PALETTES[uiTheme].bgColor;
+            const surfaceColor = document.getElementById("set-theme-surface-color")?.value || THEME_DEFAULT_PALETTES[uiTheme].surfaceColor;
+            const headerColor = document.getElementById("set-theme-header-color")?.value || THEME_DEFAULT_PALETTES[uiTheme].headerColor;
+            const accentColor = document.getElementById("set-theme-accent-color")?.value || THEME_DEFAULT_PALETTES[uiTheme].accentColor;
+            const textColor = document.getElementById("set-theme-text-color")?.value || THEME_DEFAULT_PALETTES[uiTheme].textColor;
+
+            appState.settings.themeCustomizations[uiTheme] = {
+                fontScale,
+                bgColor,
+                surfaceColor,
+                headerColor,
+                accentColor,
+                textColor
+            };
+            appState.settings.appFontScale = fontScale;
+
             applyAppearance();
             persistState();
+        }
+
+        function resetActiveThemeCustomization() {
+            if (currentUser && currentUser.role !== "Admin / Owner") return;
+            const uiTheme = THEME_DEFAULT_PALETTES[appState.settings.uiTheme] ? appState.settings.uiTheme : "standard";
+            if (appState.settings.themeCustomizations && appState.settings.themeCustomizations[uiTheme]) {
+                delete appState.settings.themeCustomizations[uiTheme];
+            }
+            appState.settings.appFontScale = THEME_DEFAULT_PALETTES[uiTheme].fontScale;
+            applyAppearance();
+            persistState(true);
+            showToast(`Ukuran font & warna ${THEME_DEFAULT_PALETTES[uiTheme].name} dikembalikan ke default!`);
         }
 
         function toggleSidebar() {
@@ -5482,6 +7116,7 @@
             if (returnBar) returnBar.classList.add("hidden");
             document.getElementById("workspace-view").classList.add("hidden");
             document.getElementById("public-landing-view").classList.remove("hidden");
+            applyAppearance();
             renderPublicDashboard();
             showToast("Anda telah keluar dari Workspace.");
         }
@@ -6912,6 +8547,33 @@
             if (fBotTag) s.pubFooterBottomTagline = fBotTag.value;
             const fHint = document.getElementById("set-pub-contact-hint");
             if (fHint) s.pubContactHintText = fHint.value;
+
+            const runAnnInput = document.getElementById("set-pub-running-announcement");
+            if (runAnnInput) s.pubRunningAnnouncement = runAnnInput.value;
+            const tickerBadgeLabelInp = document.getElementById("set-pub-ticker-badge-label");
+            if (tickerBadgeLabelInp) s.pubTickerBadgeLabel = tickerBadgeLabelInp.value;
+            const tickerBadgeIconInp = document.getElementById("set-pub-ticker-badge-icon");
+            if (tickerBadgeIconInp) s.pubTickerBadgeIcon = tickerBadgeIconInp.value;
+            const tickerSpeedInp = document.getElementById("set-pub-ticker-speed");
+            if (tickerSpeedInp) {
+                s.pubTickerSpeed = parseInt(tickerSpeedInp.value, 10) || 5;
+                const lblSpd = document.getElementById("lbl-pub-ticker-speed");
+                if (lblSpd) {
+                    const spdTag = s.pubTickerSpeed <= 3 ? "Lambat" : (s.pubTickerSpeed >= 8 ? "Cepat" : "Normal");
+                    lblSpd.textContent = `${spdTag} (${s.pubTickerSpeed})`;
+                }
+            }
+            const tickerFontFamInp = document.getElementById("set-pub-ticker-font-family");
+            if (tickerFontFamInp) s.pubTickerFontFamily = tickerFontFamInp.value;
+            const tickerFontSizeInp = document.getElementById("set-pub-ticker-font-size");
+            if (tickerFontSizeInp) s.pubTickerFontSize = parseInt(tickerFontSizeInp.value, 10) || 11;
+            const tickerBoldInp = document.getElementById("set-pub-ticker-bold");
+            if (tickerBoldInp) s.pubTickerBold = !!tickerBoldInp.checked;
+            const tickerItalicInp = document.getElementById("set-pub-ticker-italic");
+            if (tickerItalicInp) s.pubTickerItalic = !!tickerItalicInp.checked;
+            const tickerUpperInp = document.getElementById("set-pub-ticker-uppercase");
+            if (tickerUpperInp) s.pubTickerUppercase = !!tickerUpperInp.checked;
+            renderPublicRunningTicker();
 
             const aiTitleInput = document.getElementById("set-pub-ai-title");
             if (aiTitleInput) s.pubAiTitle = aiTitleInput.value;
@@ -9004,6 +10666,7 @@
             const sc = perms.settingsCards || {};
 
             const cardMap = {
+                "settings-card-uitheme": isAdmin,
                 "settings-card-profile": isAdmin || !!sc.profile,
                 "settings-card-signature": isAdmin || !!sc.signature,
                 "settings-card-users": isAdmin,
@@ -9076,6 +10739,21 @@
             setVal("set-pub-footer-bottom-tagline", s.pubFooterBottomTagline);
             setVal("set-pub-contact-hint", s.pubContactHintText);
 
+            setVal("set-pub-running-announcement", s.pubRunningAnnouncement || "");
+            setVal("set-pub-ticker-badge-label", s.pubTickerBadgeLabel || "INFO & EVENT");
+            setVal("set-pub-ticker-badge-icon", s.pubTickerBadgeIcon || "fa-solid fa-bullhorn");
+            const tSpd = Number(s.pubTickerSpeed) || 5;
+            setVal("set-pub-ticker-speed", tSpd);
+            const lblSpd = document.getElementById("lbl-pub-ticker-speed");
+            if (lblSpd) {
+                const spdTag = tSpd <= 3 ? "Lambat" : (tSpd >= 8 ? "Cepat" : "Normal");
+                lblSpd.textContent = `${spdTag} (${tSpd})`;
+            }
+            setVal("set-pub-ticker-font-family", s.pubTickerFontFamily || "inherit");
+            setVal("set-pub-ticker-font-size", String(s.pubTickerFontSize || 11));
+            setChk("set-pub-ticker-bold", !!s.pubTickerBold);
+            setChk("set-pub-ticker-italic", !!s.pubTickerItalic);
+            setChk("set-pub-ticker-uppercase", !!s.pubTickerUppercase);
             setVal("set-pub-ai-title", s.pubAiTitle || "Tanya Aku");
             setVal("set-pub-ai-icon", s.pubAiIcon || "fa-regular fa-message");
 
@@ -9137,60 +10815,88 @@
 
         function saveAllSettings() {
             liveSyncBrandHeader();
+            updateTaxDefaultSettings();
+            updateTerbilangFontSettings();
+            updateBarcodeSettings();
+            renderAll();
             persistState(true);
             showToast("Semua pengaturan berhasil disimpan & disinkronkan!");
+        }
+
+        // ==========================================
+        // PWA MANIFEST & INSTALL PROMPT
+        // ==========================================
+        function setupPwaManifestAndInstall() {
+            try {
+                window.addEventListener("beforeinstallprompt", (e) => {
+                    e.preventDefault();
+                    deferredInstallPrompt = e;
+                    const installBtn = document.getElementById("pwa-install-btn");
+                    if (installBtn) {
+                        installBtn.classList.remove("hidden");
+                        installBtn.classList.add("flex");
+                    }
+                });
+
+                window.addEventListener("appinstalled", () => {
+                    deferredInstallPrompt = null;
+                    const installBtn = document.getElementById("pwa-install-btn");
+                    if (installBtn) {
+                        installBtn.classList.add("hidden");
+                        installBtn.classList.remove("flex");
+                    }
+                    showToast("Aplikasi berhasil dipasang di perangkat!");
+                });
+            } catch (err) {
+                console.warn("PWA install prompt setup warning:", err);
+            }
+        }
+
+        async function triggerPwaInstall() {
+            try {
+                if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
+                    deferredInstallPrompt.prompt();
+                    await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    const installBtn = document.getElementById("pwa-install-btn");
+                    if (installBtn) {
+                        installBtn.classList.add("hidden");
+                        installBtn.classList.remove("flex");
+                    }
+                } else {
+                    showToast("Gunakan menu browser (Add to Home Screen / Install) untuk memasang aplikasi.");
+                }
+            } catch (err) {
+                showToast("Pemasangan aplikasi dibatalkan atau belum tersedia di browser ini.", "error");
+            }
         }
 
         // ==========================================
         // RENDER SEMUA KOMPONEN & PWA INSTALLER
         // ==========================================
         function renderAll() {
-            applyAppearance();
-            renderPublicDashboard();
-            renderSidebarNav();
-            renderDashboardStats();
-            populateTxCategories();
-            renderTransactions();
-            populateInvoiceBankSelect(document.getElementById("inv-bank-select")?.value || "");
-            renderInvoiceItemInputs();
-            updateInvoicePreview(false);
-            populateInvoiceEventFilter();
-            renderInvoices();
-            populateEventDropdowns();
-            renderEvents();
-            renderDeliverablesTabTable();
-            renderSettingsPage();
-            renderNotifications();
-        }
-
-        function setupPwaManifestAndInstall() {
-            window.addEventListener("beforeinstallprompt", (e) => {
-                e.preventDefault();
-                deferredInstallPrompt = e;
-                const installBtn = document.getElementById("pwa-install-btn");
-                if (installBtn) {
-                    installBtn.classList.remove("hidden");
-                    installBtn.classList.add("flex");
-                }
-            });
-        }
-
-        async function triggerPwaInstall() {
-            if (!deferredInstallPrompt) {
-                showToast("Gunakan menu browser 'Tambahkan ke Layar Utama / Install App'.");
-                return;
-            }
             try {
-                await deferredInstallPrompt.prompt();
-                const choice = await deferredInstallPrompt.userChoice;
-                if (choice && choice.outcome === "accepted") {
-                    const installBtn = document.getElementById("pwa-install-btn");
-                    if (installBtn) installBtn.classList.add("hidden");
+                applyAppearance();
+                renderPublicDashboard();
+                renderSidebarNav();
+                renderDashboardStats();
+                populateTxCategories();
+                renderTransactions();
+                populateInvoiceBankSelect(document.getElementById("inv-bank-select")?.value || "");
+                renderInvoiceItemInputs();
+                updateInvoicePreview(false);
+                populateInvoiceEventFilter();
+                renderInvoices();
+                populateEventDropdowns();
+                renderEvents();
+                renderDeliverablesTabTable();
+                renderSettingsPage();
+                renderNotifications();
+                if (typeof window.__syncFallbackTailwind === "function") {
+                    window.__syncFallbackTailwind();
                 }
-            } catch (err) {
-                console.warn("PWA install prompt cancelled:", err);
-            } finally {
-                deferredInstallPrompt = null;
+            } catch (renderErr) {
+                console.warn("Render sync guard:", renderErr);
             }
         }
 
@@ -9200,6 +10906,10 @@
             setActivePublicNav,
             triggerPwaInstall,
             toggleTheme,
+            setAppLightDarkMode,
+            selectAppUiTheme,
+            updateActiveThemeCustomization,
+            resetActiveThemeCustomization,
             handlePublicWorkspaceBtnClick,
             openPrimaryWhatsappConsult,
             openPortfolioLightbox,
@@ -9413,14 +11123,20 @@
                 loadLocalState();
                 initSignaturePad();
                 initPortfolioTouchSwipe();
-                setupPwaManifestAndInstall();
+                if (typeof setupPwaManifestAndInstall === "function") {
+                    setupPwaManifestAndInstall();
+                }
                 resetTxForm();
                 resetEventForm();
                 resetInvoiceForm();
                 renderAll();
+                startBandungRealtimeClockAndWeather();
                 syncMobileResponsiveLayout();
                 restoreLocalLoginSession();
                 verifyGlobalHandlersBound();
+                if (typeof window.__syncFallbackTailwind === "function") {
+                    window.__syncFallbackTailwind();
+                }
                 Promise.resolve().then(() => initCloudSync()).catch((err) => {
                     console.warn("Cloud sync startup warning:", err);
                     setSyncStatus("local", "Mode Lokal Aktif");
