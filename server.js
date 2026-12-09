@@ -17,6 +17,8 @@ const BLOCKED_FILES = new Set([
   '/eslint.config.mjs',
   '/security_spec.md',
   '/cloud-sync-core.test.js',
+  '/member-portal-core.test.js',
+  '/nova-robot-core.test.js',
 ]);
 
 export function createApp() {
