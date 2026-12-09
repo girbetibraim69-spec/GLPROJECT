@@ -27,6 +27,17 @@ test('Express static server serves index.html and blocks internal server files',
 
     const pkgRes = await fetch(`${base}/package.json`);
     assert.equal(pkgRes.status, 404);
+
+    const rulesRes = await fetch(`${base}/firestore.rules`);
+    assert.equal(rulesRes.status, 404);
+
+    const cfgRes = await fetch(`${base}/firebase-applet-config.json`);
+    assert.equal(cfgRes.status, 200);
+    const cfgJson = await cfgRes.json();
+    assert.ok(cfgJson.projectId && cfgJson.firestoreDatabaseId);
+
+    const syncJsRes = await fetch(`${base}/cloud-sync.js`);
+    assert.equal(syncJsRes.status, 200);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

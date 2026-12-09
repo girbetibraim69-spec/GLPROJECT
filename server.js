@@ -11,6 +11,12 @@ const BLOCKED_FILES = new Set([
   '/package.json',
   '/package-lock.json',
   '/metadata.json',
+  '/firestore.rules',
+  '/firestore.rules.test.ts',
+  '/firebase-blueprint.json',
+  '/eslint.config.mjs',
+  '/security_spec.md',
+  '/cloud-sync-core.test.js',
 ]);
 
 export function createApp() {
