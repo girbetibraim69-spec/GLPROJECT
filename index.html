@@ -27,6 +27,7 @@
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: fadeIn 0.25s ease-out; }
+        #admin-notify-preview { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; line-height: 1.55; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     </style>
     <style id="tw-fallback-engine"></style>
@@ -737,13 +738,148 @@
             color: #3f625c !important;
         }
         html.ui-theme-emerald #invoice-printable,
-        html.ui-theme-emerald #invoice-printable * {
+        html.ui-theme-emerald #invoice-printable *,
+        html.ui-theme-emerald #member-doc-printable,
+        html.ui-theme-emerald #member-doc-printable * {
             background-color: revert;
             color: revert;
             font-family: 'Inter', sans-serif !important;
         }
-        html.ui-theme-emerald #invoice-printable {
+        html.ui-theme-emerald #invoice-printable,
+        html.ui-theme-emerald #member-doc-printable {
             background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        /* Sinkronisasi Tema Menyeluruh: Member Bar, Portal Member, Modal & Proteksi Lembar Cetak Member */
+        html.ui-theme-cyber #member-session-bar,
+        html.ui-theme-cyber #member-notif-dropdown,
+        html.ui-theme-cyber #login-modal > div,
+        html.ui-theme-cyber #member-doc-preview-modal > div,
+        html.ui-theme-cyber #admin-notify-member-modal > div,
+        html.ui-theme-cyber #admin-reset-member-pw-modal > div {
+            background-color: #0b1120 !important;
+            border-color: #1e293b !important;
+            color: #f8fafc !important;
+        }
+        html.ui-theme-cyber #pub-member-btn {
+            background-color: #0f172a !important;
+            border-color: #22d3ee !important;
+            color: #22d3ee !important;
+        }
+        html.ui-theme-cyber #member-doc-printable,
+        html.ui-theme-cyber #member-doc-printable * {
+            background-color: revert;
+            color: revert;
+            font-family: 'Inter', sans-serif !important;
+        }
+        html.ui-theme-cyber #member-doc-printable {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        html.ui-theme-orbit #member-session-bar,
+        html.ui-theme-orbit #member-notif-dropdown,
+        html.ui-theme-orbit #login-modal > div,
+        html.ui-theme-orbit #member-doc-preview-modal > div,
+        html.ui-theme-orbit #admin-notify-member-modal > div,
+        html.ui-theme-orbit #admin-reset-member-pw-modal > div {
+            background-color: #14161a !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #f4f4f5 !important;
+        }
+        html.ui-theme-orbit #pub-member-btn {
+            background-color: #1b1e24 !important;
+            border-color: rgba(196, 248, 42, 0.45) !important;
+            color: #c4f82a !important;
+        }
+        html.ui-theme-orbit #member-doc-printable,
+        html.ui-theme-orbit #member-doc-printable * {
+            background-color: revert;
+            color: revert;
+            font-family: 'Inter', sans-serif !important;
+        }
+        html.ui-theme-orbit #member-doc-printable {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        html.ui-theme-violet #member-session-bar,
+        html.ui-theme-violet #member-notif-dropdown,
+        html.ui-theme-violet #login-modal > div,
+        html.ui-theme-violet #member-doc-preview-modal > div,
+        html.ui-theme-violet #admin-notify-member-modal > div,
+        html.ui-theme-violet #admin-reset-member-pw-modal > div {
+            background-color: #0f0d1d !important;
+            border-color: rgba(139, 92, 246, 0.4) !important;
+            color: #f8fafc !important;
+        }
+        html.ui-theme-violet #pub-member-btn {
+            background-color: #eef2ff !important;
+            border-color: #6366f1 !important;
+            color: #3730a3 !important;
+        }
+        html.ui-theme-violet #member-doc-printable,
+        html.ui-theme-violet #member-doc-printable * {
+            background-color: revert;
+            color: revert;
+            font-family: 'Inter', sans-serif !important;
+        }
+        html.ui-theme-violet #member-doc-printable {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+
+        html.ui-theme-emerald #member-session-bar {
+            background-color: #0a362f !important;
+            border-color: #0a362f !important;
+            color: #faf8f2 !important;
+        }
+        html.ui-theme-emerald #member-session-bar .text-slate-300 {
+            color: #fde68a !important;
+        }
+        html.ui-theme-emerald #member-notif-dropdown,
+        html.ui-theme-emerald #login-modal > div,
+        html.ui-theme-emerald #member-doc-preview-modal > div,
+        html.ui-theme-emerald #admin-notify-member-modal > div,
+        html.ui-theme-emerald #admin-reset-member-pw-modal > div,
+        html.ui-theme-emerald #public-landing-view .dark\:bg-slate-900,
+        html.ui-theme-emerald #workspace-view .dark\:bg-slate-900 {
+            background-color: #fffdf8 !important;
+            border: 2px solid #0a362f !important;
+            color: #0a362f !important;
+        }
+        html.ui-theme-emerald #pub-member-btn {
+            background-color: #f3efe2 !important;
+            border: 2px solid #0a362f !important;
+            color: #0a362f !important;
+        }
+        html.ui-theme-emerald #member-doc-printable *,
+        html.ui-theme-cyber #member-doc-printable *,
+        html.ui-theme-orbit #member-doc-printable *,
+        html.ui-theme-violet #member-doc-printable * {
+            box-shadow: none !important;
+        }
+        html.ui-theme-cyber #member-doc-printable .text-slate-900,
+        html.ui-theme-cyber #member-doc-printable .text-slate-800,
+        html.ui-theme-cyber #member-doc-printable .text-slate-700,
+        html.ui-theme-orbit #member-doc-printable .text-slate-900,
+        html.ui-theme-orbit #member-doc-printable .text-slate-800,
+        html.ui-theme-orbit #member-doc-printable .text-slate-700,
+        html.ui-theme-violet #member-doc-printable .text-slate-900,
+        html.ui-theme-violet #member-doc-printable .text-slate-800,
+        html.ui-theme-violet #member-doc-printable .text-slate-700 {
+            color: #0f172a !important;
+        }
+        html.ui-theme-cyber #member-doc-printable .text-slate-500,
+        html.ui-theme-orbit #member-doc-printable .text-slate-500,
+        html.ui-theme-violet #member-doc-printable .text-slate-500 {
+            color: #64748b !important;
+        }
+        html.ui-theme-cyber #member-doc-printable .bg-slate-50,
+        html.ui-theme-orbit #member-doc-printable .bg-slate-50,
+        html.ui-theme-violet #member-doc-printable .bg-slate-50 {
+            background-color: #f8fafc !important;
             color: #0f172a !important;
         }
         
@@ -1014,7 +1150,7 @@
             </div>
 
             <!-- Bar Akun Member Aktif (Tampil Khusus Saat Member Login) -->
-            <div id="member-session-bar" class="hidden bg-slate-900 dark:bg-indigo-950 text-white px-4 sm:px-8 lg:px-12 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 shadow-sm">
+            <div id="member-session-bar" class="hidden relative bg-slate-900 dark:bg-indigo-950 text-white px-4 sm:px-8 lg:px-12 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 shadow-sm">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <span id="member-bar-avatar" class="w-7 h-7 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs shrink-0">M</span>
                     <div class="truncate">
@@ -1032,6 +1168,30 @@
                     <button type="button" id="member-nav-invoices-btn" onclick="setMemberPortalView('invoices')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
                         <i class="fa-solid fa-file-invoice-dollar mr-1"></i>Invoice &amp; Quotation <span id="member-bar-invoices-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-white/20 text-[10px]">0</span>
                     </button>
+                    <button type="button" id="member-nav-deliverables-btn" onclick="setMemberPortalView('deliverables')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">
+                        <i class="fa-solid fa-folder-open mr-1"></i>Hasil Pekerjaan &amp; Drive <span id="member-bar-deliverables-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-white/20 text-[10px]">0</span>
+                    </button>
+                    <div class="relative">
+                        <button type="button" id="member-notif-btn" onclick="toggleMemberNotifDropdown()" aria-label="Notifikasi Member" title="Notifikasi Pemberitahuan" class="relative px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="hidden sm:inline">Notifikasi</span>
+                            <span id="member-notif-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center leading-none shadow-sm">0</span>
+                        </button>
+                        <div id="member-notif-dropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 shadow-2xl z-[80] overflow-hidden">
+                            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                                <div>
+                                    <h4 class="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
+                                        <i class="fa-solid fa-bell text-indigo-500"></i>Pemberitahuan Akun
+                                    </h4>
+                                    <p id="member-notif-unread-label" class="text-[10px] text-slate-500 dark:text-slate-400">Tidak ada notifikasi baru</p>
+                                </div>
+                                <button type="button" id="member-notif-mark-all-btn" onclick="markAllMemberNotificationsAsRead()" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                                    Tandai Dibaca
+                                </button>
+                            </div>
+                            <div id="member-notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                        </div>
+                    </div>
                     <button type="button" onclick="logoutMember()" class="px-3 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-semibold transition">
                         <i class="fa-solid fa-right-from-bracket mr-1"></i>Keluar
                     </button>
@@ -1099,9 +1259,8 @@
                             <i class="fa-solid fa-user-check text-xs"></i>
                             <span id="pub-member-btn-text">Member</span>
                         </button>
-                        <button id="pub-login-btn" onclick="handlePublicWorkspaceBtnClick()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-2 transition">
-                            <i id="pub-login-btn-icon" class="fa-solid fa-lock text-xs"></i>
-                            <span id="pub-login-btn-text">Workspace</span>
+                        <button id="pub-login-btn" type="button" onclick="handlePublicWorkspaceBtnClick()" aria-label="Login Admin" title="Login Admin" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center justify-center transition">
+                            <i id="pub-login-btn-icon" class="fa-solid fa-lock text-sm"></i>
                         </button>
                         <button type="button" onclick="togglePublicMobileMenu()" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center transition" aria-label="Menu Navigasi Mobile">
                             <i id="pub-mobile-menu-icon" class="fa-solid fa-bars text-xs"></i>
@@ -1139,8 +1298,13 @@
                 <button type="button" id="member-tab-btn-events" onclick="setMemberPortalView('events')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">
                     <i class="fa-regular fa-calendar-check mr-1.5"></i>Jadwal Booking Saya
                 </button>
-                <button type="button" id="member-tab-btn-invoices" onclick="setMemberPortalView('invoices')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i>Invoice &amp; Quotation Terverifikasi
+                <button type="button" id="member-tab-btn-invoices" onclick="setMemberPortalView('invoices')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800 transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-invoice-dollar"></i><span>Invoice &amp; Quotation Terverifikasi</span>
+                    <span id="member-tab-invoices-unread-dot" class="hidden inline-block shrink-0 w-2 h-2 rounded-full bg-rose-500"></span>
+                </button>
+                <button type="button" id="member-tab-btn-deliverables" onclick="setMemberPortalView('deliverables')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800 transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-folder-open"></i><span>Hasil Pekerjaan &amp; Drive</span>
+                    <span id="member-tab-deliverables-unread-dot" class="hidden inline-block shrink-0 w-2 h-2 rounded-full bg-rose-500"></span>
                 </button>
             </div>
 
@@ -1185,6 +1349,27 @@
                             </tr>
                         </thead>
                         <tbody id="member-invoices-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel 3: Hasil Pekerjaan & Drive Milik Member -->
+            <div id="member-panel-deliverables" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800">
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Hasil Pekerjaan &amp; Google Drive Anda</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Folder dokumentasi foto, video, dan file Google Drive resmi yang diberikan oleh Admin untuk akun Anda</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-800/60 text-[11px] uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                                <th class="py-3 px-5 w-36">Pratinjau</th>
+                                <th class="py-3 px-5">Nama Project &amp; Keterangan</th>
+                                <th class="py-3 px-5 whitespace-nowrap">Kode Akses</th>
+                                <th class="py-3 px-5 text-center whitespace-nowrap">Akses Google Drive</th>
+                            </tr>
+                        </thead>
+                        <tbody id="member-deliverables-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
                     </table>
                 </div>
             </div>
@@ -1615,7 +1800,10 @@
                     <input type="text" id="member-login-identifier" required placeholder="contoh: ptmaju atau email@perusahaan.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
                 <div>
-                    <label for="member-login-password" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Password</label>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="member-login-password" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Password</label>
+                        <button type="button" id="member-forgot-link-btn" onclick="switchAuthModalTab('member_forgot')" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Lupa Password?</button>
+                    </div>
                     <div class="relative">
                         <input type="password" id="member-login-password" required placeholder="Masukkan password member..." class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 pr-11">
                         <button type="button" onclick="togglePasswordVisibility('member-login-password', this)" aria-label="Tampilkan Password Member" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -1630,6 +1818,62 @@
                 <p class="text-center text-xs text-slate-500 dark:text-slate-400">
                     Belum punya akun member?
                     <button type="button" onclick="switchAuthModalTab('member_register')" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Daftar di sini</button>
+                </p>
+            </form>
+
+            <!-- Form 2B: Lupa Password Member (Verifikasi Username/Email + No. WA Terdaftar) -->
+            <form id="member-forgot-form" onsubmit="handleMemberForgotSubmit(event)" class="hidden space-y-3.5">
+                <div id="member-forgot-step-1" class="space-y-3">
+                    <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900 text-[11px] text-indigo-800 dark:text-indigo-200">
+                        <i class="fa-solid fa-shield-halved mr-1"></i>Verifikasi identitas Anda dengan <strong>Username / Email</strong> dan <strong>No. WhatsApp</strong> yang terdaftar untuk membuat password baru.
+                    </div>
+                    <div>
+                        <label for="member-forgot-identifier" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Username atau Email Terdaftar</label>
+                        <input type="text" id="member-forgot-identifier" placeholder="contoh: ptmaju atau email@perusahaan.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label for="member-forgot-phone" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">No. Telepon / WhatsApp Terdaftar</label>
+                        <input type="tel" id="member-forgot-phone" placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <button type="button" id="member-forgot-verify-btn" onclick="handleMemberForgotVerify()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md transition">
+                        Verifikasi Identitas Akun
+                    </button>
+                    <div class="text-center pt-1">
+                        <a id="member-forgot-wa-help" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                            <i class="fa-brands fa-whatsapp"></i>Nomor WA berubah? Minta bantuan Admin
+                        </a>
+                    </div>
+                </div>
+
+                <div id="member-forgot-step-2" class="hidden space-y-3">
+                    <div id="member-forgot-verified-info" class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200 font-semibold"></div>
+                    <div>
+                        <label for="member-forgot-newpass" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Password Baru</label>
+                        <div class="relative">
+                            <input type="password" id="member-forgot-newpass" minlength="4" placeholder="Minimal 4 karakter..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 pr-11">
+                            <button type="button" onclick="togglePasswordVisibility('member-forgot-newpass', this)" aria-label="Tampilkan Password Baru" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="member-forgot-confirmpass" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Konfirmasi Password Baru</label>
+                        <div class="relative">
+                            <input type="password" id="member-forgot-confirmpass" minlength="4" placeholder="Ulangi password baru..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 pr-11">
+                            <button type="button" onclick="togglePasswordVisibility('member-forgot-confirmpass', this)" aria-label="Tampilkan Konfirmasi Password" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" id="member-forgot-save-btn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition">
+                        Simpan Password Baru
+                    </button>
+                </div>
+
+                <p id="member-forgot-error" class="text-xs text-rose-500 font-medium hidden"></p>
+                <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
+                    Ingat password Anda?
+                    <button type="button" onclick="switchAuthModalTab('member_login')" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Kembali ke Login Member</button>
                 </p>
             </form>
 
@@ -1670,6 +1914,80 @@
                     Sudah punya akun?
                     <button type="button" onclick="switchAuthModalTab('member_login')" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Masuk Member</button>
                 </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Kirim Pemberitahuan WhatsApp & Email ke Member (Khusus Admin) -->
+    <div id="admin-notify-member-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-emerald-600"></i>Kirim Pemberitahuan ke Member
+                    </h3>
+                    <p id="admin-notify-target-info" class="text-xs text-slate-500 mt-0.5">Member Tujuan</p>
+                </div>
+                <button type="button" onclick="closeAdminNotifyMemberModal()" aria-label="Tutup Modal Pemberitahuan" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-600 shrink-0"></i>
+                    <span>Notifikasi otomatis sudah masuk ke <strong>Akun Member</strong> secara real-time. Anda juga bisa mengirim pemberitahuan langsung via WhatsApp atau Email di bawah ini:</span>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pratinjau Pesan Pemberitahuan</span>
+                        <button type="button" onclick="copyAdminNotifyMessage()" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                            <i class="fa-regular fa-copy mr-1"></i>Salin Pesan
+                        </button>
+                    </div>
+                    <div id="admin-notify-preview" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200 font-sans max-h-48 overflow-y-auto"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a id="admin-notify-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                        <i class="fa-brands fa-whatsapp text-base"></i><span>Kirim via WhatsApp</span>
+                    </a>
+                    <a id="admin-notify-email-link" href="#" class="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                        <i class="fa-solid fa-envelope text-sm"></i><span>Kirim via Email</span>
+                    </a>
+                </div>
+                <button type="button" onclick="closeAdminNotifyMemberModal()" class="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    Selesai / Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reset Password Member oleh Admin -->
+    <div id="admin-reset-member-pw-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 w-full max-w-md shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-key text-amber-500"></i>Reset Password Member
+                    </h3>
+                    <p id="admin-reset-pw-member-label" class="text-xs text-slate-500 mt-0.5">Member</p>
+                </div>
+                <button type="button" onclick="closeAdminResetMemberPwModal()" aria-label="Tutup Modal Reset Password" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAdminResetMemberPassword(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="admin-reset-pw-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Password Baru untuk Member</label>
+                    <input type="text" id="admin-reset-pw-input" required minlength="4" placeholder="Minimal 4 karakter..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition">
+                        Simpan Password Baru
+                    </button>
+                    <button type="button" onclick="closeAdminResetMemberPwModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                        Batal
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -2380,8 +2698,11 @@
                                 <i class="fa-solid fa-images"></i><span>Slide (Maks 10)</span>
                                 <input type="file" id="tab-deliv-cover" accept="image/*" multiple class="hidden">
                             </label>
-                            <input type="url" id="tab-deliv-url" required placeholder="Link Google Drive Hasil (https://drive.google.com/...)" class="sm:col-span-6 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
-                            <textarea id="tab-deliv-note" rows="1" oninput="autoResizeTextarea(this)" placeholder="Catatan / Isi Folder (misal: 350 Foto Edited + Video Highlight)..." class="auto-expand-textarea sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs resize-y overflow-hidden"></textarea>
+                            <select id="tab-deliv-member-id" onchange="handleDeliverableMemberSelectChange('tab')" class="sm:col-span-4 px-3 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 text-xs font-semibold">
+                                <option value="">-- Berikan ke Akun Member (Opsional) --</option>
+                            </select>
+                            <input type="url" id="tab-deliv-url" required placeholder="Link Google Drive Hasil (https://drive.google.com/...)" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                            <textarea id="tab-deliv-note" rows="1" oninput="autoResizeTextarea(this)" placeholder="Catatan / Isi Folder (misal: 350 Foto Edited + Video Highlight)..." class="auto-expand-textarea sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs resize-y overflow-hidden"></textarea>
                             <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">+ Tambah File</button>
                         </form>
 
@@ -3924,8 +4245,11 @@
                                         <i class="fa-solid fa-images mr-1"></i>Slide (Maks 10)
                                         <input type="file" id="new-deliv-cover" accept="image/*" multiple class="hidden">
                                     </label>
-                                    <input type="url" id="new-deliv-url" required placeholder="Link Google Drive Hasil (https://drive.google.com/...)" class="sm:col-span-6 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
-                                    <textarea id="new-deliv-note" rows="1" oninput="autoResizeTextarea(this)" placeholder="Catatan / Isi Folder (misal: 350 Foto Edited + Video Highlight)..." class="auto-expand-textarea sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs resize-y overflow-hidden"></textarea>
+                                    <select id="new-deliv-member-id" onchange="handleDeliverableMemberSelectChange('set')" class="sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 text-xs font-semibold">
+                                        <option value="">-- Berikan ke Akun Member (Opsional) --</option>
+                                    </select>
+                                    <input type="url" id="new-deliv-url" required placeholder="Link Google Drive Hasil (https://drive.google.com/...)" class="sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs">
+                                    <textarea id="new-deliv-note" rows="1" oninput="autoResizeTextarea(this)" placeholder="Catatan / Isi Folder (misal: 350 Foto Edited + Video Highlight)..." class="auto-expand-textarea sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs resize-y overflow-hidden"></textarea>
                                     <button type="submit" class="sm:col-span-2 py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">+ Tambah File</button>
                                 </form>
 
@@ -4187,6 +4511,10 @@
         let activeMemberPortalView = "home";
         let activeAuthModalTab = "admin";
         let activeMemberDocId = null;
+        let verifiedForgotMemberId = null;
+        let lastKnownMemberUnreadNotifIds = new Set();
+        let activeAdminNotifyMessage = "";
+        let activeAdminResetPwMemberId = null;
         let memberPortalCoreMod = null;
         import("/member-portal-core.js").then(m => { memberPortalCoreMod = m; }).catch(() => {});
         let isAdminPreviewingPublic = false;
@@ -4563,7 +4891,7 @@
             );
         }
 
-        function broadcastStateToCloudPeers(payloadObj, ts) {
+        function ensureCloudSyncChannelListener() {
             try {
                 if (!cloudSyncChannel && typeof BroadcastChannel !== "undefined") {
                     cloudSyncChannel = new BroadcastChannel(CLOUD_SYNC_CHANNEL_NAME);
@@ -4584,6 +4912,12 @@
                         }
                     };
                 }
+            } catch (e) {}
+        }
+
+        function broadcastStateToCloudPeers(payloadObj, ts) {
+            try {
+                ensureCloudSyncChannelListener();
                 if (cloudSyncChannel && payloadObj) {
                     cloudSyncChannel.postMessage({
                         type: "STATE_SYNC",
@@ -4599,7 +4933,7 @@
         async function initCloudSync() {
             setSyncStatus("syncing", "Menghubungkan ke Firebase Cloud...");
             try {
-                broadcastStateToCloudPeers(appState, localLastModified || Date.now());
+                ensureCloudSyncChannelListener();
                 const mod = await import("/cloud-sync.js");
                 if (mod && typeof mod.initFirebaseCloudSync === "function") {
                     const ok = await mod.initFirebaseCloudSync({
@@ -5120,7 +5454,7 @@
                             background-color: ${activeThemeCfg.bgColor} !important;
                             color: ${activeThemeCfg.textColor} !important;
                         }
-                        #pub-main-header, #app-sidebar, #workspace-view > div > header {
+                        #pub-main-header, #member-session-bar, #app-sidebar, #workspace-view > div > header {
                             background-color: ${activeThemeCfg.headerColor} !important;
                             color: ${headerContrast} !important;
                         }
@@ -5129,8 +5463,10 @@
                         #pub-main-header button:not(#pub-login-btn) {
                             color: ${headerContrast} !important;
                         }
-                        #public-landing-view .bg-white:not(#invoice-printable),
-                        #workspace-view .bg-white:not(#invoice-printable),
+                        #public-landing-view .bg-white:not(#invoice-printable):not(#member-doc-printable),
+                        #workspace-view .bg-white:not(#invoice-printable):not(#member-doc-printable),
+                        #login-modal > div,
+                        #member-doc-preview-modal > div,
                         #public-landing-view .dark\\:bg-slate-900,
                         #workspace-view .dark\\:bg-slate-900 {
                             background-color: ${activeThemeCfg.surfaceColor} !important;
@@ -5152,12 +5488,18 @@
                         .text-slate-900, .text-slate-800, .text-slate-700 {
                             color: ${activeThemeCfg.textColor} !important;
                         }
-                        #invoice-printable, #invoice-printable * {
+                        #invoice-printable, #invoice-printable *,
+                        #member-doc-printable, #member-doc-printable * {
                             background-color: revert;
                             color: revert;
                         }
-                        #invoice-printable {
+                        #invoice-printable, #member-doc-printable {
                             background-color: #ffffff !important;
+                            color: #0f172a !important;
+                        }
+                        #member-doc-printable .text-slate-900,
+                        #member-doc-printable .text-slate-800,
+                        #member-doc-printable .text-slate-700 {
                             color: #0f172a !important;
                         }
                     `;
@@ -5426,12 +5768,13 @@
             }
             appState.settings.theme = mode === "dark" ? "dark" : "light";
             applyAppearance();
+            if (typeof window.__syncFallbackTailwind === "function") window.__syncFallbackTailwind();
             persistState(true);
-            showToast(appState.settings.theme === "dark" ? "Mode Gelap diaktifkan oleh Admin." : "Mode Cerah diaktifkan oleh Admin.");
+            showToast(appState.settings.theme === "dark" ? "Mode Gelap diaktifkan & disinkronkan ke semua tampilan." : "Mode Cerah diaktifkan & disinkronkan ke semua tampilan.");
         }
 
         function selectAppUiTheme(mode) {
-            if (currentUser && currentUser.role !== "Admin / Owner") {
+            if (!currentUser || currentUser.role !== "Admin / Owner") {
                 showToast("Hanya Admin yang dapat mengubah gaya tema aplikasi.", "error");
                 return;
             }
@@ -5443,19 +5786,20 @@
                 appState.settings.theme = baseDef.defaultMode;
             }
             const labels = {
-                standard: "Tema Aplikasi Standar diaktifkan!",
-                cyber: "Tema 1: Cyber-Grid Retro diaktifkan!",
-                orbit: "Tema 2: Orbit Dark Lime diaktifkan!",
-                violet: "Tema 3: Cyber Violet Glow diaktifkan!",
-                emerald: "Tema 4: Emerald Cream Grid diaktifkan!"
+                standard: "Tema Aplikasi Standar diaktifkan & disinkronkan ke semua perangkat!",
+                cyber: "Tema 1: Cyber-Grid Retro diaktifkan & disinkronkan ke semua perangkat!",
+                orbit: "Tema 2: Orbit Dark Lime diaktifkan & disinkronkan ke semua perangkat!",
+                violet: "Tema 3: Cyber Violet Glow diaktifkan & disinkronkan ke semua perangkat!",
+                emerald: "Tema 4: Emerald Cream Grid diaktifkan & disinkronkan ke semua perangkat!"
             };
             applyAppearance();
+            if (typeof window.__syncFallbackTailwind === "function") window.__syncFallbackTailwind();
             persistState(true);
             showToast(labels[chosen]);
         }
 
         function updateActiveThemeCustomization() {
-            if (currentUser && currentUser.role !== "Admin / Owner") {
+            if (!currentUser || currentUser.role !== "Admin / Owner") {
                 showToast("Hanya Admin yang dapat mengedit ukuran font & warna tema.", "error");
                 return;
             }
@@ -5481,19 +5825,21 @@
             appState.settings.appFontScale = fontScale;
 
             applyAppearance();
-            persistState();
+            if (typeof window.__syncFallbackTailwind === "function") window.__syncFallbackTailwind();
+            persistState(true);
         }
 
         function resetActiveThemeCustomization() {
-            if (currentUser && currentUser.role !== "Admin / Owner") return;
+            if (!currentUser || currentUser.role !== "Admin / Owner") return;
             const uiTheme = THEME_DEFAULT_PALETTES[appState.settings.uiTheme] ? appState.settings.uiTheme : "standard";
             if (appState.settings.themeCustomizations && appState.settings.themeCustomizations[uiTheme]) {
                 delete appState.settings.themeCustomizations[uiTheme];
             }
             appState.settings.appFontScale = THEME_DEFAULT_PALETTES[uiTheme].fontScale;
             applyAppearance();
+            if (typeof window.__syncFallbackTailwind === "function") window.__syncFallbackTailwind();
             persistState(true);
-            showToast(`Ukuran font & warna ${THEME_DEFAULT_PALETTES[uiTheme].name} dikembalikan ke default!`);
+            showToast(`Ukuran font & warna ${THEME_DEFAULT_PALETTES[uiTheme].name} dikembalikan ke default & disinkronkan!`);
         }
 
         function toggleSidebar() {
@@ -5910,15 +6256,17 @@
             document.getElementById("pub-stat-events").textContent = totalProjectCount;
             document.getElementById("pub-stat-upcoming").textContent = upcoming;
 
-            const wsBtnText = document.getElementById("pub-login-btn-text");
+            const wsBtn = document.getElementById("pub-login-btn");
             const wsBtnIcon = document.getElementById("pub-login-btn-icon");
-            if (wsBtnText && wsBtnIcon) {
+            if (wsBtn && wsBtnIcon) {
                 if (currentUser && isAdminPreviewingPublic) {
-                    wsBtnText.textContent = "Kembali ke Workspace";
-                    wsBtnIcon.className = "fa-solid fa-arrow-left text-xs";
+                    wsBtn.title = "Kembali ke Panel Admin";
+                    wsBtn.setAttribute("aria-label", "Kembali ke Panel Admin");
+                    wsBtnIcon.className = "fa-solid fa-arrow-left text-sm";
                 } else {
-                    wsBtnText.textContent = "Workspace";
-                    wsBtnIcon.className = "fa-solid fa-lock text-xs";
+                    wsBtn.title = "Login Admin";
+                    wsBtn.setAttribute("aria-label", "Login Admin");
+                    wsBtnIcon.className = "fa-solid fa-lock text-sm";
                 }
             }
 
@@ -6765,6 +7113,48 @@
             if (inp) inp.value = code;
         }
 
+        function handleDeliverableMemberSelectChange(source = "tab") {
+            const p = source === "tab" ? "tab-deliv" : "new-deliv";
+            const sel = document.getElementById(`${p}-member-id`);
+            const clientInput = document.getElementById(`${p}-client`);
+            const memberId = sel ? sel.value : "";
+            if (!memberId || !clientInput) return;
+            const member = (appState.members || []).find(m => m.id === memberId);
+            if (member && !clientInput.value.trim()) {
+                clientInput.value = member.companyName || member.username;
+            }
+        }
+
+        function updateDeliverableMember(id, memberId) {
+            const item = (appState.settings.clientDeliverables || []).find(d => d.id === id);
+            if (!item) return;
+            const prevMemberId = item.memberId || "";
+            item.memberId = memberId || "";
+            const member = memberId ? (appState.members || []).find(m => m.id === memberId) : null;
+            if (member && !item.client) {
+                item.client = member.companyName || member.username;
+            }
+            let dispatchedNotif = null;
+            if (member && member.id !== prevMemberId) {
+                dispatchedNotif = pushNotificationToMemberAccount(member.id, {
+                    type: "deliverable",
+                    refId: item.id,
+                    title: item.title || "Hasil Pekerjaan & Google Drive",
+                    message: item.note || item.client || "Folder Google Drive hasil pekerjaan siap diakses.",
+                    code: item.accessCode || "",
+                    url: item.driveUrl || ""
+                });
+            }
+            syncAllDeliverablesViews();
+            persistState(true);
+            showToast(member
+                ? `Hasil pekerjaan "${item.title}" berhasil diberikan ke akun ${member.companyName || member.username}!`
+                : `Tautan member pada "${item.title}" dilepaskan.`);
+            if (member && dispatchedNotif) {
+                openAdminNotifyMemberModal(member, dispatchedNotif);
+            }
+        }
+
         async function addClientDeliverableItem(e, source = "set") {
             e.preventDefault();
             const p = source === "tab" ? "tab-deliv" : "new-deliv";
@@ -6773,6 +7163,7 @@
             const accessCode = (document.getElementById(`${p}-code`)?.value.trim() || "").toUpperCase();
             const driveUrl = document.getElementById(`${p}-url`)?.value.trim();
             const note = document.getElementById(`${p}-note`)?.value.trim() || "";
+            const memberId = document.getElementById(`${p}-member-id`)?.value || "";
             const fileInp = document.getElementById(`${p}-cover`);
             const files = fileInp && fileInp.files ? Array.from(fileInp.files) : [];
 
@@ -6797,21 +7188,25 @@
             if (!Array.isArray(appState.settings.clientDeliverables)) {
                 appState.settings.clientDeliverables = [];
             }
-            appState.settings.clientDeliverables.unshift({
+            const newDelivObj = {
                 id: "deliv_" + Date.now(),
                 title,
                 client,
                 accessCode,
                 driveUrl,
                 note,
+                memberId,
                 coverSlides,
                 coverData: coverSlides[0] || ""
-            });
+            };
+            appState.settings.clientDeliverables.unshift(newDelivObj);
 
             document.getElementById(`${p}-title`).value = "";
             document.getElementById(`${p}-client`).value = "";
             document.getElementById(`${p}-code`).value = "";
             document.getElementById(`${p}-url`).value = "";
+            const memberSel = document.getElementById(`${p}-member-id`);
+            if (memberSel) memberSel.value = "";
             const noteEl = document.getElementById(`${p}-note`);
             if (noteEl) {
                 noteEl.value = "";
@@ -6819,9 +7214,27 @@
             }
             if (fileInp) fileInp.value = "";
 
+            const assignedMember = memberId ? (appState.members || []).find(m => m.id === memberId) : null;
+            let dispatchedNotif = null;
+            if (assignedMember) {
+                dispatchedNotif = pushNotificationToMemberAccount(assignedMember.id, {
+                    type: "deliverable",
+                    refId: newDelivObj.id,
+                    title: newDelivObj.title,
+                    message: newDelivObj.note || newDelivObj.client || "Folder Google Drive hasil pekerjaan siap diakses.",
+                    code: newDelivObj.accessCode || "",
+                    url: newDelivObj.driveUrl || ""
+                });
+            }
+
             syncAllDeliverablesViews();
             persistState(true);
-            showToast(`Hasil pekerjaan "${title}" (Kode: ${accessCode}) berhasil ditambahkan!`);
+            showToast(assignedMember
+                ? `Hasil pekerjaan "${title}" ditambahkan & dikirim ke akun ${assignedMember.companyName || assignedMember.username}!`
+                : `Hasil pekerjaan "${title}" (Kode: ${accessCode}) berhasil ditambahkan!`);
+            if (assignedMember && dispatchedNotif) {
+                openAdminNotifyMemberModal(assignedMember, dispatchedNotif);
+            }
         }
 
         async function appendDeliverableCoverSlides(id, inputEl) {
@@ -6884,8 +7297,12 @@
                         <button type="button" onclick="removeSingleDeliverableSlide('${item.id}', ${sIdx})" class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-rose-600 text-white text-[8px] flex items-center justify-center opacity-90 hover:opacity-100" title="Hapus Slide"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 `).join("");
+                const membersList = Array.isArray(appState.members) ? appState.members : [];
+                const memberOptions = `<option value="">-- Tidak Ditautkan ke Member --</option>` + membersList.map(m =>
+                    `<option value="${escapeHtml(m.id)}" ${item.memberId === m.id ? "selected" : ""}>${escapeHtml(m.companyName || m.username)} (@${escapeHtml(m.username)})</option>`
+                ).join("");
                 return `
-                    <tr class="align-top">
+                    <tr class="align-top" data-deliv-row="${escapeHtml(item.id)}">
                         <td class="py-2 px-2.5">
                             <div class="flex flex-wrap gap-1 mb-1.5">${thumbsHtml || `<span class="text-[10px] text-slate-400 italic">Tanpa cover</span>`}</div>
                             ${slides.length < 10 ? `
@@ -6896,17 +7313,21 @@
                             ` : `<span class="text-[9px] text-emerald-600 font-bold">Maks 10/10</span>`}
                         </td>
                         <td class="py-2 px-2.5 space-y-1">
-                            <input type="text" value="${(item.title || "").replace(/"/g, "&quot;")}" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.title = this.value; renderPublicClientDeliverables(); }" onchange="persistState();" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
-                            <input type="text" value="${(item.client || "").replace(/"/g, "&quot;")}" placeholder="Klien / Tanggal" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.client = this.value; renderPublicClientDeliverables(); }" onchange="persistState();" class="w-full px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px]">
+                            <input type="text" value="${(item.title || "").replace(/"/g, "&quot;")}" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.title = this.value; renderPublicClientDeliverables(); if(currentMember) renderMemberPortal(); }" onchange="persistState();" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                            <input type="text" value="${(item.client || "").replace(/"/g, "&quot;")}" placeholder="Klien / Tanggal" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.client = this.value; renderPublicClientDeliverables(); if(currentMember) renderMemberPortal(); }" onchange="persistState();" class="w-full px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px]">
+                            <select onchange="updateDeliverableMember('${item.id}', this.value)" class="w-full px-2 py-1 rounded border border-emerald-200 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/30 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300" title="Berikan Hasil Pekerjaan & Drive ke Akun Member">
+                                ${memberOptions}
+                            </select>
                         </td>
                         <td class="py-2 px-2.5">
-                            <input type="text" value="${(item.accessCode || "").replace(/"/g, "&quot;")}" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.accessCode = this.value.toUpperCase(); }" onchange="persistState();" class="w-full px-2 py-1 rounded border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/40 text-xs font-mono font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                            <input type="text" value="${(item.accessCode || "").replace(/"/g, "&quot;")}" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.accessCode = this.value.toUpperCase(); if(currentMember) renderMemberPortal(); }" onchange="persistState();" class="w-full px-2 py-1 rounded border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/40 text-xs font-mono font-bold uppercase text-emerald-700 dark:text-emerald-300">
                         </td>
                         <td class="py-2 px-2.5 space-y-1">
-                            <input type="url" value="${(item.driveUrl || "").replace(/"/g, "&quot;")}" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.driveUrl = this.value; }" onchange="persistState();" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-mono">
-                            <textarea rows="1" placeholder="Keterangan..." oninput="autoResizeTextarea(this); const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.note = this.value; }" onchange="persistState();" class="auto-expand-textarea w-full px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] resize-y overflow-hidden">${item.note || ""}</textarea>
+                            <input type="url" value="${(item.driveUrl || "").replace(/"/g, "&quot;")}" oninput="const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.driveUrl = this.value; if(currentMember) renderMemberPortal(); }" onchange="persistState();" class="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] font-mono">
+                            <textarea rows="1" placeholder="Keterangan..." oninput="autoResizeTextarea(this); const x = appState.settings.clientDeliverables.find(d => d.id === '${item.id}'); if(x){ x.note = this.value; if(currentMember) renderMemberPortal(); }" onchange="persistState();" class="auto-expand-textarea w-full px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] resize-y overflow-hidden">${item.note || ""}</textarea>
                         </td>
                         <td class="py-2 px-2 text-center whitespace-nowrap">
+                            ${item.memberId ? `<button type="button" onclick="openAdminNotifyModalForDeliverable('${item.id}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Kirim Pemberitahuan WA / Email ke Member"><i class="fa-solid fa-bell"></i></button>` : ""}
                             <a href="${item.driveUrl || "#"}" target="_blank" rel="noopener noreferrer" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg inline-block" title="Buka Drive"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                             <button type="button" onclick="deleteClientDeliverableItem('${item.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
                         </td>
@@ -6939,6 +7360,8 @@
             renderPublicClientDeliverables();
             renderDeliverablesSettingsTable();
             renderDeliverablesTabTable();
+            renderAdminMembersTable();
+            if (currentMember) renderMemberPortal();
         }
 
         document.addEventListener("keydown", (e) => {
@@ -7252,16 +7675,18 @@
         }
 
         function switchAuthModalTab(tab) {
-            const validTabs = ["member_login", "member_register", "admin"];
+            const validTabs = ["member_login", "member_register", "member_forgot", "admin"];
             activeAuthModalTab = validTabs.includes(tab) ? tab : "admin";
 
             const formAdmin = document.getElementById("login-form");
             const formMemLogin = document.getElementById("member-login-form");
             const formMemReg = document.getElementById("member-register-form");
+            const formMemForgot = document.getElementById("member-forgot-form");
 
             if (formAdmin) formAdmin.classList.toggle("hidden", activeAuthModalTab !== "admin");
             if (formMemLogin) formMemLogin.classList.toggle("hidden", activeAuthModalTab !== "member_login");
             if (formMemReg) formMemReg.classList.toggle("hidden", activeAuthModalTab !== "member_register");
+            if (formMemForgot) formMemForgot.classList.toggle("hidden", activeAuthModalTab !== "member_forgot");
 
             const tabStyles = {
                 active: "py-2 px-2 rounded-xl text-[11px] font-bold bg-indigo-600 text-white shadow-sm transition",
@@ -7271,7 +7696,7 @@
             const btnMemLogin = document.getElementById("auth-tab-member-login");
             const btnMemReg = document.getElementById("auth-tab-member-register");
             if (btnAdmin) btnAdmin.className = activeAuthModalTab === "admin" ? tabStyles.active : tabStyles.inactive;
-            if (btnMemLogin) btnMemLogin.className = activeAuthModalTab === "member_login" ? tabStyles.active : tabStyles.inactive;
+            if (btnMemLogin) btnMemLogin.className = (activeAuthModalTab === "member_login" || activeAuthModalTab === "member_forgot") ? tabStyles.active : tabStyles.inactive;
             if (btnMemReg) btnMemReg.className = activeAuthModalTab === "member_register" ? tabStyles.active : tabStyles.inactive;
 
             const titleEl = document.getElementById("auth-modal-title");
@@ -7279,19 +7704,24 @@
             const iconEl = document.getElementById("auth-modal-icon");
             if (activeAuthModalTab === "member_login") {
                 if (titleEl) titleEl.textContent = "Masuk Akun Member";
-                if (subEl) subEl.textContent = "Pantau jadwal booking & invoice resmi project Anda";
+                if (subEl) subEl.textContent = "Pantau jadwal booking, invoice & hasil pekerjaan Anda";
                 if (iconEl) iconEl.className = "fa-solid fa-user-check text-xl";
+            } else if (activeAuthModalTab === "member_forgot") {
+                if (titleEl) titleEl.textContent = "Lupa Password Member";
+                if (subEl) subEl.textContent = "Verifikasi data akun terdaftar untuk mengatur ulang password";
+                if (iconEl) iconEl.className = "fa-solid fa-key text-xl";
+                resetMemberForgotForm();
             } else if (activeAuthModalTab === "member_register") {
                 if (titleEl) titleEl.textContent = "Daftar Akun Member";
                 if (subEl) subEl.textContent = "Buat akun klien untuk akses jadwal & dokumen project Anda";
                 if (iconEl) iconEl.className = "fa-solid fa-user-plus text-xl";
             } else {
-                if (titleEl) titleEl.textContent = "Masuk ke Workspace";
+                if (titleEl) titleEl.textContent = "Login Admin";
                 if (subEl) subEl.textContent = "Pilih akun tim/admin dan masukkan kata sandi";
-                if (iconEl) iconEl.className = "fa-solid fa-shield-halved text-xl";
+                if (iconEl) iconEl.className = "fa-solid fa-lock text-xl";
             }
 
-            ["login-error", "member-login-error", "member-reg-error"].forEach(id => {
+            ["login-error", "member-login-error", "member-reg-error", "member-forgot-error"].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add("hidden");
             });
@@ -7409,18 +7839,20 @@
             return { ok: true, member: match };
         }
 
-        function fallbackGetMemberScopedData(memberId, events, invoices) {
+        function fallbackGetMemberScopedData(memberId, events, invoices, deliverables) {
             if (memberPortalCoreMod && typeof memberPortalCoreMod.getMemberScopedData === "function") {
-                return memberPortalCoreMod.getMemberScopedData(memberId, events, invoices);
+                return memberPortalCoreMod.getMemberScopedData(memberId, events, invoices, deliverables);
             }
-            if (!memberId) return { events: [], invoices: [] };
+            if (!memberId) return { events: [], invoices: [], deliverables: [] };
             return {
                 events: (events || [])
                     .filter(ev => ev && ev.memberId === memberId)
                     .sort((a, b) => String(a.date || "").localeCompare(String(b.date || ""))),
                 invoices: (invoices || [])
                     .filter(inv => inv && inv.memberId === memberId && inv.verifiedForMember === true)
-                    .sort((a, b) => String(b.eventDate || "").localeCompare(String(a.eventDate || "")))
+                    .sort((a, b) => String(b.eventDate || "").localeCompare(String(a.eventDate || ""))),
+                deliverables: (deliverables || [])
+                    .filter(item => item && item.memberId === memberId)
             };
         }
 
@@ -7490,11 +7922,477 @@
             showToast(`Selamat datang kembali, ${res.member.companyName}!`);
         }
 
+        function normalizePhoneDigitsForMatch(raw) {
+            let digits = String(raw || "").replace(/[^\d+]/g, "").trim();
+            if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+            return digits.replace(/\D/g, "");
+        }
+
+        function resetMemberForgotForm() {
+            verifiedForgotMemberId = null;
+            const s1 = document.getElementById("member-forgot-step-1");
+            const s2 = document.getElementById("member-forgot-step-2");
+            const err = document.getElementById("member-forgot-error");
+            if (s1) s1.classList.remove("hidden");
+            if (s2) s2.classList.add("hidden");
+            if (err) err.classList.add("hidden");
+            ["member-forgot-identifier", "member-forgot-phone", "member-forgot-newpass", "member-forgot-confirmpass"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            const waHelp = document.getElementById("member-forgot-wa-help");
+            if (waHelp) {
+                const studioWa = String(appState.settings?.waNumber || "6281234567890").replace(/\D/g, "");
+                const brand = appState.settings?.brandName || "GLPROJECT";
+                const helpMsg = encodeURIComponent(`Halo Admin ${brand}, saya lupa password akun Member saya dan ingin dibantu reset password.`);
+                waHelp.href = `https://wa.me/${studioWa}?text=${helpMsg}`;
+            }
+        }
+
+        function handleMemberForgotVerify() {
+            const errEl = document.getElementById("member-forgot-error");
+            if (errEl) errEl.classList.add("hidden");
+            const identifier = document.getElementById("member-forgot-identifier")?.value || "";
+            const phone = document.getElementById("member-forgot-phone")?.value || "";
+
+            let res;
+            if (memberPortalCoreMod && typeof memberPortalCoreMod.verifyMemberPasswordResetIdentity === "function") {
+                res = memberPortalCoreMod.verifyMemberPasswordResetIdentity(identifier, phone, appState.members || []);
+            } else {
+                const idClean = identifier.trim().toLowerCase();
+                const phDigits = normalizePhoneDigitsForMatch(phone);
+                if (!idClean) res = { ok: false, error: "Masukkan username atau email yang terdaftar." };
+                else if (phDigits.length < 8) res = { ok: false, error: "Masukkan nomor telepon / WhatsApp yang terdaftar untuk verifikasi." };
+                else {
+                    const match = (appState.members || []).find(m =>
+                        String(m.username || "").trim().toLowerCase() === idClean ||
+                        String(m.email || "").trim().toLowerCase() === idClean
+                    );
+                    if (!match) res = { ok: false, error: "Akun member dengan username atau email tersebut tidak ditemukan." };
+                    else if (match.status === "Nonaktif" || match.status === "inactive") res = { ok: false, error: "Akun member Anda sedang dinonaktifkan oleh admin." };
+                    else if (normalizePhoneDigitsForMatch(match.phone) !== phDigits) res = { ok: false, error: "Nomor telepon / WhatsApp tidak cocok dengan data akun yang terdaftar." };
+                    else res = { ok: true, member: match };
+                }
+            }
+
+            if (!res.ok) {
+                if (errEl) {
+                    errEl.textContent = res.error;
+                    errEl.classList.remove("hidden");
+                }
+                return;
+            }
+
+            verifiedForgotMemberId = res.member.id;
+            const s1 = document.getElementById("member-forgot-step-1");
+            const s2 = document.getElementById("member-forgot-step-2");
+            const infoEl = document.getElementById("member-forgot-verified-info");
+            if (s1) s1.classList.add("hidden");
+            if (s2) s2.classList.remove("hidden");
+            if (infoEl) {
+                infoEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i>Akun terverifikasi: <strong>${escapeHtml(res.member.companyName || res.member.username)}</strong> (@${escapeHtml(res.member.username)})`;
+            }
+            setTimeout(() => document.getElementById("member-forgot-newpass")?.focus(), 50);
+        }
+
+        async function handleMemberForgotSubmit(e) {
+            e.preventDefault();
+            const errEl = document.getElementById("member-forgot-error");
+            const saveBtn = document.getElementById("member-forgot-save-btn");
+            if (errEl) errEl.classList.add("hidden");
+
+            if (!verifiedForgotMemberId) {
+                handleMemberForgotVerify();
+                return;
+            }
+
+            const idx = (appState.members || []).findIndex(m => m.id === verifiedForgotMemberId);
+            if (idx === -1) {
+                if (errEl) {
+                    errEl.textContent = "Akun member tidak ditemukan. Silakan ulangi verifikasi.";
+                    errEl.classList.remove("hidden");
+                }
+                return;
+            }
+
+            const newPass = document.getElementById("member-forgot-newpass")?.value || "";
+            const confirmPass = document.getElementById("member-forgot-confirmpass")?.value || "";
+            let res;
+            if (memberPortalCoreMod && typeof memberPortalCoreMod.resetMemberPassword === "function") {
+                res = memberPortalCoreMod.resetMemberPassword(appState.members[idx], newPass, confirmPass);
+            } else {
+                if (newPass.length < 4 || newPass.length > 100) res = { ok: false, error: "Password baru minimal 4 karakter." };
+                else if (newPass !== confirmPass) res = { ok: false, error: "Konfirmasi password baru tidak sama." };
+                else res = { ok: true, member: { ...appState.members[idx], password: newPass, passwordUpdatedAt: new Date().toISOString() } };
+            }
+
+            if (!res.ok) {
+                if (errEl) {
+                    errEl.textContent = res.error;
+                    errEl.classList.remove("hidden");
+                }
+                return;
+            }
+
+            if (saveBtn) saveBtn.disabled = true;
+            try {
+                appState.members[idx] = res.member;
+                await syncSingleMemberChange(res.member, idx);
+                const usernamePrefill = res.member.username || res.member.email || "";
+                switchAuthModalTab("member_login");
+                const loginIdInput = document.getElementById("member-login-identifier");
+                const loginPwInput = document.getElementById("member-login-password");
+                if (loginIdInput) loginIdInput.value = usernamePrefill;
+                if (loginPwInput) {
+                    loginPwInput.value = "";
+                    loginPwInput.focus();
+                }
+                showToast("Password akun member berhasil diperbarui! Silakan masuk dengan password baru Anda.");
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        async function syncSingleMemberChange(memberObj, memberIndex) {
+            if (!memberObj) return;
+            localLastModified = Date.now();
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...appState, _updatedAt: localLastModified }));
+            } catch (err) {}
+            broadcastStateToCloudPeers(appState, localLastModified);
+            if (window.GLCloudSync && typeof window.GLCloudSync.updateMemberToCloud === "function") {
+                await window.GLCloudSync.updateMemberToCloud(memberObj, Math.max(0, memberIndex));
+            }
+        }
+
+        function pushNotificationToMemberAccount(memberId, payload) {
+            if (!memberId) return null;
+            const member = (appState.members || []).find(m => m.id === memberId);
+            if (!member) return null;
+            let result;
+            if (memberPortalCoreMod && typeof memberPortalCoreMod.createMemberNotification === "function") {
+                result = memberPortalCoreMod.createMemberNotification(member, payload);
+            } else {
+                const existing = Array.isArray(member.notifications) ? member.notifications : [];
+                const rawType = String(payload.type || "invoice").toLowerCase();
+                const type = ["invoice", "quotation", "deliverable"].includes(rawType) ? rawType : "invoice";
+                const refId = String(payload.refId || "").trim();
+                const notif = {
+                    id: "notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    type,
+                    refId,
+                    title: String(payload.title || "Pemberitahuan Baru").trim(),
+                    message: String(payload.message || "").trim(),
+                    code: String(payload.code || "").trim(),
+                    url: String(payload.url || "").trim(),
+                    amountText: String(payload.amountText || "").trim(),
+                    createdAt: new Date().toISOString(),
+                    read: false
+                };
+                const filtered = refId ? existing.filter(n => !(n && n.type === type && n.refId === refId)) : existing.slice();
+                result = { notification: notif, notifications: [notif, ...filtered].slice(0, 50) };
+            }
+            member.notifications = result.notifications;
+            return result.notification;
+        }
+
+        function buildAdminNotifyLinks(member, notif) {
+            const brand = appState.settings?.brandName || "GLPROJECT";
+            const portalUrl = (typeof window !== "undefined" && window.location && window.location.origin) ? window.location.origin : "";
+            if (memberPortalCoreMod && typeof memberPortalCoreMod.buildMemberNotificationMessage === "function") {
+                return {
+                    message: memberPortalCoreMod.buildMemberNotificationMessage(member, notif, brand, portalUrl),
+                    waUrl: memberPortalCoreMod.buildMemberNotificationWhatsAppUrl(member, notif, brand, portalUrl),
+                    mailUrl: memberPortalCoreMod.buildMemberNotificationMailtoUrl(member, notif, brand, portalUrl)
+                };
+            }
+            const company = member?.companyName || member?.username || "Klien";
+            const msg = [
+                `Halo ${company},`,
+                "",
+                notif?.type === "deliverable"
+                    ? `Admin ${brand} telah mengirimkan Hasil Pekerjaan & Google Drive: ${notif.title || ""} (Kode: ${notif.code || "-"}) ${notif.url || ""}`
+                    : `Admin ${brand} telah memverifikasi & mengirimkan ${notif?.title || "Dokumen"} (${notif?.amountText || ""}) ke akun member Anda.`,
+                "",
+                `Silakan login ke Portal Member (@${member?.username || ""}) untuk melihat detailnya.`
+            ].join("\n");
+            const digits = normalizePhoneDigitsForMatch(member?.phone);
+            const waUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : "";
+            const email = String(member?.email || "").trim();
+            const subj = `[${brand}] ${notif?.type === "deliverable" ? "Hasil Pekerjaan & Drive Tersedia" : "Invoice / Quotation Terverifikasi"}`;
+            const mailUrl = email ? `mailto:${email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}` : "";
+            return { message: msg, waUrl, mailUrl };
+        }
+
+        function openAdminNotifyMemberModal(member, notif) {
+            if (!member || !notif) return;
+            const modal = document.getElementById("admin-notify-member-modal");
+            if (!modal) return;
+            const links = buildAdminNotifyLinks(member, notif);
+            activeAdminNotifyMessage = links.message;
+
+            const infoEl = document.getElementById("admin-notify-target-info");
+            const prevEl = document.getElementById("admin-notify-preview");
+            const waLink = document.getElementById("admin-notify-wa-link");
+            const mailLink = document.getElementById("admin-notify-email-link");
+            if (infoEl) infoEl.textContent = `${member.companyName || member.username} (@${member.username}) • ${member.phone || "-"} • ${member.email || "-"}`;
+            if (prevEl) prevEl.textContent = links.message;
+            if (waLink) {
+                waLink.href = links.waUrl || "#";
+                waLink.classList.toggle("opacity-50", !links.waUrl);
+                waLink.classList.toggle("pointer-events-none", !links.waUrl);
+            }
+            if (mailLink) {
+                mailLink.href = links.mailUrl || "#";
+                mailLink.classList.toggle("opacity-50", !links.mailUrl);
+                mailLink.classList.toggle("pointer-events-none", !links.mailUrl);
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminNotifyMemberModal() {
+            const modal = document.getElementById("admin-notify-member-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function copyAdminNotifyMessage() {
+            if (!activeAdminNotifyMessage) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(activeAdminNotifyMessage).then(() => {
+                    showToast("Pesan pemberitahuan disalin ke clipboard!");
+                }).catch(() => showToast("Gagal menyalin pesan.", "error"));
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = activeAdminNotifyMessage;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                ta.remove();
+                showToast("Pesan pemberitahuan disalin ke clipboard!");
+            }
+        }
+
+        function openAdminNotifyModalForInvoice(invId) {
+            const inv = (appState.invoices || []).find(i => i.id === invId);
+            if (!inv || !inv.memberId) return;
+            const member = (appState.members || []).find(m => m.id === inv.memberId);
+            if (!member) return;
+            const notif = {
+                type: inv.docType === "QUOTATION" ? "quotation" : "invoice",
+                refId: inv.id,
+                title: `${inv.docType} ${inv.number}`,
+                message: `${inv.eventName || inv.client || ""} (${formatDateIndo(inv.eventDate)})`,
+                code: inv.number || "",
+                amountText: formatRupiah(inv.total)
+            };
+            openAdminNotifyMemberModal(member, notif);
+        }
+
+        function openAdminNotifyModalForDeliverable(delivId) {
+            const item = (appState.settings?.clientDeliverables || []).find(d => d.id === delivId);
+            if (!item || !item.memberId) return;
+            const member = (appState.members || []).find(m => m.id === item.memberId);
+            if (!member) return;
+            const notif = {
+                type: "deliverable",
+                refId: item.id,
+                title: item.title || "Hasil Pekerjaan & Drive",
+                message: item.note || item.client || "",
+                code: item.accessCode || "",
+                url: item.driveUrl || ""
+            };
+            openAdminNotifyMemberModal(member, notif);
+        }
+
+        function openAdminResetMemberPwModal(memberId) {
+            const member = (appState.members || []).find(m => m.id === memberId);
+            if (!member) return;
+            activeAdminResetPwMemberId = member.id;
+            const label = document.getElementById("admin-reset-pw-member-label");
+            const input = document.getElementById("admin-reset-pw-input");
+            if (label) label.textContent = `${member.companyName || member.username} (@${member.username})`;
+            if (input) input.value = "";
+            const modal = document.getElementById("admin-reset-member-pw-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                setTimeout(() => input?.focus(), 50);
+            }
+        }
+
+        function closeAdminResetMemberPwModal() {
+            activeAdminResetPwMemberId = null;
+            const modal = document.getElementById("admin-reset-member-pw-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function handleAdminResetMemberPassword(e) {
+            e.preventDefault();
+            if (!activeAdminResetPwMemberId) return;
+            const member = (appState.members || []).find(m => m.id === activeAdminResetPwMemberId);
+            const newPass = document.getElementById("admin-reset-pw-input")?.value || "";
+            if (!member || newPass.length < 4) {
+                showToast("Password baru minimal 4 karakter.", "error");
+                return;
+            }
+            member.password = newPass;
+            member.passwordUpdatedAt = new Date().toISOString();
+            closeAdminResetMemberPwModal();
+            persistState(true);
+            showToast(`Password akun ${member.companyName || member.username} berhasil direset!`);
+        }
+
+        function toggleMemberNotifDropdown() {
+            const dd = document.getElementById("member-notif-dropdown");
+            if (!dd) return;
+            const willOpen = dd.classList.contains("hidden");
+            dd.classList.toggle("hidden", !willOpen);
+            if (willOpen) renderMemberNotificationsUI();
+        }
+
+        function closeMemberNotifDropdown() {
+            document.getElementById("member-notif-dropdown")?.classList.add("hidden");
+        }
+
+        document.addEventListener("click", (evt) => {
+            const dd = document.getElementById("member-notif-dropdown");
+            const btn = document.getElementById("member-notif-btn");
+            if (!dd || dd.classList.contains("hidden")) return;
+            if (!dd.contains(evt.target) && (!btn || !btn.contains(evt.target))) {
+                dd.classList.add("hidden");
+            }
+        });
+
+        function getMemberUnreadStatsSafe(member) {
+            if (memberPortalCoreMod && typeof memberPortalCoreMod.getUnreadNotificationStats === "function") {
+                return memberPortalCoreMod.getUnreadNotificationStats(member);
+            }
+            const list = Array.isArray(member?.notifications) ? member.notifications : [];
+            let total = 0, invoices = 0, deliverables = 0;
+            list.forEach(n => {
+                if (!n || n.read === true) return;
+                total += 1;
+                if (n.type === "deliverable") deliverables += 1;
+                else invoices += 1;
+            });
+            return { total, invoices, deliverables };
+        }
+
+        function renderMemberNotificationsUI() {
+            if (!currentMember) return;
+            const list = Array.isArray(currentMember.notifications) ? currentMember.notifications : [];
+            const stats = getMemberUnreadStatsSafe(currentMember);
+
+            const badge = document.getElementById("member-notif-badge");
+            if (badge) {
+                badge.textContent = String(stats.total > 99 ? "99+" : stats.total);
+                badge.classList.toggle("hidden", stats.total === 0);
+            }
+            const invDot = document.getElementById("member-tab-invoices-unread-dot");
+            const delivDot = document.getElementById("member-tab-deliverables-unread-dot");
+            if (invDot) invDot.classList.toggle("hidden", stats.invoices === 0);
+            if (delivDot) delivDot.classList.toggle("hidden", stats.deliverables === 0);
+
+            const unreadLabel = document.getElementById("member-notif-unread-label");
+            if (unreadLabel) {
+                unreadLabel.textContent = stats.total > 0
+                    ? `${stats.total} pemberitahuan belum dibaca`
+                    : "Semua pemberitahuan telah dibaca";
+            }
+
+            const listEl = document.getElementById("member-notif-list");
+            if (!listEl) return;
+            if (!list.length) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Belum ada pemberitahuan dari Admin.</div>`;
+                return;
+            }
+            listEl.innerHTML = list.map(n => {
+                const isDeliv = n.type === "deliverable";
+                const iconWrap = isDeliv
+                    ? "bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400"
+                    : "bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400";
+                const iconCls = isDeliv ? "fa-solid fa-folder-open" : "fa-solid fa-file-invoice-dollar";
+                const unreadRowCls = n.read ? "opacity-75" : "bg-indigo-50/50 dark:bg-indigo-950/30";
+                const dateLabel = n.createdAt ? formatDateIndo(String(n.createdAt).slice(0, 10)) : "";
+                return `
+                    <button type="button" onclick="handleMemberNotificationClick('${escapeHtml(n.id)}')" data-member-notif="${escapeHtml(n.id)}" class="w-full text-left px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition flex items-start gap-3 ${unreadRowCls}">
+                        <span class="w-8 h-8 rounded-xl ${iconWrap} flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="${iconCls} text-xs"></i>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-xs text-slate-900 dark:text-white truncate">${escapeHtml(n.title || "Pemberitahuan Baru")}</span>
+                                ${n.read ? "" : `<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>`}
+                            </div>
+                            ${n.message ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(n.message)}</p>` : ""}
+                            <div class="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
+                                ${n.code ? `<span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">${escapeHtml(n.code)}</span>` : ""}
+                                ${n.amountText ? `<span class="font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(n.amountText)}</span>` : ""}
+                                ${dateLabel ? `<span>${dateLabel}</span>` : ""}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        async function handleMemberNotificationClick(notifId) {
+            if (!currentMember || !notifId) return;
+            const list = Array.isArray(currentMember.notifications) ? currentMember.notifications : [];
+            const target = list.find(n => n && n.id === notifId);
+            const idx = (appState.members || []).findIndex(m => m.id === currentMember.id);
+            if (idx !== -1) {
+                if (memberPortalCoreMod && typeof memberPortalCoreMod.markMemberNotificationsRead === "function") {
+                    const updated = memberPortalCoreMod.markMemberNotificationsRead(appState.members[idx], notifId);
+                    appState.members[idx].notifications = updated.notifications;
+                } else {
+                    appState.members[idx].notifications = list.map(n => n && n.id === notifId ? { ...n, read: true } : n);
+                }
+                currentMember = appState.members[idx];
+                renderMemberNotificationsUI();
+                await syncSingleMemberChange(currentMember, idx);
+            }
+            closeMemberNotifDropdown();
+            if (target) {
+                setMemberPortalView(target.type === "deliverable" ? "deliverables" : "invoices");
+            }
+        }
+
+        async function markAllMemberNotificationsAsRead() {
+            if (!currentMember) return;
+            const idx = (appState.members || []).findIndex(m => m.id === currentMember.id);
+            if (idx === -1) return;
+            const list = Array.isArray(appState.members[idx].notifications) ? appState.members[idx].notifications : [];
+            if (memberPortalCoreMod && typeof memberPortalCoreMod.markMemberNotificationsRead === "function") {
+                const updated = memberPortalCoreMod.markMemberNotificationsRead(appState.members[idx], null);
+                appState.members[idx].notifications = updated.notifications;
+            } else {
+                appState.members[idx].notifications = list.map(n => n ? { ...n, read: true } : n);
+            }
+            currentMember = appState.members[idx];
+            lastKnownMemberUnreadNotifIds = new Set();
+            renderMemberNotificationsUI();
+            await syncSingleMemberChange(currentMember, idx);
+            showToast("Semua pemberitahuan ditandai sudah dibaca.");
+        }
+
         function applyLoggedInMemberSession(member, initialView = "home") {
             if (!member) return;
             currentUser = null;
             isAdminPreviewingPublic = false;
             currentMember = member;
+            lastKnownMemberUnreadNotifIds = new Set(
+                (Array.isArray(member.notifications) ? member.notifications : [])
+                    .filter(n => n && n.read !== true)
+                    .map(n => n.id)
+            );
             try {
                 localStorage.removeItem(SESSION_USER_KEY);
                 localStorage.setItem(SESSION_MEMBER_KEY, member.id);
@@ -7523,7 +8421,14 @@
                     logoutMember(true);
                     return;
                 }
+                const nextUnread = (Array.isArray(updated.notifications) ? updated.notifications : []).filter(n => n && n.read !== true);
+                const brandNew = nextUnread.filter(n => !lastKnownMemberUnreadNotifIds.has(n.id));
                 currentMember = updated;
+                lastKnownMemberUnreadNotifIds = new Set(nextUnread.map(n => n.id));
+                if (brandNew.length > 0) {
+                    const latest = brandNew[0];
+                    showToast(`Notifikasi Baru: ${latest.title || "Ada kiriman baru dari Admin"}`, "info");
+                }
             } else if (!currentUser) {
                 try {
                     const savedMemberId = localStorage.getItem(SESSION_MEMBER_KEY);
@@ -7531,6 +8436,11 @@
                         const found = list.find(m => m.id === savedMemberId && m.status !== "Nonaktif");
                         if (found) {
                             currentMember = found;
+                            lastKnownMemberUnreadNotifIds = new Set(
+                                (Array.isArray(found.notifications) ? found.notifications : [])
+                                    .filter(n => n && n.read !== true)
+                                    .map(n => n.id)
+                            );
                             document.getElementById("member-session-bar")?.classList.remove("hidden");
                             const pubMemberText = document.getElementById("pub-member-btn-text");
                             if (pubMemberText) pubMemberText.textContent = "Portal Member";
@@ -7567,15 +8477,36 @@
             if (!silent) showToast("Anda telah keluar dari akun Member.");
         }
 
+        function copyMemberAccessCode(code) {
+            if (!code) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(() => {
+                    showToast(`Kode akses "${code}" disalin ke clipboard!`);
+                }).catch(() => {
+                    showToast("Gagal menyalin kode akses.", "error");
+                });
+            } else {
+                const temp = document.createElement("input");
+                temp.value = code;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand("copy");
+                temp.remove();
+                showToast(`Kode akses "${code}" disalin ke clipboard!`);
+            }
+        }
+
         function setMemberPortalView(view) {
             if (!currentMember) return;
-            activeMemberPortalView = ["home", "events", "invoices"].includes(view) ? view : "home";
+            activeMemberPortalView = ["home", "events", "invoices", "deliverables"].includes(view) ? view : "home";
             const portalSec = document.getElementById("member-portal-section");
             const pubMain = document.getElementById("pub-sections-container");
             const panelEv = document.getElementById("member-panel-events");
             const panelInv = document.getElementById("member-panel-invoices");
+            const panelDeliv = document.getElementById("member-panel-deliverables");
             const tabEv = document.getElementById("member-tab-btn-events");
             const tabInv = document.getElementById("member-tab-btn-invoices");
+            const tabDeliv = document.getElementById("member-tab-btn-deliverables");
 
             if (activeMemberPortalView === "home") {
                 if (portalSec) portalSec.classList.add("hidden");
@@ -7585,10 +8516,12 @@
                 if (pubMain) pubMain.classList.add("hidden");
                 if (panelEv) panelEv.classList.toggle("hidden", activeMemberPortalView !== "events");
                 if (panelInv) panelInv.classList.toggle("hidden", activeMemberPortalView !== "invoices");
-                const activeTabCls = "px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
-                const idleTabCls = "px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800 transition";
+                if (panelDeliv) panelDeliv.classList.toggle("hidden", activeMemberPortalView !== "deliverables");
+                const activeTabCls = "px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition inline-flex items-center gap-1.5";
+                const idleTabCls = "px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800 transition inline-flex items-center gap-1.5";
                 if (tabEv) tabEv.className = activeMemberPortalView === "events" ? activeTabCls : idleTabCls;
                 if (tabInv) tabInv.className = activeMemberPortalView === "invoices" ? activeTabCls : idleTabCls;
+                if (tabDeliv) tabDeliv.className = activeMemberPortalView === "deliverables" ? activeTabCls : idleTabCls;
                 renderMemberPortal();
             }
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -7596,7 +8529,12 @@
 
         function renderMemberPortal() {
             if (!currentMember) return;
-            const scoped = fallbackGetMemberScopedData(currentMember.id, appState.events || [], appState.invoices || []);
+            const scoped = fallbackGetMemberScopedData(
+                currentMember.id,
+                appState.events || [],
+                appState.invoices || [],
+                appState.settings?.clientDeliverables || []
+            );
             const initial = (currentMember.companyName || currentMember.username || "M").charAt(0).toUpperCase();
 
             const barAvatar = document.getElementById("member-bar-avatar");
@@ -7604,11 +8542,13 @@
             const barUser = document.getElementById("member-bar-username");
             const barEvCnt = document.getElementById("member-bar-events-count");
             const barInvCnt = document.getElementById("member-bar-invoices-count");
+            const barDelivCnt = document.getElementById("member-bar-deliverables-count");
             if (barAvatar) barAvatar.textContent = initial;
             if (barComp) barComp.textContent = currentMember.companyName || currentMember.username;
             if (barUser) barUser.textContent = "@" + (currentMember.username || "member");
             if (barEvCnt) barEvCnt.textContent = String(scoped.events.length);
             if (barInvCnt) barInvCnt.textContent = String(scoped.invoices.length);
+            if (barDelivCnt) barDelivCnt.textContent = String((scoped.deliverables || []).length);
 
             const profAvatar = document.getElementById("member-profile-avatar");
             const profComp = document.getElementById("member-profile-company");
@@ -7675,6 +8615,54 @@
                     }).join("");
                 }
             }
+
+            const delivTbody = document.getElementById("member-deliverables-tbody");
+            if (delivTbody) {
+                const delivs = scoped.deliverables || [];
+                if (!delivs.length) {
+                    delivTbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-400 text-xs">Belum ada folder Hasil Pekerjaan &amp; Google Drive yang diberikan oleh Admin untuk akun Anda.</td></tr>`;
+                } else {
+                    delivTbody.innerHTML = delivs.map(item => {
+                        const slides = getDeliverableSlidesList(item);
+                        const thumbsHtml = slides.length
+                            ? `<div class="flex flex-wrap gap-1.5">${slides.slice(0, 3).map((src, sIdx) => `
+                                <img src="${src}" alt="${escapeHtml(item.title)}" onclick="openDeliverableZoomModal('${escapeHtml(item.id)}', ${sIdx})" class="w-11 h-11 rounded-lg object-cover border border-slate-200 dark:border-slate-700 cursor-zoom-in hover:opacity-90 transition" title="Klik untuk perbesar pratinjau">
+                            `).join("")}${slides.length > 3 ? `<span class="w-11 h-11 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 flex items-center justify-center">+${slides.length - 3}</span>` : ""}</div>`
+                            : `<div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-brands fa-google-drive text-lg"></i></div>`;
+                        const safeUrl = String(item.driveUrl || "#").replace(/'/g, "\\'");
+                        const safeCode = String(item.accessCode || "").replace(/'/g, "\\'");
+                        return `
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition" data-member-deliv="${escapeHtml(item.id)}">
+                                <td class="py-3.5 px-5 align-middle">${thumbsHtml}</td>
+                                <td class="py-3.5 px-5">
+                                    <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(item.title || "-")}</div>
+                                    ${item.client ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.client)}</div>` : ""}
+                                    ${item.note ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-1 whitespace-pre-line">${escapeHtml(item.note)}</div>` : ""}
+                                </td>
+                                <td class="py-3.5 px-5 whitespace-nowrap">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800">
+                                        <span class="font-mono font-bold text-xs text-emerald-700 dark:text-emerald-300">${escapeHtml(item.accessCode || "-")}</span>
+                                        ${item.accessCode ? `<button type="button" onclick="copyMemberAccessCode('${safeCode}')" class="text-emerald-600 hover:text-emerald-800 dark:text-emerald-400" title="Salin Kode Akses"><i class="fa-regular fa-copy text-[11px]"></i></button>` : ""}
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-5 text-center whitespace-nowrap">
+                                    <div class="inline-flex items-center gap-1.5">
+                                        <a href="${escapeHtml(item.driveUrl || "#")}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                                            <i class="fa-brands fa-google-drive"></i>
+                                            <span>Buka Drive</span>
+                                        </a>
+                                        <button type="button" onclick="copyProjectDriveLink('${safeUrl}')" class="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs transition" title="Salin Tautan Google Drive">
+                                            <i class="fa-regular fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join("");
+                }
+            }
+
+            renderMemberNotificationsUI();
         }
 
         function openMemberDocModal(invId) {
@@ -8765,7 +9753,7 @@
                 return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.companyName || m.username)} (@${escapeHtml(m.username)})${inactiveTag}</option>`;
             }).join("");
 
-            ["inv-member-id", "ev-member-id"].forEach((selId) => {
+            ["inv-member-id", "ev-member-id", "tab-deliv-member-id", "new-deliv-member-id"].forEach((selId) => {
                 const sel = document.getElementById(selId);
                 if (!sel) return;
                 const prevVal = sel.value;
@@ -8801,11 +9789,25 @@
             }
             inv.verifiedForMember = !inv.verifiedForMember;
             inv.verifiedAt = inv.verifiedForMember ? new Date().toISOString() : "";
+            const member = (appState.members || []).find(m => m.id === inv.memberId);
+            let dispatchedNotif = null;
+            if (inv.verifiedForMember && member) {
+                dispatchedNotif = pushNotificationToMemberAccount(member.id, {
+                    type: inv.docType === "QUOTATION" ? "quotation" : "invoice",
+                    refId: inv.id,
+                    title: `${inv.docType} ${inv.number}`,
+                    message: `${inv.eventName || inv.client || ""} (${formatDateIndo(inv.eventDate)})`,
+                    code: inv.number || "",
+                    amountText: formatRupiah(inv.total)
+                });
+            }
             renderAll();
-            persistState();
+            persistState(true);
             if (inv.verifiedForMember) {
-                const member = (appState.members || []).find(m => m.id === inv.memberId);
                 showToast(`${inv.docType} ${inv.number} terverifikasi & dikirim ke akun ${member ? member.companyName : "Member"}!`);
+                if (member && dispatchedNotif) {
+                    openAdminNotifyMemberModal(member, dispatchedNotif);
+                }
             } else {
                 showToast(`Verifikasi ${inv.docType} ${inv.number} untuk Member dibatalkan.`);
             }
@@ -8906,11 +9908,29 @@
                     : `${currentDocType} berhasil disimpan! Tombol Print & Download PDF kini aktif.`);
             }
 
+            let dispatchedNotif = null;
+            const targetMember = (docObj.verifiedForMember && docObj.memberId)
+                ? (appState.members || []).find(m => m.id === docObj.memberId)
+                : null;
+            if (targetMember && (!existingDoc || !existingDoc.verifiedForMember || existingDoc.memberId !== docObj.memberId)) {
+                dispatchedNotif = pushNotificationToMemberAccount(targetMember.id, {
+                    type: docObj.docType === "QUOTATION" ? "quotation" : "invoice",
+                    refId: docObj.id,
+                    title: `${docObj.docType} ${docObj.number}`,
+                    message: `${docObj.eventName || docObj.client || ""} (${formatDateIndo(docObj.eventDate)})`,
+                    code: docObj.number || "",
+                    amountText: formatRupiah(docObj.total)
+                });
+            }
+
             syncInvoiceToFinance(docObj);
             lastSavedInvoiceId = docObj.id;
             renderAll();
             previewDocumentOnly(docObj.id);
-            persistState();
+            persistState(true);
+            if (targetMember && dispatchedNotif) {
+                openAdminNotifyMemberModal(targetMember, dispatchedNotif);
+            }
         }
 
         function editDocument(id) {
@@ -9265,6 +10285,7 @@
                         </td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
                             ${verifyBtn}
+                            ${inv.memberId && inv.verifiedForMember ? `<button onclick="openAdminNotifyModalForInvoice('${inv.id}')" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg" title="Kirim Pemberitahuan WA / Email ke Member"><i class="fa-solid fa-bell"></i></button>` : ""}
                             <button onclick="previewDocumentOnly('${inv.id}')" class="p-1.5 text-slate-600 hover:bg-slate-100 rounded-lg" title="Pratinjau & PDF"><i class="fa-solid fa-eye"></i></button>
                             <button onclick="editDocument('${inv.id}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
                             <button onclick="deleteDocument('${inv.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
@@ -9416,6 +10437,7 @@
             tbody.innerHTML = filtered.map(m => {
                 const evCount = (appState.events || []).filter(ev => ev.memberId === m.id).length;
                 const verDocCount = (appState.invoices || []).filter(inv => inv.memberId === m.id && inv.verifiedForMember === true).length;
+                const delivCount = (appState.settings?.clientDeliverables || []).filter(d => d.memberId === m.id).length;
                 const isActive = m.status !== "Nonaktif" && m.status !== "inactive";
                 const digits = String(m.phone || "").replace(/\D/g, "");
                 const waUrl = digits ? `https://wa.me/${digits}` : "#";
@@ -9440,12 +10462,16 @@
                             <div class="flex flex-wrap gap-1.5">
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">${evCount} Booking</span>
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">${verDocCount} Dokumen</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300">${delivCount} File &amp; Drive</span>
                             </div>
                         </td>
                         <td class="py-3 px-4 whitespace-nowrap">
                             <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isActive ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">${isActive ? "Aktif" : "Nonaktif"}</span>
                         </td>
                         <td class="py-3 px-4 text-center whitespace-nowrap">
+                            <button onclick="openAdminResetMemberPwModal('${escapeHtml(m.id)}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Reset Password Member">
+                                <i class="fa-solid fa-key"></i>
+                            </button>
                             <button onclick="toggleMemberStatus('${escapeHtml(m.id)}')" class="p-1.5 rounded-lg ${isActive ? "text-amber-600 hover:bg-amber-50" : "text-emerald-600 hover:bg-emerald-50"}" title="${isActive ? "Nonaktifkan Akun" : "Aktifkan Akun"}">
                                 <i class="fa-solid ${isActive ? "fa-user-slash" : "fa-user-check"}"></i>
                             </button>
@@ -9477,6 +10503,9 @@
             appState.members = (appState.members || []).filter(m => m.id !== id);
             appState.events = (appState.events || []).map(ev => ev.memberId === id ? { ...ev, memberId: "" } : ev);
             appState.invoices = (appState.invoices || []).map(inv => inv.memberId === id ? { ...inv, memberId: "", verifiedForMember: false } : inv);
+            if (Array.isArray(appState.settings?.clientDeliverables)) {
+                appState.settings.clientDeliverables = appState.settings.clientDeliverables.map(d => d.memberId === id ? { ...d, memberId: "" } : d);
+            }
             syncActiveMemberWithLatestState();
             renderAll();
             persistState();
@@ -11924,6 +12953,21 @@
             switchAuthModalTab,
             handleMemberLogin,
             handleMemberRegister,
+            handleMemberForgotVerify,
+            handleMemberForgotSubmit,
+            resetMemberForgotForm,
+            toggleMemberNotifDropdown,
+            closeMemberNotifDropdown,
+            handleMemberNotificationClick,
+            markAllMemberNotificationsAsRead,
+            openAdminNotifyMemberModal,
+            closeAdminNotifyMemberModal,
+            copyAdminNotifyMessage,
+            openAdminNotifyModalForInvoice,
+            openAdminNotifyModalForDeliverable,
+            openAdminResetMemberPwModal,
+            closeAdminResetMemberPwModal,
+            handleAdminResetMemberPassword,
             logoutMember,
             setMemberPortalView,
             openMemberDocModal,
@@ -11931,6 +12975,9 @@
             printMemberDocument,
             populateMemberDropdowns,
             handleInvoiceMemberSelectChange,
+            handleDeliverableMemberSelectChange,
+            updateDeliverableMember,
+            copyMemberAccessCode,
             toggleVerifyInvoiceForMember,
             renderAdminMembersTable,
             toggleMemberStatus,

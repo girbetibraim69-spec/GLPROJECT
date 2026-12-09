@@ -120,3 +120,59 @@ test('reconstructStateFromCloud filters archived public docs and syncs full admi
   assert.equal(adminState.members.length, 1);
   assert.equal(adminState.members[0].username, 'client1');
 });
+
+test('authoritative theme sync clears stale local theme overrides and preserves deliverable memberId', () => {
+  const localStaleDevice = {
+    settings: {
+      brandName: 'GLPROJECT',
+      theme: 'light',
+      uiTheme: 'cyber',
+      customTextColor: '#ff0000',
+      themeCustomizations: { cyber: { bgColor: '#111111', accentColor: '#ff00ff' } },
+      bankInfo: 'KEEP_PRIVATE_LOCAL',
+    },
+    users: [],
+    members: [],
+    transactions: [],
+    invoices: [],
+    events: [],
+  };
+
+  // Admin switches to Emerald theme with no customTextColor and resets themeCustomizations,
+  // and assigns a deliverable to mem_42
+  const adminNewState = {
+    settings: {
+      brandName: 'GLPROJECT',
+      theme: 'light',
+      uiTheme: 'emerald',
+      appFontScale: 105,
+      themeCustomizations: {},
+      clientDeliverables: [
+        { id: 'deliv_42', title: 'Wedding Drive', accessCode: 'WD42', driveUrl: 'https://drive.google.com/42', memberId: 'mem_42' },
+      ],
+    },
+    users: [],
+    members: [],
+    transactions: [],
+    invoices: [],
+    events: [],
+  };
+
+  const split = splitStateForCloud(adminNewState, 'u_admin_1', 1700000000999);
+  const syncedOnOtherDevice = reconstructStateFromCloud({
+    currentAppState: localStaleDevice,
+    publicWorkspace: split.publicWorkspace,
+    privateWorkspace: null,
+    publicDeliverablesMap: split.publicDeliverables,
+    includePrivate: false,
+  });
+
+  assert.equal(syncedOnOtherDevice.settings.uiTheme, 'emerald');
+  assert.equal(syncedOnOtherDevice.settings.theme, 'light');
+  assert.equal(syncedOnOtherDevice.settings.appFontScale, 105);
+  assert.deepEqual(syncedOnOtherDevice.settings.themeCustomizations, {});
+  assert.equal(syncedOnOtherDevice.settings.customTextColor, undefined);
+  assert.equal(syncedOnOtherDevice.settings.bankInfo, 'KEEP_PRIVATE_LOCAL');
+  assert.equal(syncedOnOtherDevice.settings.clientDeliverables.length, 1);
+  assert.equal(syncedOnOtherDevice.settings.clientDeliverables[0].memberId, 'mem_42');
+});

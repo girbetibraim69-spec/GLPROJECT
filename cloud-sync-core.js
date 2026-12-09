@@ -344,6 +344,13 @@ export function reconstructStateFromCloud({
 
   if (publicWorkspace && typeof publicWorkspace === 'object') {
     if (publicWorkspace.publicSettings && typeof publicWorkspace.publicSettings === 'object') {
+      // Clear stale local public settings before applying authoritative Admin cloud settings
+      // so theme resets, custom color removals, and background removals mirror identically on every device.
+      for (const existingKey of Object.keys(mergedSettings)) {
+        if (!PRIVATE_SETTING_KEYS.has(existingKey) && !COLLECTION_SETTING_KEYS.has(existingKey)) {
+          delete mergedSettings[existingKey];
+        }
+      }
       Object.assign(mergedSettings, publicWorkspace.publicSettings);
     }
     if (publicWorkspace.brandName) mergedSettings.brandName = publicWorkspace.brandName;

@@ -362,12 +362,20 @@ function startRealtimeListeners() {
   }
 }
 
+async function fetchDocFresh(ref) {
+  try {
+    return await getDocFromServer(ref);
+  } catch {
+    return await getDoc(ref);
+  }
+}
+
 async function performInitialCloudPull() {
   if (!db) return;
   try {
     const [pubSnap, privSnap] = await Promise.all([
-      getDoc(doc(db, 'workspace_public', 'main')),
-      getDoc(doc(db, 'workspaces', WORKSPACE_SYNC_KEY, 'private', 'main')),
+      fetchDocFresh(doc(db, 'workspace_public', 'main')),
+      fetchDocFresh(doc(db, 'workspaces', WORKSPACE_SYNC_KEY, 'private', 'main')),
     ]);
 
     state.publicDocExists = pubSnap.exists();
@@ -859,6 +867,51 @@ export async function registerMemberToCloud(memberObj, orderIndex = 0) {
   }
 }
 
+export async function updateMemberToCloud(memberObj, orderIndex = 0) {
+  if (!db || !state.initialized || !memberObj) return false;
+  const docId = sanitizeDocId(memberObj.id, 'mem', orderIndex);
+  const path = `workspaces/${WORKSPACE_SYNC_KEY}/members/${docId}`;
+  const docData = {
+    workspaceId: 'main',
+    recordType: 'member',
+    orderIndex: Math.max(0, Number(orderIndex) || 0),
+    payload: stripUndefinedDeep({ ...memberObj, id: memberObj.id || docId }),
+    updatedByUid: sanitizeDocId(memberObj.id || 'member_update', 'mem', 0),
+    syncKey: WORKSPACE_SYNC_KEY,
+  };
+  const ref = doc(db, 'workspaces', WORKSPACE_SYNC_KEY, 'members', docId);
+  try {
+    const { workspaceId, recordType, ...mutable } = docData;
+    await updateDoc(ref, {
+      ...mutable,
+      updatedAt: serverTimestamp(),
+    });
+    state.fingerprints.members[docId] = fingerprintDoc(docData);
+    return true;
+  } catch (err) {
+    if (err && (err.code === 'not-found' || String(err.message || '').includes('No document to update'))) {
+      try {
+        await setDoc(ref, {
+          ...docData,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        state.fingerprints.members[docId] = fingerprintDoc(docData);
+        return true;
+      } catch (createErr) {
+        try {
+          handleFirestoreError(createErr, OperationType.CREATE, path);
+        } catch {}
+        return false;
+      }
+    }
+    try {
+      handleFirestoreError(err, OperationType.UPDATE, path);
+    } catch {}
+    return false;
+  }
+}
+
 export function getCloudSyncState() {
   return {
     initialized: state.initialized,
@@ -877,6 +930,7 @@ window.GLCloudSync = {
   schedulePush,
   flushPendingPush,
   registerMemberToCloud,
+  updateMemberToCloud,
   onWorkspaceSessionChange,
   signInGoogleCloud,
   signOutGoogleCloud,
